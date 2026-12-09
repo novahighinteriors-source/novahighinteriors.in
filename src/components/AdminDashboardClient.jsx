@@ -55,10 +55,13 @@ function toSlug(value) {
 
 export default function AdminDashboardClient({
   initialAuthenticated,
+  initialEmail,
   initialBanner,
   initialPosts,
 }) {
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
+  const [signedInEmail, setSignedInEmail] = useState(initialEmail || "");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
@@ -127,13 +130,14 @@ export default function AdminDashboardClient({
       const res = await fetch("/api/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ email, password }),
       });
       const json = await res.json();
       if (!res.ok) {
         setAuthError(json.error || "Authentication failed.");
       } else {
         setAuthenticated(true);
+        setSignedInEmail(json.email || email);
         setPassword("");
         await loadCmsData();
       }
@@ -147,6 +151,7 @@ export default function AdminDashboardClient({
   const handleLogout = async () => {
     await fetch("/api/auth", { method: "DELETE" });
     setAuthenticated(false);
+    setSignedInEmail("");
   };
 
   const handleImageUpload = async (file, target) => {
@@ -306,17 +311,35 @@ export default function AdminDashboardClient({
             <form onSubmit={handleLogin} className="mt-8 space-y-6">
               <div>
                 <label
+                  htmlFor="admin-email"
+                  className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#25231F]"
+                >
+                  Email Address
+                </label>
+                <input
+                  id="admin-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="novahighinteriors@gmail.com"
+                  required
+                  className="mt-2 w-full border-b border-[#25231F]/30 bg-transparent py-3 font-sans text-sm text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
                   htmlFor="admin-password"
                   className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#25231F]"
                 >
-                  Studio Passcode
+                  Password
                 </label>
                 <input
                   id="admin-password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter studio passcode"
+                  placeholder="Enter your password"
                   required
                   className="mt-2 w-full border-b border-[#25231F]/30 bg-transparent py-3 font-sans text-sm text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
                 />
@@ -331,7 +354,7 @@ export default function AdminDashboardClient({
                 disabled={authLoading}
                 className="w-full bg-[#24231F] px-6 py-4 font-sans text-xs uppercase tracking-[0.22em] text-white transition-colors hover:bg-[#A18A6B] disabled:opacity-50"
               >
-                {authLoading ? "Signing In..." : "Enter Studio CMS"}
+                {authLoading ? "Signing In..." : "Sign In to Studio CMS"}
               </button>
             </form>
           </div>
@@ -356,6 +379,11 @@ export default function AdminDashboardClient({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            {signedInEmail && (
+              <span className="font-sans text-xs text-[#000000] pr-2">
+                {signedInEmail}
+              </span>
+            )}
             <Link
               href="/"
               target="_blank"

@@ -2,23 +2,35 @@ import { NextResponse } from "next/server";
 import {
   ADMIN_COOKIE_NAME,
   createSessionToken,
+  getAdminEmail,
   getAdminPassword,
-  isAuthenticated,
+  getAuthenticatedEmail,
 } from "@/lib/auth";
 
 export async function GET() {
-  const authed = await isAuthenticated();
-  return NextResponse.json({ authenticated: authed });
+  const email = await getAuthenticatedEmail();
+  return NextResponse.json({
+    authenticated: Boolean(email),
+    email: email || null,
+  });
 }
 
 export async function POST(request) {
   try {
     const body = await request.json();
+    const email = String(body?.email || "").trim().toLowerCase();
     const password = String(body?.password || "");
 
-    if (!password || password !== getAdminPassword()) {
+    if (!email || !password) {
       return NextResponse.json(
-        { error: "Invalid studio passcode." },
+        { error: "Email address and password are required." },
+        { status: 400 }
+      );
+    }
+
+    if (email !== getAdminEmail() || password !== getAdminPassword()) {
+      return NextResponse.json(
+        { error: "Invalid email address or password." },
         { status: 401 }
       );
     }
@@ -26,8 +38,8 @@ export async function POST(request) {
     const isHttps =
       request.headers.get("x-forwarded-proto") === "https" ||
       new URL(request.url).protocol === "https:";
-    const token = createSessionToken();
-    const response = NextResponse.json({ authenticated: true });
+    const token = createSessionToken(email);
+    const response = NextResponse.json({ authenticated: true, email });
     response.cookies.set(ADMIN_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "lax",
@@ -45,7 +57,7 @@ export async function POST(request) {
 }
 
 export async function DELETE() {
-  const response = NextResponse.json({ authenticated: false });
+  const response = NextResponse.json({ authenticated: false, email: null });
   response.cookies.set(ADMIN_COOKIE_NAME, "", {
     httpOnly: true,
     sameSite: "lax",
