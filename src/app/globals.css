@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #F5F2EC;
+  --color-stone: #EAE5DC;
+  --color-ink: #25231F;
+  --color-muted: #77736B;
+  --color-bronze: #A18A6B;
+  --color-obsidian: #24231F;
+  --color-white: #FFFFFF;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F2EC;
+    color: #25231F;
+    font-family: var(--font-manrope), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F5F2EC;
+    color: #25231F;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(161, 138, 107, 0.22);
+    color: #25231F;
+  }
+}
+
+/* Editorial hairlines and subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F2EC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(119, 115, 107, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A18A6B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

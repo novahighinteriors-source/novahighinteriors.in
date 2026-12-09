@@ -1,0 +1,126 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { NAV_LINKS, SERVICE_PAGES, STUDIO_INFO } from "@/data/studioData";
+
+export default function Footer() {
+  const serviceEntries = Object.entries(SERVICE_PAGES);
+
+  return (
+    <footer className="bg-[#24231F] text-[#F5F2EC] border-t border-white/10">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 pt-20 pb-12">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 pb-16 border-b border-white/10">
+          {/* Studio Identity */}
+          <div className="lg:col-span-4 space-y-6">
+            <Link href="/" className="inline-flex flex-col leading-none">
+              <span className="font-serif text-[26px] font-normal tracking-[0.2em] text-white">
+                NOVAHIGH
+              </span>
+              <span className="mt-1.5 font-sans text-[9px] uppercase tracking-[0.36em] text-[#A18A6B]">
+                Interiors & Architecture
+              </span>
+            </Link>
+            <p className="max-w-sm font-sans text-sm font-light leading-relaxed text-[#EAE5DC]/70">
+              An international interior architecture and spatial design studio
+              crafting serene residences, coastal villas, penthouses, and
+              gallery-grade commercial spaces.
+            </p>
+            <div className="flex items-center gap-6 pt-2">
+              <a
+                href={STUDIO_INFO.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-sans text-[11px] uppercase tracking-[0.2em] text-[#EAE5DC]/80 transition-colors hover:text-[#A18A6B]"
+              >
+                <span>Instagram</span>
+                <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
+              </a>
+              <a
+                href={STUDIO_INFO.pinterest}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-sans text-[11px] uppercase tracking-[0.2em] text-[#EAE5DC]/80 transition-colors hover:text-[#A18A6B]"
+              >
+                <span>Pinterest</span>
+                <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
+              </a>
+            </div>
+          </div>
+
+          {/* Navigation */}
+          <div className="lg:col-span-2 space-y-4">
+            <h3 className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#A18A6B]">
+              Studio
+            </h3>
+            <ul className="space-y-3">
+              {NAV_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="font-sans text-sm font-light text-[#EAE5DC]/75 transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#A18A6B]">
+              Expertise
+            </h3>
+            <ul className="space-y-3">
+              {serviceEntries.map(([slug, svc]) => (
+                <li key={slug}>
+                  <Link
+                    href={`/services/${slug}`}
+                    className="font-sans text-sm font-light text-[#EAE5DC]/75 transition-colors hover:text-white"
+                  >
+                    {svc.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#A18A6B]">
+              Enquiries
+            </h3>
+            <div className="space-y-3 font-sans text-sm font-light text-[#EAE5DC]/75">
+              <p>
+                <a
+                  href={`mailto:${STUDIO_INFO.email}`}
+                  className="transition-colors hover:text-white"
+                >
+                  {STUDIO_INFO.email}
+                </a>
+              </p>
+              <p>{STUDIO_INFO.address}</p>
+              <p className="text-xs text-[#EAE5DC]/55">{STUDIO_INFO.hours}</p>
+              <div className="pt-2">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 border-b border-[#A18A6B] pb-1 font-sans text-[11px] uppercase tracking-[0.2em] text-[#F5F2EC] transition-colors hover:text-[#A18A6B]"
+                >
+                  <span>Schedule Consultation</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Copyright */}
+        <div className="flex flex-col gap-4 pt-8 text-xs font-light text-[#EAE5DC]/50 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {STUDIO_INFO.name}. All rights reserved.</p>
+          <p className="tracking-wider uppercase text-[10px]">
+            Architecture · Interiors · Turnkey Craftsmanship
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
