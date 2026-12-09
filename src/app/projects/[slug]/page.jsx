@@ -31,7 +31,7 @@ export default async function ProjectDetailPage({ params }) {
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
 
   return (
-    <article className="bg-[#F5F2EC] text-[#25231F]">
+    <article className="bg-white text-[#25231F]">
       {/* Header & Metadata */}
       <header className="border-b border-[#25231F]/10 pt-36 pb-14 sm:pt-44 sm:pb-20">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
@@ -86,7 +86,7 @@ export default async function ProjectDetailPage({ params }) {
 
       {/* Lead Image */}
       <section className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 pt-12">
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EAE5DC]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F7F6F3]">
           <Image
             src={project.image}
             alt={project.title}
@@ -133,7 +133,7 @@ export default async function ProjectDetailPage({ params }) {
           {/* Material Palette Sidebar */}
           <aside className="lg:col-span-5 lg:pl-8">
             <EditorialReveal>
-              <div className="bg-[#EAE5DC] p-8 sm:p-10">
+              <div className="bg-[#F7F6F3] p-8 sm:p-10">
                 <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-[#A18A6B]">
                   Material Palette
                 </p>
@@ -180,7 +180,7 @@ export default async function ProjectDetailPage({ params }) {
       </section>
 
       {/* Final Photography Gallery */}
-      <section className="border-t border-[#25231F]/10 bg-[#EAE5DC] py-20 sm:py-28">
+      <section className="border-t border-[#25231F]/10 bg-[#F7F6F3] py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-[#A18A6B]">
             04 · Final Photography Gallery
@@ -195,7 +195,7 @@ export default async function ProjectDetailPage({ params }) {
                     : "md:col-span-6 aspect-[4/3]"
                 }
               >
-                <div className="relative h-full w-full overflow-hidden bg-[#F5F2EC]">
+                <div className="relative h-full w-full overflow-hidden bg-white">
                   <Image
                     src={imgSrc}
                     alt={`${project.title} gallery view ${idx + 1}`}
@@ -211,7 +211,7 @@ export default async function ProjectDetailPage({ params }) {
       </section>
 
       {/* Next Project Strip */}
-      <section className="border-t border-[#25231F]/10 bg-[#F5F2EC] py-16 sm:py-20">
+      <section className="border-t border-[#25231F]/10 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>

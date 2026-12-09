@@ -32,7 +32,7 @@ const VALUES = [
 
 export default function StudioPage() {
   return (
-    <div className="bg-[#F5F2EC] text-[#25231F]">
+    <div className="bg-white text-[#25231F]">
       <PageHeader
         eyebrow="The Practice"
         title="Architecture Guided by"
@@ -101,7 +101,7 @@ export default function StudioPage() {
       </section>
 
       {/* Studio Principles */}
-      <section className="border-y border-[#25231F]/10 bg-[#EAE5DC] py-20 sm:py-28">
+      <section className="border-y border-[#25231F]/10 bg-[#F7F6F3] py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <EditorialReveal>
             <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-[#A18A6B]">
@@ -160,7 +160,7 @@ export default function StudioPage() {
                 {PROCESS_STEPS.map((item) => (
                   <div
                     key={item.step}
-                    className="border border-[#25231F]/10 bg-[#EAE5DC]/55 p-6"
+                    className="border border-[#25231F]/10 bg-[#F7F6F3] p-6"
                   >
                     <span className="font-sans text-[11px] tracking-[0.22em] text-[#A18A6B]">
                       {item.step}
@@ -181,7 +181,7 @@ export default function StudioPage() {
 
       {/* Full-width Studio Atmosphere Image */}
       <section className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 pb-24">
-        <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#EAE5DC]">
+        <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#F7F6F3]">
           <Image
             src="/images/philosophy-staircase.jpg"
             alt="Architectural staircase craftsmanship by Nova High Interiors"

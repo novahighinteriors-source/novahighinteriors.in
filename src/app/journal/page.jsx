@@ -14,7 +14,7 @@ export const metadata = {
 
 export default function JournalPage() {
   return (
-    <div className="bg-[#F5F2EC] text-[#25231F]">
+    <div className="bg-white text-[#25231F]">
       <PageHeader
         eyebrow="Editorial Journal"
         title="Notes on"
@@ -29,7 +29,7 @@ export default function JournalPage() {
               <EditorialReveal key={entry.slug} delay={idx * 0.08}>
                 <article className="group">
                   <Link href={`/journal/${entry.slug}`} data-cursor="view" className="block">
-                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#EAE5DC]">
+                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F7F6F3]">
                       <ParallaxImage
                         src={entry.image}
                         alt={entry.title}

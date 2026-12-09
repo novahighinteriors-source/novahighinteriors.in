@@ -26,7 +26,7 @@ export default function ProjectsClient() {
       : PROJECTS.filter((p) => p.category === selectedCategory);
 
   return (
-    <section className="bg-[#F5F2EC] py-16 sm:py-24">
+    <section className="bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         {/* Category Filter Bar */}
         <div
@@ -75,7 +75,7 @@ export default function ProjectsClient() {
                   data-cursor="view"
                   className="group block"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAE5DC]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F6F3]">
                     <ParallaxImage
                       src={project.image}
                       alt={`${project.title} in ${project.location}`}

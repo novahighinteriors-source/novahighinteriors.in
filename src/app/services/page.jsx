@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function ServicesOverviewPage() {
   return (
-    <div className="bg-[#F5F2EC] text-[#25231F]">
+    <div className="bg-white text-[#25231F]">
       <PageHeader
         eyebrow="Our Expertise"
         title="Multidisciplinary"

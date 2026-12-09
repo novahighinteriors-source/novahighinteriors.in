@@ -101,7 +101,7 @@ export default function ContactClient() {
   )}`;
 
   return (
-    <section className="bg-[#F5F2EC] py-16 sm:py-24">
+    <section className="bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
           {/* Left: Direct Channels & WhatsApp */}
@@ -165,7 +165,7 @@ export default function ContactClient() {
 
             {/* WhatsApp Direct Option */}
             <EditorialReveal delay={0.14}>
-              <div className="bg-[#EAE5DC] p-8">
+              <div className="bg-[#F7F6F3] p-8">
                 <p className="font-sans text-[10px] uppercase tracking-[0.26em] text-[#A18A6B]">
                   Instant Concierge
                 </p>
@@ -194,7 +194,7 @@ export default function ContactClient() {
           <div className="lg:col-span-7 lg:pl-6">
             <EditorialReveal>
               {submitted ? (
-                <div className="border border-[#25231F]/12 bg-[#EAE5DC] p-10 sm:p-14">
+                <div className="border border-[#25231F]/12 bg-[#F7F6F3] p-10 sm:p-14">
                   <CheckCircle2
                     className="h-10 w-10 text-[#A18A6B]"
                     strokeWidth={1.25}
@@ -248,7 +248,7 @@ export default function ContactClient() {
                 <form
                   noValidate
                   onSubmit={handleSubmit}
-                  className="border border-[#25231F]/12 bg-white/55 p-8 sm:p-12 space-y-8"
+                  className="border border-[#25231F]/12 bg-white p-8 sm:p-12 space-y-8"
                 >
                   <div className="border-b border-[#25231F]/10 pb-6">
                     <p className="font-sans text-[10px] uppercase tracking-[0.26em] text-[#A18A6B]">
@@ -441,7 +441,7 @@ export default function ContactClient() {
                       }
                       placeholder="Share approximate square footage, desired architectural aesthetic, current construction stage, and target timeline..."
                       aria-invalid={Boolean(errors.requirements)}
-                      className="mt-2 w-full border border-[#25231F]/20 bg-[#F5F2EC]/55 p-4 font-sans text-sm text-[#25231F] placeholder:text-[#77736B]/60 focus:border-[#A18A6B] focus:outline-none"
+                      className="mt-2 w-full border border-[#25231F]/20 bg-[#F7F6F3]/60 p-4 font-sans text-sm text-[#25231F] placeholder:text-[#77736B]/60 focus:border-[#A18A6B] focus:outline-none"
                     />
                     {errors.requirements && (
                       <p className="mt-1.5 font-sans text-xs text-[#9E4735]">

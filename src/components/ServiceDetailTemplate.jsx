@@ -14,7 +14,7 @@ export default function ServiceDetailTemplate({ slug }) {
   );
 
   return (
-    <div className="bg-[#F5F2EC] text-[#25231F]">
+    <div className="bg-white text-[#25231F]">
       {/* Editorial Hero */}
       <section className="border-b border-[#25231F]/10 pt-36 pb-16 sm:pt-44 sm:pb-24">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
@@ -37,7 +37,7 @@ export default function ServiceDetailTemplate({ slug }) {
 
       {/* Lead Image */}
       <section className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 pt-12">
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EAE5DC]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F7F6F3]">
           <Image
             src={service.heroImage}
             alt={service.title}
@@ -88,7 +88,7 @@ export default function ServiceDetailTemplate({ slug }) {
 
           <aside className="lg:col-span-5 lg:pl-8">
             <EditorialReveal>
-              <div className="bg-[#EAE5DC] p-8 sm:p-10">
+              <div className="bg-[#F7F6F3] p-8 sm:p-10">
                 <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-[#A18A6B]">
                   Scope of Work
                 </p>
@@ -128,7 +128,7 @@ export default function ServiceDetailTemplate({ slug }) {
 
       {/* Related Projects */}
       {relatedProjects.length > 0 && (
-        <section className="border-t border-[#25231F]/10 bg-[#EAE5DC] py-20 sm:py-28">
+        <section className="border-t border-[#25231F]/10 bg-[#F7F6F3] py-20 sm:py-28">
           <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
             <div className="flex items-end justify-between border-b border-[#25231F]/12 pb-8">
               <div>
@@ -158,7 +158,7 @@ export default function ServiceDetailTemplate({ slug }) {
                   data-cursor="view"
                   className="group block"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5F2EC]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
                     <ParallaxImage
                       src={project.image}
                       alt={project.title}

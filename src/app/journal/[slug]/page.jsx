@@ -25,7 +25,7 @@ export default async function JournalArticlePage({ params }) {
   if (!entry) notFound();
 
   return (
-    <article className="bg-[#F5F2EC] text-[#25231F]">
+    <article className="bg-white text-[#25231F]">
       <header className="pt-36 pb-12 sm:pt-44 sm:pb-16">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
           <Link
@@ -54,7 +54,7 @@ export default async function JournalArticlePage({ params }) {
       </header>
 
       <section className="mx-auto max-w-5xl px-6 sm:px-10">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAE5DC]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7F6F3]">
           <Image
             src={entry.image}
             alt={entry.title}
