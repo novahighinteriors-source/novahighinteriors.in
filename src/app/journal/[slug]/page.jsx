@@ -2,30 +2,70 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { JOURNAL_ENTRIES } from "@/data/studioData";
+import { getPostBySlug } from "@/lib/cmsStore";
+import { SITE_URL, STUDIO_INFO } from "@/data/studioData";
 import FinalCta from "@/components/FinalCta";
+import JsonLd from "@/components/JsonLd";
 
-export async function generateStaticParams() {
-  return JOURNAL_ENTRIES.map((entry) => ({ slug: entry.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const entry = JOURNAL_ENTRIES.find((item) => item.slug === slug);
+  const entry = getPostBySlug(slug);
   if (!entry) return { title: "Essay Not Found" };
+
+  const seoTitle = entry.metaTitle || entry.title;
+  const seoDesc = entry.metaDescription || entry.excerpt;
+
   return {
-    title: entry.title,
-    description: entry.excerpt,
+    title: seoTitle,
+    description: seoDesc,
+    alternates: {
+      canonical: `/journal/${entry.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      title: seoTitle,
+      description: seoDesc,
+      url: `${SITE_URL}/journal/${entry.slug}`,
+      images: [{ url: entry.image || "/images/hero-living.jpg", alt: entry.title }],
+    },
   };
 }
 
 export default async function JournalArticlePage({ params }) {
   const { slug } = await params;
-  const entry = JOURNAL_ENTRIES.find((item) => item.slug === slug);
+  const entry = getPostBySlug(slug);
   if (!entry) notFound();
+
+  const paragraphs =
+    Array.isArray(entry.body) && entry.body.length > 0
+      ? entry.body
+      : String(entry.content || "")
+          .split(/\n\s*\n/)
+          .filter(Boolean);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: entry.metaTitle || entry.title,
+    description: entry.metaDescription || entry.excerpt,
+    image: `${SITE_URL}${entry.image || "/images/hero-living.jpg"}`,
+    author: {
+      "@type": "Organization",
+      name: STUDIO_INFO.name,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: STUDIO_INFO.name,
+    },
+    mainEntityOfPage: `${SITE_URL}/journal/${entry.slug}`,
+  };
 
   return (
     <article className="bg-white text-[#25231F]">
+      <JsonLd data={articleSchema} />
+
       <header className="pt-36 pb-12 sm:pt-44 sm:pb-16">
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
           <Link
@@ -56,10 +96,11 @@ export default async function JournalArticlePage({ params }) {
       <section className="mx-auto max-w-5xl px-6 sm:px-10">
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7F6F3]">
           <Image
-            src={entry.image}
+            src={entry.image || "/images/hero-living.jpg"}
             alt={entry.title}
             fill
             priority
+            unoptimized={Boolean(entry.image?.startsWith("/uploads/"))}
             sizes="(max-width: 1024px) 100vw, 1024px"
             className="object-cover"
           />
@@ -67,10 +108,10 @@ export default async function JournalArticlePage({ params }) {
       </section>
 
       <section className="mx-auto max-w-3xl px-6 sm:px-10 py-16 sm:py-24 space-y-8">
-        {entry.body.map((paragraph, idx) => (
+        {paragraphs.map((paragraph, idx) => (
           <p
             key={idx}
-            className="font-sans text-base sm:text-lg font-light leading-[1.85] text-[#25231F]/85"
+            className="font-sans text-base sm:text-lg font-light leading-[1.85] text-[#000000]"
           >
             {paragraph}
           </p>

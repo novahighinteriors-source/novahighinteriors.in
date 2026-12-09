@@ -1,37 +1,41 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import FinalCta from "@/components/FinalCta";
-import { JOURNAL_ENTRIES } from "@/data/studioData";
+import { getPosts } from "@/lib/cmsStore";
 import { EditorialReveal, ParallaxImage } from "@/components/MotionPrimitives";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
-  title: "Journal",
+  title: "Journal & Interior Architecture Insights",
   description:
-    "Editorial essays on natural stone, architectural proportion, lighting choreography, and bespoke materiality by Nova High Interiors.",
+    "Editorial essays on natural stone, architectural proportion, lighting choreography, and bespoke materiality across Noida residences by Nova High Interiors.",
+  alternates: { canonical: "/journal" },
 };
 
 export default function JournalPage() {
+  const posts = getPosts();
+
   return (
     <div className="bg-white text-[#25231F]">
       <PageHeader
         eyebrow="Editorial Journal"
         title="Notes on"
         italicWord="Architecture & Materiality"
-        description="Essays, material studies, and studio perspectives on quiet luxury, spatial proportion, and enduring craftsmanship."
+        description="Essays, material studies, and Noida studio perspectives on quiet luxury, spatial proportion, and enduring craftsmanship."
       />
 
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-16 md:grid-cols-3">
-            {JOURNAL_ENTRIES.map((entry, idx) => (
+            {posts.map((entry, idx) => (
               <EditorialReveal key={entry.slug} delay={idx * 0.08}>
                 <article className="group">
                   <Link href={`/journal/${entry.slug}`} data-cursor="view" className="block">
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F7F6F3]">
                       <ParallaxImage
-                        src={entry.image}
+                        src={entry.image || "/images/hero-living.jpg"}
                         alt={entry.title}
                         className="h-full w-full"
                       />

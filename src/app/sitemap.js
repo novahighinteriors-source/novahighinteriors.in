@@ -3,11 +3,14 @@ import {
   PROJECTS,
   SERVICE_PAGES,
   NOIDA_LOCATIONS,
-  JOURNAL_ENTRIES,
 } from "@/data/studioData";
+import { getPosts } from "@/lib/cmsStore";
+
+export const dynamic = "force-dynamic";
 
 export default function sitemap() {
   const now = new Date();
+  const posts = getPosts();
 
   const staticRoutes = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
@@ -15,7 +18,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/projects`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/locations`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${SITE_URL}/journal`, lastModified: now, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${SITE_URL}/journal`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
   ];
 
@@ -40,11 +43,11 @@ export default function sitemap() {
     priority: 0.9,
   }));
 
-  const journalRoutes = JOURNAL_ENTRIES.map((entry) => ({
+  const journalRoutes = posts.map((entry) => ({
     url: `${SITE_URL}/journal/${entry.slug}`,
     lastModified: now,
     changeFrequency: "monthly",
-    priority: 0.7,
+    priority: 0.75,
   }));
 
   return [

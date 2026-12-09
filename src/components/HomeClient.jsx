@@ -25,7 +25,17 @@ import {
 } from "@/components/MotionPrimitives";
 import FinalCta from "@/components/FinalCta";
 
-export default function HomeClient() {
+export default function HomeClient({ banner }) {
+  const activeBanner = banner || {
+    eyebrow: "Nova High Interiors · Noida & Delhi NCR Design Studio",
+    headlineLine1: "Spaces Designed",
+    headlineItalic: "To Be Remembered.",
+    supportingText:
+      "We create timeless interiors where architecture, craftsmanship and everyday living come together.",
+    ctaPrimaryText: "Explore Our Projects",
+    ctaSecondaryText: "Start a Conversation",
+    image: "/images/hero-living.jpg",
+  };
   const prefersReduced = useReducedMotion();
   const heroRef = useRef(null);
   const { scrollYProgress: heroScroll } = useScroll({
@@ -62,10 +72,11 @@ export default function HomeClient() {
           className="absolute inset-0 will-change-transform"
         >
           <Image
-            src="/images/hero-living.jpg"
-            alt="Luxury architectural living room with travertine stone walls, warm walnut joinery, and sculptural bouclé sofa"
+            src={activeBanner.image || "/images/hero-living.jpg"}
+            alt={`${activeBanner.headlineLine1} ${activeBanner.headlineItalic}`}
             fill
             priority
+            unoptimized={Boolean(activeBanner.image?.startsWith("/uploads/"))}
             sizes="100vw"
             className="object-cover object-center"
           />
@@ -80,7 +91,7 @@ export default function HomeClient() {
               transition={{ duration: 0.75, delay: 0.15 }}
               className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#EAE5DC]/85"
             >
-              Nova High Interiors · Noida &amp; Delhi NCR Design Studio
+              {activeBanner.eyebrow}
             </motion.p>
 
             <motion.h1
@@ -89,10 +100,10 @@ export default function HomeClient() {
               transition={{ duration: 0.95, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="mt-5 font-serif text-5xl sm:text-7xl lg:text-[84px] font-light leading-[1.01] tracking-[-0.015em] text-white"
             >
-              Spaces Designed
+              {activeBanner.headlineLine1}
               <br />
               <span className="italic font-light text-[#EAE5DC]">
-                To Be Remembered.
+                {activeBanner.headlineItalic}
               </span>
             </motion.h1>
 
@@ -102,8 +113,7 @@ export default function HomeClient() {
               transition={{ duration: 0.9, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 max-w-xl font-sans text-base sm:text-lg font-light leading-relaxed text-[#EAE5DC]/90"
             >
-              We create timeless interiors where architecture, craftsmanship and
-              everyday living come together.
+              {activeBanner.supportingText}
             </motion.p>
 
             <motion.div
@@ -116,7 +126,7 @@ export default function HomeClient() {
                 href="/projects"
                 className="group inline-flex items-center gap-3 bg-white px-7 py-4 font-sans text-xs uppercase tracking-[0.2em] text-[#24231F] transition-all duration-300 hover:bg-[#A18A6B] hover:text-white"
               >
-                <span>Explore Our Projects</span>
+                <span>{activeBanner.ctaPrimaryText || "Explore Our Projects"}</span>
                 <ArrowUpRight
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={1.5}
@@ -127,7 +137,7 @@ export default function HomeClient() {
                 href="/contact"
                 className="inline-flex items-center gap-2 border border-white/45 px-7 py-4 font-sans text-xs uppercase tracking-[0.2em] text-white backdrop-blur-xs transition-all duration-300 hover:border-white hover:bg-white/10"
               >
-                <span>Start a Conversation</span>
+                <span>{activeBanner.ctaSecondaryText || "Start a Conversation"}</span>
               </Link>
             </motion.div>
           </div>

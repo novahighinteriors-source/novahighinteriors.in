@@ -135,9 +135,17 @@ export default function Footer() {
         {/* Bottom Copyright */}
         <div className="flex flex-col gap-4 pt-8 text-xs font-light text-[#EAE5DC]/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {STUDIO_INFO.name}. All rights reserved.</p>
-          <p className="tracking-wider uppercase text-[10px]">
-            Architecture · Interiors · Turnkey Craftsmanship
-          </p>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/admin"
+              className="uppercase tracking-wider text-[10px] text-[#EAE5DC]/50 transition-colors hover:text-[#A18A6B]"
+            >
+              Studio CMS
+            </Link>
+            <p className="tracking-wider uppercase text-[10px]">
+              Architecture · Interiors · Turnkey Craftsmanship
+            </p>
+          </div>
         </div>
       </div>
     </footer>
