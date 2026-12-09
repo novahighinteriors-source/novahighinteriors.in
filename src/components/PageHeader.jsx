@@ -2,7 +2,7 @@ import { EditorialReveal } from "@/components/MotionPrimitives";
 
 export default function PageHeader({ eyebrow, title, italicWord, description }) {
   return (
-    <section className="border-b border-[#25231F]/10 bg-[#F5F2EC] pt-36 pb-16 sm:pt-44 sm:pb-24">
+    <section className="border-b border-[#25231F]/10 bg-white pt-36 pb-16 sm:pt-44 sm:pb-24">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
         <EditorialReveal>
           <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A18A6B]">

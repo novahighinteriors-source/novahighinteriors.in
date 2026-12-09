@@ -50,7 +50,7 @@ export default function HomeClient() {
   const activeTestimonial = SAMPLE_TESTIMONIALS[testimonialIdx];
 
   return (
-    <div className="bg-[#F5F2EC] text-[#25231F]">
+    <div className="bg-white text-[#25231F]">
       {/* SECTION 2: CINEMATIC HERO */}
       <section
         ref={heroRef}
@@ -113,7 +113,7 @@ export default function HomeClient() {
             >
               <Link
                 href="/projects"
-                className="group inline-flex items-center gap-3 bg-[#F5F2EC] px-7 py-4 font-sans text-xs uppercase tracking-[0.2em] text-[#24231F] transition-all duration-300 hover:bg-[#A18A6B] hover:text-white"
+                className="group inline-flex items-center gap-3 bg-white px-7 py-4 font-sans text-xs uppercase tracking-[0.2em] text-[#24231F] transition-all duration-300 hover:bg-[#A18A6B] hover:text-white"
               >
                 <span>Explore Our Projects</span>
                 <ArrowUpRight
@@ -156,7 +156,7 @@ export default function HomeClient() {
       {/* SECTION 3: STUDIO INTRODUCTION */}
       <section
         id="studio-intro"
-        className="bg-[#F5F2EC] py-24 sm:py-32 lg:py-40"
+        className="bg-white py-24 sm:py-32 lg:py-40"
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -241,7 +241,7 @@ export default function HomeClient() {
       </section>
 
       {/* SECTION 4: SELECTED PROJECTS */}
-      <section className="bg-[#EAE5DC] py-24 sm:py-32 lg:py-36">
+      <section className="bg-[#F7F6F3] py-24 sm:py-32 lg:py-36">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-[#25231F]/12 pb-10">
             <div>
@@ -341,7 +341,7 @@ export default function HomeClient() {
       </section>
 
       {/* SECTION 5: OUR EXPERTISE */}
-      <section className="bg-[#F5F2EC] py-24 sm:py-32 lg:py-36">
+      <section className="bg-white py-24 sm:py-32 lg:py-36">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -364,7 +364,7 @@ export default function HomeClient() {
 
               {/* Editorial Sticky Preview Image on Desktop */}
               <div className="mt-10 hidden lg:block">
-                <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden bg-[#EAE5DC]">
+                <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden bg-[#F7F6F3]">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeService.slug}
@@ -480,7 +480,7 @@ export default function HomeClient() {
       </section>
 
       {/* SECTION 7: OUR PROCESS (Horizontal Editorial Timeline) */}
-      <section className="bg-[#EAE5DC] py-24 sm:py-32">
+      <section className="bg-[#F7F6F3] py-24 sm:py-32">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-14">
             <EditorialReveal>
@@ -511,7 +511,7 @@ export default function HomeClient() {
                   <div className="relative pt-2 lg:pt-12">
                     {/* Timeline Marker */}
                     <div className="mb-4 flex items-center gap-3 lg:absolute lg:top-0 lg:left-0 lg:mb-0">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#25231F]/20 bg-[#EAE5DC] font-sans text-[11px] tracking-[0.2em] text-[#25231F]">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#25231F]/20 bg-[#F7F6F3] font-sans text-[11px] tracking-[0.2em] text-[#25231F]">
                         {item.step}
                       </span>
                     </div>
@@ -531,7 +531,7 @@ export default function HomeClient() {
       </section>
 
       {/* SECTION 8: PROJECT SHOWCASE GALLERY */}
-      <section className="bg-[#F5F2EC] py-24 sm:py-32 lg:py-36">
+      <section className="bg-white py-24 sm:py-32 lg:py-36">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-14">
             <EditorialReveal>
@@ -557,7 +557,7 @@ export default function HomeClient() {
             {SHOWCASE_GALLERY.map((item, idx) => (
               <div key={item.label} className={item.span}>
                 <EditorialReveal delay={0.04 * idx} className="h-full">
-                  <div className="group relative h-full w-full overflow-hidden bg-[#EAE5DC]">
+                  <div className="group relative h-full w-full overflow-hidden bg-[#F7F6F3]">
                     <Image
                       src={item.image}
                       alt={`${item.label} — ${item.caption}`}
@@ -583,7 +583,7 @@ export default function HomeClient() {
       </section>
 
       {/* SECTION 9: TESTIMONIALS (Clearly marked sample placeholders) */}
-      <section className="border-t border-[#25231F]/10 bg-[#EAE5DC] py-24 sm:py-32">
+      <section className="border-t border-[#25231F]/10 bg-[#F7F6F3] py-24 sm:py-32">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="mx-auto max-w-4xl text-center">
             <EditorialReveal>

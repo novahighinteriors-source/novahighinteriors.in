@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #F5F2EC;
-  --color-stone: #EAE5DC;
+  --color-cream: #FFFFFF;
+  --color-stone: #F7F6F3;
   --color-ink: #25231F;
   --color-muted: #77736B;
   --color-bronze: #A18A6B;
@@ -16,7 +16,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F5F2EC;
+    background-color: #FFFFFF;
     color: #25231F;
     font-family: var(--font-manrope), sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -24,7 +24,7 @@
   }
 
   body {
-    background-color: #F5F2EC;
+    background-color: #FFFFFF;
     color: #25231F;
     overflow-x: hidden;
   }
@@ -42,7 +42,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F2EC;
+  background: #FFFFFF;
 }
 
 ::-webkit-scrollbar-thumb {

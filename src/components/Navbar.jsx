@@ -43,10 +43,10 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-[#F5F2EC]/95 backdrop-blur-md border-b border-[#25231F]/10 py-4"
+            ? "bg-white/95 backdrop-blur-md border-b border-[#25231F]/10 py-4"
             : isDarkHeroPage
             ? "bg-gradient-to-b from-[#24231F]/55 via-[#24231F]/20 to-transparent py-6"
-            : "bg-[#F5F2EC]/90 backdrop-blur-md border-b border-[#25231F]/8 py-5"
+            : "bg-white/92 backdrop-blur-md border-b border-[#25231F]/8 py-5"
         }`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14">

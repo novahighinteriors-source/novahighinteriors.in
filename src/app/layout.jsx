@@ -37,7 +37,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
-      <body className="bg-[#F5F2EC] text-[#25231F] font-sans antialiased selection:bg-[#A18A6B]/20">
+      <body className="bg-white text-[#25231F] font-sans antialiased selection:bg-[#A18A6B]/20">
         <ClientShell>{children}</ClientShell>
       </body>
     </html>

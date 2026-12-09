@@ -78,7 +78,7 @@ export function ParallaxImage({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden bg-[#EAE5DC] ${className}`}
+      className={`relative overflow-hidden bg-[#F7F6F3] ${className}`}
     >
       <motion.div
         style={{ y }}
