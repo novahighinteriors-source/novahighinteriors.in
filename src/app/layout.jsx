@@ -1,6 +1,8 @@
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import ClientShell from "@/components/ClientShell";
+import JsonLd from "@/components/JsonLd";
+import { NOIDA_LOCATIONS, SITE_URL, STUDIO_INFO } from "@/data/studioData";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -18,26 +20,88 @@ const manrope = Manrope({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Nova High Interiors | Luxury Interior Architecture & Design Studio",
-    template: "%s | Nova High Interiors",
+    default:
+      "Nova High Interiors | Luxury Interior Designer in Noida & Delhi NCR",
+    template: "%s | Nova High Interiors Noida",
   },
   description:
-    "Nova High Interiors is a luxury interior design and spatial architecture studio crafting timeless residences, villas, penthouses, and bespoke commercial environments.",
+    "Nova High Interiors is a luxury interior design and spatial architecture studio in Noida crafting residences, Sector 150 & 128 villas, penthouses, and turnkey commercial spaces across Noida, Greater Noida & Delhi NCR.",
   keywords: [
-    "luxury interior design studio",
-    "interior architecture",
-    "luxury villa design",
-    "turnkey interior solutions",
-    "residential interior design",
+    "luxury interior designer in Noida",
+    "interior design studio Noida",
+    "turnkey interior designers Noida",
+    "luxury villa interior design Noida Expressway",
+    "Sector 15A Noida interior designer",
+    "Sector 44 Noida interior architect",
+    "Sector 150 Noida penthouse interiors",
+    "Sector 62 Noida office interior design",
+    "Greater Noida luxury interior designer",
     "Nova High Interiors",
   ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE_URL,
+    siteName: STUDIO_INFO.name,
+    title: "Nova High Interiors | Luxury Interior Designer in Noida",
+    description:
+      "Timeless residential, villa, penthouse, and turnkey commercial interior architecture across Noida, Greater Noida, and Delhi NCR.",
+    images: [
+      {
+        url: "/images/hero-living.jpg",
+        width: 1200,
+        height: 675,
+        alt: "Nova High Interiors — Luxury Interior Architecture in Noida",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }) {
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "InteriorDesigner",
+    name: STUDIO_INFO.name,
+    url: SITE_URL,
+    image: `${SITE_URL}/images/hero-living.jpg`,
+    email: STUDIO_INFO.email,
+    description: STUDIO_INFO.tagline,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Sector 18 & Noida Expressway",
+      addressLocality: STUDIO_INFO.city,
+      addressRegion: STUDIO_INFO.state,
+      postalCode: STUDIO_INFO.postalCode,
+      addressCountry: STUDIO_INFO.country,
+    },
+    areaServed: NOIDA_LOCATIONS.map((loc) => ({
+      "@type": "Place",
+      name: `${loc.areaLabel} (${loc.sectors})`,
+    })),
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "10:00",
+        closes: "19:00",
+      },
+    ],
+    sameAs: [STUDIO_INFO.instagram, STUDIO_INFO.pinterest],
+  };
+
   return (
     <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
       <body className="bg-white text-[#25231F] font-sans antialiased selection:bg-[#A18A6B]/20">
+        <JsonLd data={localBusinessSchema} />
         <ClientShell>{children}</ClientShell>
       </body>
     </html>

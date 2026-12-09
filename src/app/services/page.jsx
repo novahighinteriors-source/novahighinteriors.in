@@ -6,9 +6,10 @@ import { EXPERTISE_SERVICES } from "@/data/studioData";
 import { EditorialReveal, ParallaxImage } from "@/components/MotionPrimitives";
 
 export const metadata = {
-  title: "Services & Expertise",
+  title: "Interior Design & Turnkey Services in Noida",
   description:
-    "Explore Nova High Interiors services: Residential Interior Design, Luxury Villa Design, Commercial Interiors, Architecture & Space Planning, and Turnkey Solutions.",
+    "Explore Nova High Interiors services in Noida & NCR: Residential Interior Design, Luxury Villa Design, Commercial Interiors, Architecture & Space Planning, and Turnkey Solutions.",
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesOverviewPage() {

@@ -10,13 +10,14 @@ import {
   useReducedMotion,
   AnimatePresence,
 } from "framer-motion";
-import { ArrowUpRight, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import {
   PROJECTS,
   EXPERTISE_SERVICES,
   PROCESS_STEPS,
   SHOWCASE_GALLERY,
   SAMPLE_TESTIMONIALS,
+  NOIDA_LOCATIONS,
 } from "@/data/studioData";
 import {
   EditorialReveal,
@@ -79,7 +80,7 @@ export default function HomeClient() {
               transition={{ duration: 0.75, delay: 0.15 }}
               className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#EAE5DC]/85"
             >
-              Nova High Interiors · Architectural Design Studio
+              Nova High Interiors · Noida &amp; Delhi NCR Design Studio
             </motion.p>
 
             <motion.h1
@@ -134,7 +135,7 @@ export default function HomeClient() {
           {/* Subtle Scroll Indicator */}
           <div className="mt-12 hidden sm:flex items-center justify-between border-t border-white/15 pt-6">
             <span className="font-sans text-[10px] uppercase tracking-[0.28em] text-[#EAE5DC]/70">
-              Residences · Villas · Penthouses · Commercial
+              Noida · Greater Noida · Noida Expressway · Delhi NCR
             </span>
             <a
               href="#studio-intro"
@@ -582,13 +583,74 @@ export default function HomeClient() {
         </div>
       </section>
 
+      {/* SECTION 8B: NOIDA LOCATION-WISE EXPERTISE */}
+      <section className="border-t border-[#25231F]/10 bg-white py-24 sm:py-32">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-[#25231F]/12 pb-10">
+            <EditorialReveal>
+              <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A18A6B]">
+                07 · Noida &amp; NCR Local Presence
+              </p>
+              <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light text-[#25231F]">
+                Location-Wise{" "}
+                <span className="italic font-normal text-[#000000]">
+                  Noida Expertise
+                </span>
+              </h2>
+            </EditorialReveal>
+
+            <EditorialReveal delay={0.1}>
+              <Link
+                href="/locations"
+                className="group inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.22em] text-[#25231F] transition-colors hover:text-[#A18A6B]"
+              >
+                <span>All Noida Corridors</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+            </EditorialReveal>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {NOIDA_LOCATIONS.map((loc, idx) => (
+              <EditorialReveal key={loc.slug} delay={idx * 0.04}>
+                <Link
+                  href={`/locations/${loc.slug}`}
+                  className="group flex h-full flex-col justify-between border border-[#25231F]/12 bg-[#F7F6F3] p-8 transition-colors duration-300 hover:border-[#A18A6B]"
+                >
+                  <div>
+                    <div className="flex items-center gap-2 font-sans text-[10px] uppercase tracking-[0.22em] text-[#A18A6B]">
+                      <MapPin className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      <span>{loc.areaLabel}</span>
+                    </div>
+                    <p className="mt-2 font-sans text-[11px] tracking-[0.12em] text-[#000000]">
+                      {loc.sectors}
+                    </p>
+                    <h3 className="mt-4 font-serif text-2xl font-light leading-snug text-[#25231F] transition-colors group-hover:text-[#A18A6B]">
+                      {loc.headline}
+                    </h3>
+                    <p className="mt-3 font-sans text-sm font-light leading-relaxed text-[#000000]">
+                      {loc.shortDesc}
+                    </p>
+                  </div>
+
+                  <span className="mt-6 inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-[#25231F] group-hover:text-[#A18A6B]">
+                    <span>View Area Guide</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </span>
+                </Link>
+              </EditorialReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 9: TESTIMONIALS (Clearly marked sample placeholders) */}
       <section className="border-t border-[#25231F]/10 bg-[#F7F6F3] py-24 sm:py-32">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="mx-auto max-w-4xl text-center">
             <EditorialReveal>
               <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A18A6B]">
-                07 · Client Perspectives · Sample Placeholder Content
+                08 · Client Perspectives · Sample Placeholder Content
               </p>
             </EditorialReveal>
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { NAV_LINKS, SERVICE_PAGES, STUDIO_INFO } from "@/data/studioData";
+import { NAV_LINKS, NOIDA_LOCATIONS, SERVICE_PAGES, STUDIO_INFO } from "@/data/studioData";
 
 export default function Footer() {
   const serviceEntries = Object.entries(SERVICE_PAGES);
@@ -20,9 +20,9 @@ export default function Footer() {
               </span>
             </Link>
             <p className="max-w-sm font-sans text-sm font-light leading-relaxed text-[#EAE5DC]/70">
-              An international interior architecture and spatial design studio
-              crafting serene residences, coastal villas, penthouses, and
-              gallery-grade commercial spaces.
+              An architectural and luxury interior design studio in Noida
+              crafting serene residences, Sector 128–150 villas, penthouses,
+              and gallery-grade commercial spaces across Delhi NCR.
             </p>
             <div className="flex items-center gap-6 pt-2">
               <a
@@ -99,6 +99,7 @@ export default function Footer() {
                 </a>
               </p>
               <p>{STUDIO_INFO.address}</p>
+              <p className="text-xs text-[#EAE5DC]/70">{STUDIO_INFO.serviceAreaLabel}</p>
               <p className="text-xs text-[#EAE5DC]/55">{STUDIO_INFO.hours}</p>
               <div className="pt-2">
                 <Link
@@ -110,6 +111,24 @@ export default function Footer() {
                 </Link>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Noida Location Links Strip for Local SEO */}
+        <div className="border-b border-white/10 py-6">
+          <p className="font-sans text-[10px] uppercase tracking-[0.24em] text-[#A18A6B]">
+            Noida &amp; NCR Service Corridors
+          </p>
+          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            {NOIDA_LOCATIONS.map((loc) => (
+              <Link
+                key={loc.slug}
+                href={`/locations/${loc.slug}`}
+                className="font-sans text-xs font-light text-[#EAE5DC]/70 transition-colors hover:text-white"
+              >
+                {loc.areaLabel}
+              </Link>
+            ))}
           </div>
         </div>
 

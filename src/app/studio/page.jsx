@@ -7,9 +7,10 @@ import { EditorialReveal, ParallaxImage } from "@/components/MotionPrimitives";
 import { PROCESS_STEPS } from "@/data/studioData";
 
 export const metadata = {
-  title: "About Studio",
+  title: "About Studio in Noida",
   description:
-    "Discover Nova High Interiors—our architectural ethos, material library, multidisciplinary team, and six-stage design-to-handover methodology.",
+    "Discover Nova High Interiors—our Noida-based architectural ethos, natural stone material library, and six-stage turnkey design-to-handover methodology across Noida & NCR.",
+  alternates: { canonical: "/studio" },
 };
 
 const VALUES = [

@@ -2,9 +2,10 @@ import PageHeader from "@/components/PageHeader";
 import ContactClient from "@/components/ContactClient";
 
 export const metadata = {
-  title: "Contact & Start a Project",
+  title: "Contact Nova High Interiors Noida | Start a Project",
   description:
-    "Start a project with Nova High Interiors. Submit your residential, luxury villa, or commercial design brief or reach us via WhatsApp and email.",
+    "Start a residential, luxury villa, penthouse, or commercial interior design project in Noida, Greater Noida & Delhi NCR with Nova High Interiors.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

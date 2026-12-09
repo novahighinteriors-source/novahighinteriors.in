@@ -158,6 +158,9 @@ export default function ContactClient() {
                     <p className="mt-0.5 font-sans text-xs font-light text-[#000000]">
                       {STUDIO_INFO.address}
                     </p>
+                    <p className="mt-0.5 font-sans text-xs font-light text-[#000000]">
+                      Serving: {STUDIO_INFO.serviceAreaLabel}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -349,7 +352,7 @@ export default function ContactClient() {
                         type="text"
                         value={form.location}
                         onChange={(e) => handleChange("location", e.target.value)}
-                        placeholder="City & neighbourhood"
+                        placeholder="e.g., Sector 44 / Sector 150, Noida"
                         aria-invalid={Boolean(errors.location)}
                         className="mt-2 w-full border-b border-[#25231F]/25 bg-transparent py-3 font-sans text-sm text-[#25231F] placeholder:text-[#000000]/60 focus:border-[#A18A6B] focus:outline-none"
                       />
