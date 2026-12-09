@@ -63,20 +63,20 @@ export default function StudioPage() {
                 </p>
                 <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light leading-[1.1] text-[#25231F]">
                   Beyond Interiors.{" "}
-                  <span className="italic font-normal text-[#77736B]">
+                  <span className="italic font-normal text-[#000000]">
                     We Create Experiences.
                   </span>
                 </h2>
               </EditorialReveal>
 
               <EditorialReveal delay={0.1}>
-                <p className="font-sans text-base font-light leading-relaxed text-[#77736B]">
+                <p className="font-sans text-base font-light leading-relaxed text-[#000000]">
                   Every space tells a story. Our practice approaches interiors
                   from the inside out—beginning with volumetric proportion,
                   daylight choreography, and structural clarity before introducing
                   hand-selected stones, bespoke millwork, and tactile textiles.
                 </p>
-                <p className="mt-5 font-sans text-base font-light leading-relaxed text-[#77736B]">
+                <p className="mt-5 font-sans text-base font-light leading-relaxed text-[#000000]">
                   Rather than pursuing fleeting seasonal aesthetics, we partner
                   with discerning homeowners, architects, and founders to craft
                   environments that feel deeply grounded, calm, and unmistakably
@@ -109,7 +109,7 @@ export default function StudioPage() {
             </p>
             <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light text-[#25231F]">
               How We{" "}
-              <span className="italic font-normal text-[#77736B]">Think</span>
+              <span className="italic font-normal text-[#000000]">Think</span>
             </h2>
           </EditorialReveal>
 
@@ -123,7 +123,7 @@ export default function StudioPage() {
                   <h3 className="mt-4 font-serif text-3xl font-light text-[#25231F]">
                     {val.title}
                   </h3>
-                  <p className="mt-4 font-sans text-sm font-light leading-relaxed text-[#77736B]">
+                  <p className="mt-4 font-sans text-sm font-light leading-relaxed text-[#000000]">
                     {val.desc}
                   </p>
                 </div>
@@ -144,11 +144,11 @@ export default function StudioPage() {
                 </p>
                 <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light text-[#25231F]">
                   Six Stages of{" "}
-                  <span className="italic font-normal text-[#77736B]">
+                  <span className="italic font-normal text-[#000000]">
                     Precision
                   </span>
                 </h2>
-                <p className="mt-5 font-sans text-sm font-light leading-relaxed text-[#77736B]">
+                <p className="mt-5 font-sans text-sm font-light leading-relaxed text-[#000000]">
                   Every commission follows our disciplined six-stage methodology,
                   protecting design integrity, schedule certainty, and artisan
                   detailing from concept sketch to final styling.
@@ -168,7 +168,7 @@ export default function StudioPage() {
                     <h3 className="mt-2 font-serif text-2xl font-light text-[#25231F]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 font-sans text-xs font-light leading-relaxed text-[#77736B]">
+                    <p className="mt-2 font-sans text-xs font-light leading-relaxed text-[#000000]">
                       {item.description}
                     </p>
                   </div>

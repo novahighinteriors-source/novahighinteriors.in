@@ -112,11 +112,11 @@ export default function ContactClient() {
               </p>
               <h2 className="mt-4 font-serif text-3xl sm:text-5xl font-light leading-tight text-[#25231F]">
                 Begin a{" "}
-                <span className="italic font-normal text-[#77736B]">
+                <span className="italic font-normal text-[#000000]">
                   Dialogue
                 </span>
               </h2>
-              <p className="mt-5 font-sans text-sm sm:text-base font-light leading-relaxed text-[#77736B]">
+              <p className="mt-5 font-sans text-sm sm:text-base font-light leading-relaxed text-[#000000]">
                 We accept a select number of residential, villa, and commercial
                 commissions each year to ensure principal-level creative
                 stewardship throughout every phase.
@@ -131,7 +131,7 @@ export default function ContactClient() {
                     strokeWidth={1.5}
                   />
                   <div>
-                    <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#77736B]">
+                    <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#000000]">
                       Studio Email
                     </p>
                     <a
@@ -149,13 +149,13 @@ export default function ContactClient() {
                     strokeWidth={1.5}
                   />
                   <div>
-                    <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#77736B]">
+                    <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#000000]">
                       Consultation Hours
                     </p>
                     <p className="mt-1 font-sans text-sm font-light text-[#25231F]">
                       {STUDIO_INFO.hours}
                     </p>
-                    <p className="mt-0.5 font-sans text-xs font-light text-[#77736B]">
+                    <p className="mt-0.5 font-sans text-xs font-light text-[#000000]">
                       {STUDIO_INFO.address}
                     </p>
                   </div>
@@ -172,7 +172,7 @@ export default function ContactClient() {
                 <h3 className="mt-2 font-serif text-2xl font-light text-[#25231F]">
                   Prefer WhatsApp?
                 </h3>
-                <p className="mt-2 font-sans text-sm font-light leading-relaxed text-[#77736B]">
+                <p className="mt-2 font-sans text-sm font-light leading-relaxed text-[#000000]">
                   Share floor plans, site photographs, or your initial project
                   brief directly with our studio team on WhatsApp.
                 </p>
@@ -203,7 +203,7 @@ export default function ContactClient() {
                     Thank You,{" "}
                     <span className="italic">{form.fullName}.</span>
                   </h3>
-                  <p className="mt-4 max-w-xl font-sans text-base font-light leading-relaxed text-[#77736B]">
+                  <p className="mt-4 max-w-xl font-sans text-base font-light leading-relaxed text-[#000000]">
                     Your project brief for{" "}
                     <strong className="font-normal text-[#25231F]">
                       {form.propertyType}
@@ -238,7 +238,7 @@ export default function ContactClient() {
                         setForm(INITIAL_FORM);
                         setSubmitted(false);
                       }}
-                      className="px-4 py-4 font-sans text-xs uppercase tracking-[0.2em] text-[#77736B] underline underline-offset-4 hover:text-[#25231F]"
+                      className="px-4 py-4 font-sans text-xs uppercase tracking-[0.2em] text-[#000000] underline underline-offset-4 hover:text-[#25231F]"
                     >
                       Submit Another Enquiry
                     </button>
@@ -276,7 +276,7 @@ export default function ContactClient() {
                         onChange={(e) => handleChange("fullName", e.target.value)}
                         placeholder="Your full name"
                         aria-invalid={Boolean(errors.fullName)}
-                        className="mt-2 w-full border-b border-[#25231F]/25 bg-transparent py-3 font-sans text-sm text-[#25231F] placeholder:text-[#77736B]/60 focus:border-[#A18A6B] focus:outline-none"
+                        className="mt-2 w-full border-b border-[#25231F]/25 bg-transparent py-3 font-sans text-sm text-[#25231F] placeholder:text-[#000000]/60 focus:border-[#A18A6B] focus:outline-none"
                       />
                       {errors.fullName && (
                         <p className="mt-1.5 font-sans text-xs text-[#9E4735]">
@@ -301,7 +301,7 @@ export default function ContactClient() {
                         onChange={(e) => handleChange("email", e.target.value)}
                         placeholder="you@domain.com"
                         aria-invalid={Boolean(errors.email)}
-                        className="mt-2 w-full border-b border-[#25231F]/25 bg-transparent py-3 font-sans text-sm text-[#25231F] placeholder:text-[#77736B]/60 focus:border-[#A18A6B] focus:outline-none"
+                        className="mt-2 w-full border-b border-[#25231F]/25 bg-transparent py-3 font-sans text-sm text-[#25231F] placeholder:text-[#000000]/60 focus:border-[#A18A6B] focus:outline-none"
                       />
                       {errors.email && (
                         <p className="mt-1.5 font-sans text-xs text-[#9E4735]">
@@ -326,7 +326,7 @@ export default function ContactClient() {
                         onChange={(e) => handleChange("phone", e.target.value)}
                         placeholder="+91 98XXX XXXXX"
                         aria-invalid={Boolean(errors.phone)}
-                        className="mt-2 w-full border-b border-[#25231F]/25 bg-transparent py-3 font-sans text-sm text-[#25231F] placeholder:text-[#77736B]/60 focus:border-[#A18A6B] focus:outline-none"
+                        className="mt-2 w-full border-b border-[#25231F]/25 bg-transparent py-3 font-sans text-sm text-[#25231F] placeholder:text-[#000000]/60 focus:border-[#A18A6B] focus:outline-none"
                       />
                       {errors.phone && (
                         <p className="mt-1.5 font-sans text-xs text-[#9E4735]">
@@ -351,7 +351,7 @@ export default function ContactClient() {
                         onChange={(e) => handleChange("location", e.target.value)}
                         placeholder="City & neighbourhood"
                         aria-invalid={Boolean(errors.location)}
-                        className="mt-2 w-full border-b border-[#25231F]/25 bg-transparent py-3 font-sans text-sm text-[#25231F] placeholder:text-[#77736B]/60 focus:border-[#A18A6B] focus:outline-none"
+                        className="mt-2 w-full border-b border-[#25231F]/25 bg-transparent py-3 font-sans text-sm text-[#25231F] placeholder:text-[#000000]/60 focus:border-[#A18A6B] focus:outline-none"
                       />
                       {errors.location && (
                         <p className="mt-1.5 font-sans text-xs text-[#9E4735]">
@@ -441,7 +441,7 @@ export default function ContactClient() {
                       }
                       placeholder="Share approximate square footage, desired architectural aesthetic, current construction stage, and target timeline..."
                       aria-invalid={Boolean(errors.requirements)}
-                      className="mt-2 w-full border border-[#25231F]/20 bg-[#F7F6F3]/60 p-4 font-sans text-sm text-[#25231F] placeholder:text-[#77736B]/60 focus:border-[#A18A6B] focus:outline-none"
+                      className="mt-2 w-full border border-[#25231F]/20 bg-[#F7F6F3]/60 p-4 font-sans text-sm text-[#25231F] placeholder:text-[#000000]/60 focus:border-[#A18A6B] focus:outline-none"
                     />
                     {errors.requirements && (
                       <p className="mt-1.5 font-sans text-xs text-[#9E4735]">
@@ -458,7 +458,7 @@ export default function ContactClient() {
                       <span>Submit Project Enquiry</span>
                       <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                     </button>
-                    <p className="font-sans text-xs font-light text-[#77736B]">
+                    <p className="font-sans text-xs font-light text-[#000000]">
                       Confidential consultation · Response within 24 hours
                     </p>
                   </div>

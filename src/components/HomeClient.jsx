@@ -186,14 +186,14 @@ export default function HomeClient() {
                 <h2 className="mt-5 font-serif text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.08] tracking-tight text-[#25231F]">
                   Beyond Interiors.
                   <br />
-                  <span className="italic font-normal text-[#77736B]">
+                  <span className="italic font-normal text-[#000000]">
                     We Create Experiences.
                   </span>
                 </h2>
               </EditorialReveal>
 
               <EditorialReveal delay={0.2}>
-                <p className="mt-8 max-w-lg font-sans text-base sm:text-lg font-light leading-relaxed text-[#77736B]">
+                <p className="mt-8 max-w-lg font-sans text-base sm:text-lg font-light leading-relaxed text-[#000000]">
                   Every space tells a story. Our approach combines thoughtful
                   planning, refined materials and timeless aesthetics to create
                   environments that feel personal, functional and extraordinary.
@@ -206,7 +206,7 @@ export default function HomeClient() {
                     <p className="font-serif text-3xl font-light text-[#25231F]">
                       Architectural
                     </p>
-                    <p className="mt-1 font-sans text-xs uppercase tracking-[0.18em] text-[#77736B]">
+                    <p className="mt-1 font-sans text-xs uppercase tracking-[0.18em] text-[#000000]">
                       Proportion First
                     </p>
                   </div>
@@ -214,7 +214,7 @@ export default function HomeClient() {
                     <p className="font-serif text-3xl font-light text-[#25231F]">
                       Turnkey
                     </p>
-                    <p className="mt-1 font-sans text-xs uppercase tracking-[0.18em] text-[#77736B]">
+                    <p className="mt-1 font-sans text-xs uppercase tracking-[0.18em] text-[#000000]">
                       Concept to Handover
                     </p>
                   </div>
@@ -251,7 +251,7 @@ export default function HomeClient() {
                 </p>
                 <h2 className="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#25231F]">
                   Curated{" "}
-                  <span className="italic font-normal text-[#77736B]">
+                  <span className="italic font-normal text-[#000000]">
                     Commissions
                   </span>
                 </h2>
@@ -311,7 +311,7 @@ export default function HomeClient() {
 
                       <div className="mt-5 flex items-start justify-between gap-4 border-b border-[#25231F]/12 pb-5">
                         <div>
-                          <div className="flex items-center gap-3 font-sans text-[10px] uppercase tracking-[0.22em] text-[#77736B]">
+                          <div className="flex items-center gap-3 font-sans text-[10px] uppercase tracking-[0.22em] text-[#000000]">
                             <span>{project.category}</span>
                             <span className="h-1 w-1 rounded-full bg-[#A18A6B]" />
                             <span>{project.location}</span>
@@ -322,7 +322,7 @@ export default function HomeClient() {
                         </div>
 
                         <div className="flex flex-col items-end shrink-0 pt-1">
-                          <span className="font-sans text-[11px] tracking-[0.18em] text-[#77736B]">
+                          <span className="font-sans text-[11px] tracking-[0.18em] text-[#000000]">
                             {project.year}
                           </span>
                           <span className="mt-2 inline-flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.18em] text-[#25231F] group-hover:text-[#A18A6B]">
@@ -351,11 +351,11 @@ export default function HomeClient() {
                 </p>
                 <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light leading-tight text-[#25231F]">
                   Disciplines of{" "}
-                  <span className="italic font-normal text-[#77736B]">
+                  <span className="italic font-normal text-[#000000]">
                     Spatial Craft
                   </span>
                 </h2>
-                <p className="mt-5 max-w-md font-sans text-sm sm:text-base font-light leading-relaxed text-[#77736B]">
+                <p className="mt-5 max-w-md font-sans text-sm sm:text-base font-light leading-relaxed text-[#000000]">
                   From early architectural space planning to bespoke furniture
                   and turnkey site delivery, our multidisciplinary practice guards
                   every detail.
@@ -416,7 +416,7 @@ export default function HomeClient() {
                             >
                               {service.title}
                             </h3>
-                            <p className="mt-2 max-w-lg font-sans text-sm font-light leading-relaxed text-[#77736B]">
+                            <p className="mt-2 max-w-lg font-sans text-sm font-light leading-relaxed text-[#000000]">
                               {service.shortDesc}
                             </p>
                           </div>
@@ -489,11 +489,11 @@ export default function HomeClient() {
               </p>
               <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light text-[#25231F]">
                 From Vision to{" "}
-                <span className="italic font-normal text-[#77736B]">Handover</span>
+                <span className="italic font-normal text-[#000000]">Handover</span>
               </h2>
             </EditorialReveal>
             <EditorialReveal delay={0.1}>
-              <p className="max-w-md font-sans text-sm font-light leading-relaxed text-[#77736B]">
+              <p className="max-w-md font-sans text-sm font-light leading-relaxed text-[#000000]">
                 A structured, transparent architectural workflow guiding each
                 commission through six disciplined stages.
               </p>
@@ -519,7 +519,7 @@ export default function HomeClient() {
                     <h3 className="font-serif text-xl sm:text-2xl font-normal leading-snug text-[#25231F]">
                       {item.title}
                     </h3>
-                    <p className="mt-3 font-sans text-xs sm:text-sm font-light leading-relaxed text-[#77736B]">
+                    <p className="mt-3 font-sans text-xs sm:text-sm font-light leading-relaxed text-[#000000]">
                       {item.description}
                     </p>
                   </div>
@@ -540,13 +540,13 @@ export default function HomeClient() {
               </p>
               <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light text-[#25231F]">
                 Architectural{" "}
-                <span className="italic font-normal text-[#77736B]">
+                <span className="italic font-normal text-[#000000]">
                   Atmospheres
                 </span>
               </h2>
             </EditorialReveal>
             <EditorialReveal delay={0.1}>
-              <p className="max-w-md font-sans text-sm font-light leading-relaxed text-[#77736B]">
+              <p className="max-w-md font-sans text-sm font-light leading-relaxed text-[#000000]">
                 Living salons, tranquil bedrooms, monolithic kitchens, spa baths,
                 custom furniture, and sculptural staircases.
               </p>
@@ -608,7 +608,7 @@ export default function HomeClient() {
                     <p className="font-sans text-xs uppercase tracking-[0.22em] text-[#25231F]">
                       {activeTestimonial.attribution}
                     </p>
-                    <p className="font-sans text-[11px] text-[#77736B]">
+                    <p className="font-sans text-[11px] text-[#000000]">
                       {activeTestimonial.projectRef} — Illustrative sample text awaiting verified client reviews
                     </p>
                   </div>
@@ -629,7 +629,7 @@ export default function HomeClient() {
               >
                 <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
               </button>
-              <span className="font-sans text-xs tracking-[0.25em] text-[#77736B]">
+              <span className="font-sans text-xs tracking-[0.25em] text-[#000000]">
                 0{testimonialIdx + 1} / 0{SAMPLE_TESTIMONIALS.length}
               </span>
               <button

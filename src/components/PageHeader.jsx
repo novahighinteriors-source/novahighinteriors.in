@@ -21,7 +21,7 @@ export default function PageHeader({ eyebrow, title, italicWord, description }) 
 
         {description && (
           <EditorialReveal delay={0.16}>
-            <p className="mt-6 max-w-2xl font-sans text-base sm:text-lg font-light leading-relaxed text-[#77736B]">
+            <p className="mt-6 max-w-2xl font-sans text-base sm:text-lg font-light leading-relaxed text-[#000000]">
               {description}
             </p>
           </EditorialReveal>

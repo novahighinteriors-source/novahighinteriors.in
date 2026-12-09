@@ -56,7 +56,7 @@ export default function ServicesOverviewPage() {
                     <h2 className="mt-3 font-serif text-4xl sm:text-5xl font-light text-[#25231F]">
                       {service.title}
                     </h2>
-                    <p className="mt-5 max-w-lg font-sans text-base font-light leading-relaxed text-[#77736B]">
+                    <p className="mt-5 max-w-lg font-sans text-base font-light leading-relaxed text-[#000000]">
                       {service.shortDesc}
                     </p>
                     <div className="mt-8">

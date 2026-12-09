@@ -37,7 +37,7 @@ export default async function ProjectDetailPage({ params }) {
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.22em] text-[#77736B] transition-colors hover:text-[#25231F]"
+            className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.22em] text-[#000000] transition-colors hover:text-[#25231F]"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Back to Portfolio</span>
@@ -115,7 +115,7 @@ export default async function ProjectDetailPage({ params }) {
               <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-[#A18A6B]">
                 02 · Design Concept
               </p>
-              <p className="mt-4 font-sans text-base font-light leading-relaxed text-[#77736B]">
+              <p className="mt-4 font-sans text-base font-light leading-relaxed text-[#000000]">
                 {project.concept}
               </p>
             </EditorialReveal>
@@ -124,7 +124,7 @@ export default async function ProjectDetailPage({ params }) {
               <p className="font-sans text-[11px] uppercase tracking-[0.28em] text-[#A18A6B]">
                 03 · Architectural & Technical Challenges
               </p>
-              <p className="mt-4 font-sans text-base font-light leading-relaxed text-[#77736B]">
+              <p className="mt-4 font-sans text-base font-light leading-relaxed text-[#000000]">
                 {project.challenges}
               </p>
             </EditorialReveal>
@@ -156,7 +156,7 @@ export default async function ProjectDetailPage({ params }) {
                         <p className="font-sans text-sm font-medium text-[#25231F]">
                           {mat.name}
                         </p>
-                        <p className="font-sans text-xs font-light text-[#77736B]">
+                        <p className="font-sans text-xs font-light text-[#000000]">
                           {mat.finish}
                         </p>
                       </div>
@@ -221,7 +221,7 @@ export default async function ProjectDetailPage({ params }) {
               <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-light text-[#25231F]">
                 {nextProject.title}
               </h2>
-              <p className="mt-1 font-sans text-xs uppercase tracking-[0.2em] text-[#77736B]">
+              <p className="mt-1 font-sans text-xs uppercase tracking-[0.2em] text-[#000000]">
                 {nextProject.location} · {nextProject.category}
               </p>
             </div>

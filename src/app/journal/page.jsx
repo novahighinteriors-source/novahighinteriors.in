@@ -38,13 +38,13 @@ export default function JournalPage() {
                     </div>
                     <div className="mt-5 flex items-center gap-3 font-sans text-[10px] uppercase tracking-[0.22em] text-[#A18A6B]">
                       <span>{entry.category}</span>
-                      <span className="h-1 w-1 rounded-full bg-[#77736B]/50" />
-                      <span className="text-[#77736B]">{entry.date}</span>
+                      <span className="h-1 w-1 rounded-full bg-[#000000]/50" />
+                      <span className="text-[#000000]">{entry.date}</span>
                     </div>
                     <h2 className="mt-2 font-serif text-3xl font-light leading-snug text-[#25231F] transition-colors group-hover:text-[#A18A6B]">
                       {entry.title}
                     </h2>
-                    <p className="mt-3 font-sans text-sm font-light leading-relaxed text-[#77736B]">
+                    <p className="mt-3 font-sans text-sm font-light leading-relaxed text-[#000000]">
                       {entry.excerpt}
                     </p>
                     <span className="mt-5 inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-[#25231F] group-hover:text-[#A18A6B]">

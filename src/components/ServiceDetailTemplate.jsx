@@ -25,10 +25,10 @@ export default function ServiceDetailTemplate({ slug }) {
             <h1 className="mt-5 max-w-4xl font-serif text-4xl sm:text-6xl lg:text-7xl font-light leading-[1.06] tracking-tight text-[#25231F]">
               {service.title}
             </h1>
-            <p className="mt-4 font-serif text-2xl sm:text-3xl font-light italic text-[#77736B]">
+            <p className="mt-4 font-serif text-2xl sm:text-3xl font-light italic text-[#000000]">
               {service.italicSubtitle}
             </p>
-            <p className="mt-6 max-w-2xl font-sans text-base sm:text-lg font-light leading-relaxed text-[#77736B]">
+            <p className="mt-6 max-w-2xl font-sans text-base sm:text-lg font-light leading-relaxed text-[#000000]">
               {service.intro}
             </p>
           </EditorialReveal>
@@ -59,7 +59,7 @@ export default function ServiceDetailTemplate({ slug }) {
               </p>
               <h2 className="mt-3 font-serif text-3xl sm:text-5xl font-light text-[#25231F]">
                 Disciplined{" "}
-                <span className="italic font-normal text-[#77736B]">
+                <span className="italic font-normal text-[#000000]">
                   Execution
                 </span>
               </h2>
@@ -77,7 +77,7 @@ export default function ServiceDetailTemplate({ slug }) {
                         {pillar.title}
                       </h3>
                     </div>
-                    <p className="mt-3 pl-8 font-sans text-sm sm:text-base font-light leading-relaxed text-[#77736B]">
+                    <p className="mt-3 pl-8 font-sans text-sm sm:text-base font-light leading-relaxed text-[#000000]">
                       {pillar.detail}
                     </p>
                   </div>
@@ -137,7 +137,7 @@ export default function ServiceDetailTemplate({ slug }) {
                 </p>
                 <h2 className="mt-3 font-serif text-3xl sm:text-5xl font-light text-[#25231F]">
                   Related{" "}
-                  <span className="italic font-normal text-[#77736B]">
+                  <span className="italic font-normal text-[#000000]">
                     Projects
                   </span>
                 </h2>
@@ -165,7 +165,7 @@ export default function ServiceDetailTemplate({ slug }) {
                       className="h-full w-full"
                     />
                   </div>
-                  <p className="mt-4 font-sans text-[10px] uppercase tracking-[0.22em] text-[#77736B]">
+                  <p className="mt-4 font-sans text-[10px] uppercase tracking-[0.22em] text-[#000000]">
                     {project.location} · {project.year}
                   </p>
                   <h3 className="mt-1 font-serif text-2xl font-light text-[#25231F] group-hover:text-[#A18A6B]">

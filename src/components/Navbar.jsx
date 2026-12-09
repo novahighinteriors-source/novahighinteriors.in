@@ -65,7 +65,7 @@ export default function Navbar() {
             </span>
             <span
               className={`mt-1 font-sans text-[9px] uppercase tracking-[0.34em] transition-colors duration-300 ${
-                useLightText ? "text-white/75" : "text-[#77736B]"
+                useLightText ? "text-white/75" : "text-[#000000]"
               }`}
             >
               Interiors
@@ -93,7 +93,7 @@ export default function Navbar() {
                         : "text-white/80 hover:text-white"
                       : active
                       ? "text-[#25231F]"
-                      : "text-[#77736B] hover:text-[#25231F]"
+                      : "text-[#000000] hover:text-[#25231F]"
                   }`}
                 >
                   {link.label}

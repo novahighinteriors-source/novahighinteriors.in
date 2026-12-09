@@ -30,7 +30,7 @@ export default async function JournalArticlePage({ params }) {
         <div className="mx-auto max-w-4xl px-6 sm:px-10">
           <Link
             href="/journal"
-            className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.22em] text-[#77736B] transition-colors hover:text-[#25231F]"
+            className="inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.22em] text-[#000000] transition-colors hover:text-[#25231F]"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>All Journal Essays</span>
@@ -38,16 +38,16 @@ export default async function JournalArticlePage({ params }) {
 
           <div className="mt-8 flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.24em] text-[#A18A6B]">
             <span>{entry.category}</span>
-            <span className="h-1 w-1 rounded-full bg-[#77736B]/50" />
-            <span className="text-[#77736B]">{entry.date}</span>
-            <span className="h-1 w-1 rounded-full bg-[#77736B]/50" />
-            <span className="text-[#77736B]">{entry.readTime}</span>
+            <span className="h-1 w-1 rounded-full bg-[#000000]/50" />
+            <span className="text-[#000000]">{entry.date}</span>
+            <span className="h-1 w-1 rounded-full bg-[#000000]/50" />
+            <span className="text-[#000000]">{entry.readTime}</span>
           </div>
 
           <h1 className="mt-5 font-serif text-4xl sm:text-6xl font-light leading-[1.08] text-[#25231F]">
             {entry.title}
           </h1>
-          <p className="mt-6 font-serif text-xl sm:text-2xl font-light italic leading-relaxed text-[#77736B]">
+          <p className="mt-6 font-serif text-xl sm:text-2xl font-light italic leading-relaxed text-[#000000]">
             {entry.excerpt}
           </p>
         </div>

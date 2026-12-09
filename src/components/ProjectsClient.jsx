@@ -46,7 +46,7 @@ export default function ProjectsClient() {
                 className={`px-5 py-2.5 font-sans text-[11px] uppercase tracking-[0.22em] transition-all duration-300 ${
                   active
                     ? "bg-[#24231F] text-[#F5F2EC]"
-                    : "border border-[#25231F]/15 bg-transparent text-[#77736B] hover:border-[#25231F] hover:text-[#25231F]"
+                    : "border border-[#25231F]/15 bg-transparent text-[#000000] hover:border-[#25231F] hover:text-[#25231F]"
                 }`}
               >
                 {category}
@@ -86,7 +86,7 @@ export default function ProjectsClient() {
 
                   <div className="mt-5 flex items-start justify-between gap-4 border-b border-[#25231F]/12 pb-6">
                     <div>
-                      <div className="flex items-center gap-3 font-sans text-[10px] uppercase tracking-[0.22em] text-[#77736B]">
+                      <div className="flex items-center gap-3 font-sans text-[10px] uppercase tracking-[0.22em] text-[#000000]">
                         <span>{project.category}</span>
                         <span className="h-1 w-1 rounded-full bg-[#A18A6B]" />
                         <span>{project.location}</span>
@@ -94,13 +94,13 @@ export default function ProjectsClient() {
                       <h2 className="mt-2 font-serif text-3xl font-light text-[#25231F] transition-colors group-hover:text-[#A18A6B]">
                         {project.title}
                       </h2>
-                      <p className="mt-2 max-w-lg font-sans text-sm font-light leading-relaxed text-[#77736B]">
+                      <p className="mt-2 max-w-lg font-sans text-sm font-light leading-relaxed text-[#000000]">
                         {project.summary}
                       </p>
                     </div>
 
                     <div className="shrink-0 text-right pt-1">
-                      <span className="font-sans text-xs tracking-[0.18em] text-[#77736B]">
+                      <span className="font-sans text-xs tracking-[0.18em] text-[#000000]">
                         {project.year}
                       </span>
                       <div className="mt-3 inline-flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.18em] text-[#25231F] group-hover:text-[#A18A6B]">
