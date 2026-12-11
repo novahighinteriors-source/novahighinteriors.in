@@ -9,6 +9,7 @@ import {
   FileText,
   Image as ImageIcon,
   Inbox,
+  KeyRound,
   Lock,
   LogOut,
   Plus,
@@ -92,6 +93,11 @@ export default function AdminDashboardClient({
   const [postForm, setPostForm] = useState(EMPTY_POST_FORM);
   const [postSaving, setPostSaving] = useState(false);
   const [uploadingTarget, setUploadingTarget] = useState(null);
+
+  // Single-admin password change state
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [passwordSaving, setPasswordSaving] = useState(false);
 
   const flashStatus = (msg) => {
     setErrorMessage("");
@@ -296,6 +302,31 @@ export default function AdminDashboardClient({
     }
   };
 
+  const handlePasswordUpdate = async (e) => {
+    e.preventDefault();
+    setPasswordSaving(true);
+    setErrorMessage("");
+    try {
+      const res = await fetch("/api/auth", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        flashError(json.error || "Could not update admin password.");
+        return;
+      }
+      setCurrentPassword("");
+      setNewPassword("");
+      flashStatus("Single-admin password updated in MongoDB.");
+    } catch {
+      flashError("Network error updating password.");
+    } finally {
+      setPasswordSaving(false);
+    }
+  };
+
   if (!authenticated) {
     return (
       <section className="min-h-screen bg-white pt-40 pb-24">
@@ -452,6 +483,19 @@ export default function AdminDashboardClient({
           >
             <Inbox className="h-4 w-4" strokeWidth={1.5} />
             <span>Project Enquiries ({enquiries.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("account")}
+            className={`inline-flex items-center gap-2 px-6 py-3 font-sans text-xs uppercase tracking-[0.2em] transition-colors ${
+              activeTab === "account"
+                ? "bg-[#24231F] text-white"
+                : "border border-[#25231F]/15 bg-[#F7F6F3] text-[#25231F] hover:border-[#25231F]"
+            }`}
+          >
+            <KeyRound className="h-4 w-4" strokeWidth={1.5} />
+            <span>Admin Security</span>
           </button>
         </div>
 
@@ -1022,6 +1066,64 @@ export default function AdminDashboardClient({
                 ))}
               </div>
             )}
+          </div>
+        )}
+
+        {/* TAB 4: SINGLE-ADMIN ACCOUNT SECURITY */}
+        {activeTab === "account" && (
+          <div className="mt-10 max-w-xl">
+            <form
+              onSubmit={handlePasswordUpdate}
+              className="space-y-6 border border-[#25231F]/12 bg-[#F7F6F3] p-8"
+            >
+              <div>
+                <p className="font-sans text-[10px] uppercase tracking-[0.24em] text-[#A18A6B]">
+                  Single-Admin Access Only
+                </p>
+                <h2 className="mt-2 font-serif text-3xl font-light text-[#25231F]">
+                  Update Studio Password
+                </h2>
+                <p className="mt-2 font-sans text-sm font-light text-[#000000]">
+                  Admin Account: <strong>{signedInEmail || "novahighinteriors@gmail.com"}</strong>. No public registration is enabled.
+                </p>
+              </div>
+
+              <div>
+                <label className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#25231F]">
+                  Current Password *
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  className="mt-2 w-full border border-[#25231F]/20 bg-white px-4 py-3 font-sans text-sm text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#25231F]">
+                  New Password * (min. 6 characters)
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="mt-2 w-full border border-[#25231F]/20 bg-white px-4 py-3 font-sans text-sm text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={passwordSaving}
+                className="inline-flex items-center gap-2 bg-[#24231F] px-8 py-4 font-sans text-xs uppercase tracking-[0.22em] text-white transition-colors hover:bg-[#A18A6B] disabled:opacity-50"
+              >
+                <Save className="h-4 w-4" strokeWidth={1.5} />
+                <span>{passwordSaving ? "Updating..." : "Save New Password"}</span>
+              </button>
+            </form>
           </div>
         )}
       </div>
