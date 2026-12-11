@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const entry = getPostBySlug(slug);
+  const entry = await getPostBySlug(slug);
   if (!entry) return { title: "Essay Not Found" };
 
   const seoTitle = entry.metaTitle || entry.title;
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }) {
 
 export default async function JournalArticlePage({ params }) {
   const { slug } = await params;
-  const entry = getPostBySlug(slug);
+  const entry = await getPostBySlug(slug);
   if (!entry) notFound();
 
   const paragraphs =

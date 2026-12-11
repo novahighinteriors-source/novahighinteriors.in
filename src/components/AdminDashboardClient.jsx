@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   FileText,
   Image as ImageIcon,
+  Inbox,
   Lock,
   LogOut,
   Plus,
@@ -86,6 +87,7 @@ export default function AdminDashboardClient({
 
   // Blog posts state
   const [posts, setPosts] = useState(initialPosts || []);
+  const [enquiries, setEnquiries] = useState([]);
   const [editingSlug, setEditingSlug] = useState(null); // null = new post mode
   const [postForm, setPostForm] = useState(EMPTY_POST_FORM);
   const [postSaving, setPostSaving] = useState(false);
@@ -104,9 +106,10 @@ export default function AdminDashboardClient({
 
   const loadCmsData = useCallback(async () => {
     try {
-      const [bannerRes, postsRes] = await Promise.all([
+      const [bannerRes, postsRes, enquiriesRes] = await Promise.all([
         fetch("/api/banner", { cache: "no-store" }),
         fetch("/api/posts", { cache: "no-store" }),
+        fetch("/api/enquiries", { cache: "no-store" }),
       ]);
       if (bannerRes.ok) {
         const bJson = await bannerRes.json();
@@ -116,6 +119,10 @@ export default function AdminDashboardClient({
         const pJson = await postsRes.json();
         const list = pJson.posts || [];
         setPosts(list);
+      }
+      if (enquiriesRes.ok) {
+        const eJson = await enquiriesRes.json();
+        setEnquiries(eJson.enquiries || []);
       }
     } catch {
       flashError("Failed to load studio CMS data.");
@@ -429,6 +436,22 @@ export default function AdminDashboardClient({
           >
             <FileText className="h-4 w-4" strokeWidth={1.5} />
             <span>Blog Posts &amp; SEO ({posts.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab("enquiries");
+              loadCmsData();
+            }}
+            className={`inline-flex items-center gap-2 px-6 py-3 font-sans text-xs uppercase tracking-[0.2em] transition-colors ${
+              activeTab === "enquiries"
+                ? "bg-[#24231F] text-white"
+                : "border border-[#25231F]/15 bg-[#F7F6F3] text-[#25231F] hover:border-[#25231F]"
+            }`}
+          >
+            <Inbox className="h-4 w-4" strokeWidth={1.5} />
+            <span>Project Enquiries ({enquiries.length})</span>
           </button>
         </div>
 
@@ -958,6 +981,47 @@ export default function AdminDashboardClient({
                 </button>
               </div>
             </form>
+          </div>
+        )}
+
+        {/* TAB 3: PROJECT ENQUIRIES INBOX */}
+        {activeTab === "enquiries" && (
+          <div className="mt-10 space-y-4">
+            <h2 className="font-serif text-3xl font-light text-[#25231F]">
+              Submitted Project Enquiries
+            </h2>
+            {enquiries.length === 0 ? (
+              <div className="border border-[#25231F]/12 bg-[#F7F6F3] p-10 text-sm text-[#000000]">
+                No project enquiries recorded yet.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {enquiries.map((item, idx) => (
+                  <div
+                    key={item.id || idx}
+                    className="border border-[#25231F]/12 bg-[#F7F6F3] p-6 space-y-3"
+                  >
+                    <div className="flex items-center justify-between border-b border-[#25231F]/10 pb-3">
+                      <h3 className="font-serif text-2xl font-light text-[#25231F]">
+                        {item.fullName}
+                      </h3>
+                      <span className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#A18A6B]">
+                        {item.propertyType}
+                      </span>
+                    </div>
+                    <p className="font-sans text-xs text-[#000000]">
+                      {item.email} · {item.phone}
+                    </p>
+                    <p className="font-sans text-xs text-[#000000]">
+                      Location: {item.location} · Budget: {item.budget}
+                    </p>
+                    <p className="font-sans text-sm font-light leading-relaxed text-[#000000]">
+                      {item.requirements}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

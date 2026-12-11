@@ -35,6 +35,8 @@ const INITIAL_FORM = {
 export default function ContactClient() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const validate = () => {
@@ -77,14 +79,32 @@ export default function ContactClient() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) {
+        const json = await res.json();
+        setSubmitError(json.error || "Unable to submit enquiry right now.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setSubmitError("Network error while submitting your enquiry.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const whatsappText = encodeURIComponent(
@@ -453,12 +473,23 @@ export default function ContactClient() {
                     )}
                   </div>
 
+                  {submitError && (
+                    <p className="font-sans text-xs text-[#9E4735]">
+                      {submitError}
+                    </p>
+                  )}
+
                   <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
                     <button
                       type="submit"
-                      className="group inline-flex items-center justify-center gap-3 bg-[#24231F] px-9 py-4 font-sans text-xs uppercase tracking-[0.22em] text-[#F5F2EC] transition-colors duration-300 hover:bg-[#A18A6B]"
+                      disabled={submitting}
+                      className="group inline-flex items-center justify-center gap-3 bg-[#24231F] px-9 py-4 font-sans text-xs uppercase tracking-[0.22em] text-[#F5F2EC] transition-colors duration-300 hover:bg-[#A18A6B] disabled:opacity-50"
                     >
-                      <span>Submit Project Enquiry</span>
+                      <span>
+                        {submitting
+                          ? "Submitting Enquiry..."
+                          : "Submit Project Enquiry"}
+                      </span>
                       <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                     </button>
                     <p className="font-sans text-xs font-light text-[#000000]">

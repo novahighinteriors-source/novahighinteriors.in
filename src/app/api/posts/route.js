@@ -4,7 +4,7 @@ import { isAuthenticated } from "@/lib/auth";
 import { createPost, getPosts } from "@/lib/cmsStore";
 
 export async function GET() {
-  const posts = getPosts();
+  const posts = await getPosts();
   return NextResponse.json({ posts });
 }
 
@@ -35,7 +35,7 @@ export async function POST(request) {
       );
     }
 
-    const post = createPost(body);
+    const post = await createPost(body);
     revalidatePath("/journal");
     revalidatePath(`/journal/${post.slug}`);
     revalidatePath("/sitemap.xml");

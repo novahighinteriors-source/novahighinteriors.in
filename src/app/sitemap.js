@@ -8,9 +8,9 @@ import { getPosts } from "@/lib/cmsStore";
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap() {
+export default async function sitemap() {
   const now = new Date();
-  const posts = getPosts();
+  const posts = await getPosts();
 
   const staticRoutes = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },

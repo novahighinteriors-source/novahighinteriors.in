@@ -12,7 +12,7 @@ export const metadata = {
   },
 };
 
-export default function HomePage() {
-  const banner = getBanner();
+export default async function HomePage() {
+  const banner = await getBanner();
   return <HomeClient banner={banner} />;
 }

@@ -14,8 +14,8 @@ export const metadata = {
   alternates: { canonical: "/journal" },
 };
 
-export default function JournalPage() {
-  const posts = getPosts();
+export default async function JournalPage() {
+  const posts = await getPosts();
 
   return (
     <div className="bg-white text-[#25231F]">

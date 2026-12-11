@@ -9,7 +9,7 @@ import {
 
 export async function GET(_request, { params }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlug(slug);
   if (!post) {
     return NextResponse.json({ error: "Post not found" }, { status: 404 });
   }
@@ -44,7 +44,7 @@ export async function PUT(request, { params }) {
       );
     }
 
-    const updated = updatePostBySlug(slug, body);
+    const updated = await updatePostBySlug(slug, body);
     if (!updated) {
       return NextResponse.json({ error: "Post not found" }, { status: 404 });
     }
@@ -69,7 +69,7 @@ export async function DELETE(_request, { params }) {
   }
 
   const { slug } = await params;
-  const deleted = deletePostBySlug(slug);
+  const deleted = await deletePostBySlug(slug);
   if (!deleted) {
     return NextResponse.json({ error: "Post not found" }, { status: 404 });
   }

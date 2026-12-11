@@ -2,6 +2,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 import { JOURNAL_ENTRIES } from "@/data/studioData";
+import { getMongoDb, hasMongoUri } from "@/lib/mongodb";
 
 const LOCAL_DATA_DIR = path.join(process.cwd(), "data");
 const LOCAL_CMS_FILE = path.join(LOCAL_DATA_DIR, "cms-data.json");
@@ -25,6 +26,8 @@ const DEFAULT_POSTS = JOURNAL_ENTRIES.map((entry) => ({
   metaTitle: `${entry.title} | Nova High Interiors Noida`,
   metaDescription: entry.excerpt,
   content: entry.body.join("\n\n"),
+  createdAt: "2026-12-09T00:00:00.000Z",
+  updatedAt: "2026-12-09T00:00:00.000Z",
 }));
 
 function getDefaultData() {
@@ -48,27 +51,24 @@ function safeReadJson(filePath) {
   }
 }
 
-export function readCmsData() {
+function readLocalFallback() {
   if (globalThis.__NHI_CMS_CACHE__) {
     return globalThis.__NHI_CMS_CACHE__;
   }
-
   const fromTmp = safeReadJson(TMP_CMS_FILE);
   if (fromTmp) {
     globalThis.__NHI_CMS_CACHE__ = fromTmp;
     return fromTmp;
   }
-
   const fromLocal = safeReadJson(LOCAL_CMS_FILE);
   if (fromLocal) {
     globalThis.__NHI_CMS_CACHE__ = fromLocal;
     return fromLocal;
   }
-
   return getDefaultData();
 }
 
-export function writeCmsData(data) {
+function writeLocalFallback(data) {
   globalThis.__NHI_CMS_CACHE__ = data;
   const serialized = JSON.stringify(data, null, 2);
 
@@ -79,7 +79,7 @@ export function writeCmsData(data) {
     fs.writeFileSync(LOCAL_CMS_FILE, serialized, "utf-8");
     return;
   } catch {
-    // Read-only filesystem (e.g. Vercel serverless): fall back to os.tmpdir()
+    // Read-only filesystem fallback
   }
 
   try {
@@ -88,31 +88,8 @@ export function writeCmsData(data) {
     }
     fs.writeFileSync(TMP_CMS_FILE, serialized, "utf-8");
   } catch {
-    // Keep in-memory globalThis.__NHI_CMS_CACHE__ if disk writes are unavailable
+    // Keep memory cache
   }
-}
-
-export function getBanner() {
-  return readCmsData().banner;
-}
-
-export function updateBanner(updates) {
-  const data = readCmsData();
-  const nextBanner = {
-    ...data.banner,
-    ...updates,
-    updatedAt: new Date().toISOString(),
-  };
-  writeCmsData({ ...data, banner: nextBanner });
-  return nextBanner;
-}
-
-export function getPosts() {
-  return readCmsData().posts;
-}
-
-export function getPostBySlug(slug) {
-  return getPosts().find((p) => p.slug === slug) || null;
 }
 
 export function normalizeSlug(input) {
@@ -124,20 +101,108 @@ export function normalizeSlug(input) {
     .replace(/-+/g, "-");
 }
 
-export function createPost(payload) {
-  const data = readCmsData();
+function sanitizePostDoc(doc) {
+  if (!doc) return null;
+  const { _id, ...rest } = doc;
+  return rest;
+}
+
+async function seedMongoPostsIfEmpty(db) {
+  const postsCol = db.collection("posts");
+  const count = await postsCol.countDocuments();
+  if (count === 0) {
+    await postsCol.insertMany(DEFAULT_POSTS.map((p) => ({ ...p })));
+  }
+}
+
+export async function getBanner() {
+  if (hasMongoUri()) {
+    try {
+      const db = await getMongoDb();
+      const settingsCol = db.collection("site_settings");
+      const doc = await settingsCol.findOne({ _id: "hero_banner" });
+      if (!doc) {
+        const seeded = { _id: "hero_banner", ...DEFAULT_BANNER };
+        await settingsCol.insertOne(seeded);
+        return { ...DEFAULT_BANNER };
+      }
+      const { _id, ...banner } = doc;
+      return { ...DEFAULT_BANNER, ...banner };
+    } catch (err) {
+      console.error("MongoDB getBanner fallback:", err.message);
+    }
+  }
+  return readLocalFallback().banner;
+}
+
+export async function updateBanner(updates) {
+  const nextFields = {
+    ...updates,
+    updatedAt: new Date().toISOString(),
+  };
+
+  if (hasMongoUri()) {
+    const db = await getMongoDb();
+    const settingsCol = db.collection("site_settings");
+    const existing = await getBanner();
+    const merged = { ...existing, ...nextFields };
+    await settingsCol.updateOne(
+      { _id: "hero_banner" },
+      { $set: merged },
+      { upsert: true }
+    );
+    return merged;
+  }
+
+  const data = readLocalFallback();
+  const nextBanner = { ...data.banner, ...nextFields };
+  writeLocalFallback({ ...data, banner: nextBanner });
+  return nextBanner;
+}
+
+export async function getPosts() {
+  if (hasMongoUri()) {
+    try {
+      const db = await getMongoDb();
+      await seedMongoPostsIfEmpty(db);
+      const docs = await db
+        .collection("posts")
+        .find({})
+        .sort({ createdAt: -1, updatedAt: -1 })
+        .toArray();
+      return docs.map(sanitizePostDoc);
+    } catch (err) {
+      console.error("MongoDB getPosts fallback:", err.message);
+    }
+  }
+  return readLocalFallback().posts;
+}
+
+export async function getPostBySlug(slug) {
+  if (hasMongoUri()) {
+    try {
+      const db = await getMongoDb();
+      await seedMongoPostsIfEmpty(db);
+      const doc = await db.collection("posts").findOne({ slug });
+      return sanitizePostDoc(doc);
+    } catch (err) {
+      console.error("MongoDB getPostBySlug fallback:", err.message);
+    }
+  }
+  return readLocalFallback().posts.find((p) => p.slug === slug) || null;
+}
+
+export async function createPost(payload) {
   const slug = normalizeSlug(payload.slug || payload.title);
   if (!slug) {
     throw new Error("A valid post title or slug is required.");
-  }
-  if (data.posts.some((p) => p.slug === slug)) {
-    throw new Error("A blog post with this slug already exists.");
   }
 
   const contentText = String(payload.content || "").trim();
   const bodyParagraphs = contentText
     ? contentText.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
     : [];
+  const now = new Date().toISOString();
 
   const newPost = {
     slug,
@@ -153,20 +218,91 @@ export function createPost(payload) {
     image: String(payload.image || "/images/hero-living.jpg").trim(),
     content: contentText,
     body: bodyParagraphs,
-    updatedAt: new Date().toISOString(),
+    createdAt: now,
+    updatedAt: now,
   };
 
-  const nextPosts = [newPost, ...data.posts];
-  writeCmsData({ ...data, posts: nextPosts });
+  if (hasMongoUri()) {
+    const db = await getMongoDb();
+    await seedMongoPostsIfEmpty(db);
+    const postsCol = db.collection("posts");
+    const existing = await postsCol.findOne({ slug });
+    if (existing) {
+      throw new Error("A blog post with this slug already exists.");
+    }
+    await postsCol.insertOne({ ...newPost });
+    return newPost;
+  }
+
+  const data = readLocalFallback();
+  if (data.posts.some((p) => p.slug === slug)) {
+    throw new Error("A blog post with this slug already exists.");
+  }
+  writeLocalFallback({ ...data, posts: [newPost, ...data.posts] });
   return newPost;
 }
 
-export function updatePostBySlug(currentSlug, payload) {
-  const data = readCmsData();
-  const idx = data.posts.findIndex((p) => p.slug === currentSlug);
-  if (idx === -1) {
-    return null;
+export async function updatePostBySlug(currentSlug, payload) {
+  if (hasMongoUri()) {
+    const db = await getMongoDb();
+    await seedMongoPostsIfEmpty(db);
+    const postsCol = db.collection("posts");
+    const existing = await postsCol.findOne({ slug: currentSlug });
+    if (!existing) return null;
+
+    const nextSlug = payload.slug ? normalizeSlug(payload.slug) : existing.slug;
+    if (nextSlug !== currentSlug) {
+      const collision = await postsCol.findOne({ slug: nextSlug });
+      if (collision) {
+        throw new Error("Another blog post already uses that slug.");
+      }
+    }
+
+    const contentText =
+      payload.content !== undefined
+        ? String(payload.content).trim()
+        : existing.content || (existing.body || []).join("\n\n");
+    const bodyParagraphs = contentText
+      ? contentText.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+      : [];
+
+    const updatedFields = {
+      slug: nextSlug,
+      title: payload.title !== undefined ? String(payload.title).trim() : existing.title,
+      category:
+        payload.category !== undefined
+          ? String(payload.category).trim()
+          : existing.category,
+      date: payload.date !== undefined ? String(payload.date).trim() : existing.date,
+      readTime:
+        payload.readTime !== undefined
+          ? String(payload.readTime).trim()
+          : existing.readTime,
+      excerpt:
+        payload.excerpt !== undefined
+          ? String(payload.excerpt).trim()
+          : existing.excerpt,
+      metaTitle:
+        payload.metaTitle !== undefined
+          ? String(payload.metaTitle).trim()
+          : existing.metaTitle,
+      metaDescription:
+        payload.metaDescription !== undefined
+          ? String(payload.metaDescription).trim()
+          : existing.metaDescription,
+      image: payload.image !== undefined ? String(payload.image).trim() : existing.image,
+      content: contentText,
+      body: bodyParagraphs,
+      updatedAt: new Date().toISOString(),
+    };
+
+    await postsCol.updateOne({ slug: currentSlug }, { $set: updatedFields });
+    return sanitizePostDoc({ ...existing, ...updatedFields });
   }
+
+  const data = readLocalFallback();
+  const idx = data.posts.findIndex((p) => p.slug === currentSlug);
+  if (idx === -1) return null;
 
   const existing = data.posts[idx];
   const nextSlug = payload.slug ? normalizeSlug(payload.slug) : existing.slug;
@@ -218,16 +354,39 @@ export function updatePostBySlug(currentSlug, payload) {
 
   const nextPosts = [...data.posts];
   nextPosts[idx] = updated;
-  writeCmsData({ ...data, posts: nextPosts });
+  writeLocalFallback({ ...data, posts: nextPosts });
   return updated;
 }
 
-export function deletePostBySlug(slug) {
-  const data = readCmsData();
-  const nextPosts = data.posts.filter((p) => p.slug !== slug);
-  if (nextPosts.length === data.posts.length) {
-    return false;
+export async function deletePostBySlug(slug) {
+  if (hasMongoUri()) {
+    const db = await getMongoDb();
+    const res = await db.collection("posts").deleteOne({ slug });
+    return res.deletedCount > 0;
   }
-  writeCmsData({ ...data, posts: nextPosts });
+
+  const data = readLocalFallback();
+  const nextPosts = data.posts.filter((p) => p.slug !== slug);
+  if (nextPosts.length === data.posts.length) return false;
+  writeLocalFallback({ ...data, posts: nextPosts });
   return true;
+}
+
+export async function createEnquiry(payload) {
+  const enquiry = {
+    fullName: String(payload.fullName || "").trim(),
+    email: String(payload.email || "").trim(),
+    phone: String(payload.phone || "").trim(),
+    location: String(payload.location || "").trim(),
+    propertyType: String(payload.propertyType || "").trim(),
+    budget: String(payload.budget || "").trim(),
+    requirements: String(payload.requirements || "").trim(),
+    createdAt: new Date().toISOString(),
+  };
+
+  if (hasMongoUri()) {
+    const db = await getMongoDb();
+    await db.collection("enquiries").insertOne({ ...enquiry });
+  }
+  return enquiry;
 }

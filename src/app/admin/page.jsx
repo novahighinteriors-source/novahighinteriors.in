@@ -15,8 +15,9 @@ export const metadata = {
 export default async function AdminPage() {
   const adminEmail = await getAuthenticatedEmail();
   const authed = Boolean(adminEmail);
-  const initialBanner = authed ? getBanner() : null;
-  const initialPosts = authed ? getPosts() : [];
+  const [initialBanner, initialPosts] = authed
+    ? await Promise.all([getBanner(), getPosts()])
+    : [null, []];
   return (
     <AdminDashboardClient
       initialAuthenticated={authed}

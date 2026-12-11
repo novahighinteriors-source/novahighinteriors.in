@@ -4,7 +4,7 @@ import { isAuthenticated } from "@/lib/auth";
 import { getBanner, updateBanner } from "@/lib/cmsStore";
 
 export async function GET() {
-  const banner = getBanner();
+  const banner = await getBanner();
   return NextResponse.json({ banner });
 }
 
@@ -39,7 +39,7 @@ export async function PUT(request) {
       );
     }
 
-    const banner = updateBanner(updates);
+    const banner = await updateBanner(updates);
     revalidatePath("/");
     return NextResponse.json({ banner });
   } catch (err) {
