@@ -89,6 +89,9 @@ export function ParallaxImage({
           alt={alt}
           fill
           priority={priority}
+          unoptimized={Boolean(
+            src?.startsWith("/uploads/") || src?.startsWith("data:")
+          )}
           sizes={sizes}
           className={`object-cover transition-transform duration-1000 ease-out group-hover:scale-105 ${imgClassName}`}
         />

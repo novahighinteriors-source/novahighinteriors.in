@@ -1,9 +1,12 @@
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { JOURNAL_ENTRIES } from "@/data/studioData";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const CMS_FILE = path.join(DATA_DIR, "cms-data.json");
+const LOCAL_DATA_DIR = path.join(process.cwd(), "data");
+const LOCAL_CMS_FILE = path.join(LOCAL_DATA_DIR, "cms-data.json");
+const TMP_DATA_DIR = path.join(os.tmpdir(), "novahighinteriors-cms");
+const TMP_CMS_FILE = path.join(TMP_DATA_DIR, "cms-data.json");
 
 const DEFAULT_BANNER = {
   eyebrow: "Nova High Interiors · Noida & Delhi NCR Design Studio",
@@ -24,32 +27,69 @@ const DEFAULT_POSTS = JOURNAL_ENTRIES.map((entry) => ({
   content: entry.body.join("\n\n"),
 }));
 
-function ensureDataFile() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(CMS_FILE)) {
-    const initial = {
-      banner: DEFAULT_BANNER,
-      posts: DEFAULT_POSTS,
+function getDefaultData() {
+  return {
+    banner: { ...DEFAULT_BANNER },
+    posts: DEFAULT_POSTS.map((p) => ({ ...p })),
+  };
+}
+
+function safeReadJson(filePath) {
+  try {
+    if (!fs.existsSync(filePath)) return null;
+    const raw = fs.readFileSync(filePath, "utf-8");
+    const parsed = JSON.parse(raw);
+    return {
+      banner: { ...DEFAULT_BANNER, ...(parsed.banner || {}) },
+      posts: Array.isArray(parsed.posts) ? parsed.posts : DEFAULT_POSTS,
     };
-    fs.writeFileSync(CMS_FILE, JSON.stringify(initial, null, 2), "utf-8");
+  } catch {
+    return null;
   }
 }
 
 export function readCmsData() {
-  ensureDataFile();
-  const raw = fs.readFileSync(CMS_FILE, "utf-8");
-  const parsed = JSON.parse(raw);
-  return {
-    banner: { ...DEFAULT_BANNER, ...(parsed.banner || {}) },
-    posts: Array.isArray(parsed.posts) ? parsed.posts : DEFAULT_POSTS,
-  };
+  if (globalThis.__NHI_CMS_CACHE__) {
+    return globalThis.__NHI_CMS_CACHE__;
+  }
+
+  const fromTmp = safeReadJson(TMP_CMS_FILE);
+  if (fromTmp) {
+    globalThis.__NHI_CMS_CACHE__ = fromTmp;
+    return fromTmp;
+  }
+
+  const fromLocal = safeReadJson(LOCAL_CMS_FILE);
+  if (fromLocal) {
+    globalThis.__NHI_CMS_CACHE__ = fromLocal;
+    return fromLocal;
+  }
+
+  return getDefaultData();
 }
 
 export function writeCmsData(data) {
-  ensureDataFile();
-  fs.writeFileSync(CMS_FILE, JSON.stringify(data, null, 2), "utf-8");
+  globalThis.__NHI_CMS_CACHE__ = data;
+  const serialized = JSON.stringify(data, null, 2);
+
+  try {
+    if (!fs.existsSync(LOCAL_DATA_DIR)) {
+      fs.mkdirSync(LOCAL_DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(LOCAL_CMS_FILE, serialized, "utf-8");
+    return;
+  } catch {
+    // Read-only filesystem (e.g. Vercel serverless): fall back to os.tmpdir()
+  }
+
+  try {
+    if (!fs.existsSync(TMP_DATA_DIR)) {
+      fs.mkdirSync(TMP_DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(TMP_CMS_FILE, serialized, "utf-8");
+  } catch {
+    // Keep in-memory globalThis.__NHI_CMS_CACHE__ if disk writes are unavailable
+  }
 }
 
 export function getBanner() {

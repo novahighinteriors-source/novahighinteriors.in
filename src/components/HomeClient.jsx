@@ -76,7 +76,10 @@ export default function HomeClient({ banner }) {
             alt={`${activeBanner.headlineLine1} ${activeBanner.headlineItalic}`}
             fill
             priority
-            unoptimized={Boolean(activeBanner.image?.startsWith("/uploads/"))}
+            unoptimized={Boolean(
+              activeBanner.image?.startsWith("/uploads/") ||
+                activeBanner.image?.startsWith("data:")
+            )}
             sizes="100vw"
             className="object-cover object-center"
           />

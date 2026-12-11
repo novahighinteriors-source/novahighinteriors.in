@@ -45,12 +45,17 @@ export default async function JournalArticlePage({ params }) {
           .split(/\n\s*\n/)
           .filter(Boolean);
 
+  const imageSrc = entry.image || "/images/hero-living.jpg";
+  const schemaImage = imageSrc.startsWith("data:")
+    ? `${SITE_URL}/images/hero-living.jpg`
+    : `${SITE_URL}${imageSrc}`;
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: entry.metaTitle || entry.title,
     description: entry.metaDescription || entry.excerpt,
-    image: `${SITE_URL}${entry.image || "/images/hero-living.jpg"}`,
+    image: schemaImage,
     author: {
       "@type": "Organization",
       name: STUDIO_INFO.name,
@@ -100,7 +105,10 @@ export default async function JournalArticlePage({ params }) {
             alt={entry.title}
             fill
             priority
-            unoptimized={Boolean(entry.image?.startsWith("/uploads/"))}
+            unoptimized={Boolean(
+              entry.image?.startsWith("/uploads/") ||
+                entry.image?.startsWith("data:")
+            )}
             sizes="(max-width: 1024px) 100vw, 1024px"
             className="object-cover"
           />
