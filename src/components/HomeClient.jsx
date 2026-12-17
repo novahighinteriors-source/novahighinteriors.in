@@ -78,7 +78,8 @@ export default function HomeClient({ banner }) {
             fill
             priority
             unoptimized={Boolean(
-              activeBanner.image?.startsWith("/uploads/") ||
+              activeBanner.image?.startsWith("http") ||
+                activeBanner.image?.startsWith("/uploads/") ||
                 activeBanner.image?.startsWith("data:")
             )}
             sizes="100vw"

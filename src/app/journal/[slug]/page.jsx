@@ -46,7 +46,9 @@ export default async function JournalArticlePage({ params }) {
           .filter(Boolean);
 
   const imageSrc = entry.image || "/images/hero-living.jpg";
-  const schemaImage = imageSrc.startsWith("data:")
+  const schemaImage = imageSrc.startsWith("http")
+    ? imageSrc
+    : imageSrc.startsWith("data:")
     ? `${SITE_URL}/images/hero-living.jpg`
     : `${SITE_URL}${imageSrc}`;
 
@@ -106,7 +108,8 @@ export default async function JournalArticlePage({ params }) {
             fill
             priority
             unoptimized={Boolean(
-              entry.image?.startsWith("/uploads/") ||
+              entry.image?.startsWith("http") ||
+                entry.image?.startsWith("/uploads/") ||
                 entry.image?.startsWith("data:")
             )}
             sizes="(max-width: 1024px) 100vw, 1024px"

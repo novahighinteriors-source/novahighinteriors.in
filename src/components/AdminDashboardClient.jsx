@@ -690,7 +690,9 @@ export default function AdminDashboardClient({
                     <option value={banner.image}>
                       Current:{" "}
                       {banner.image?.startsWith("data:")
-                        ? "Uploaded custom image"
+                        ? "Uploaded inline image"
+                        : banner.image?.includes("res.cloudinary.com")
+                        ? "Cloudinary CDN image"
                         : banner.image}
                     </option>
                     {PRESET_IMAGES.map((img) => (
@@ -1001,7 +1003,9 @@ export default function AdminDashboardClient({
                     <option value={postForm.image}>
                       Selected:{" "}
                       {postForm.image?.startsWith("data:")
-                        ? "Uploaded custom image"
+                        ? "Uploaded inline image"
+                        : postForm.image?.includes("res.cloudinary.com")
+                        ? "Cloudinary CDN image"
                         : postForm.image}
                     </option>
                     {PRESET_IMAGES.map((img) => (
