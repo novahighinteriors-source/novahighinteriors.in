@@ -1,7 +1,6 @@
 import fs from "fs";
 import os from "os";
 import path from "path";
-import { JOURNAL_ENTRIES } from "@/data/studioData";
 import { getMongoDb, hasMongoUri } from "@/lib/mongodb";
 
 const LOCAL_DATA_DIR = path.join(process.cwd(), "data");
@@ -21,19 +20,10 @@ const DEFAULT_BANNER = {
   updatedAt: "2026-12-09T00:00:00.000Z",
 };
 
-const DEFAULT_POSTS = JOURNAL_ENTRIES.map((entry) => ({
-  ...entry,
-  metaTitle: `${entry.title} | Nova High Interiors Noida`,
-  metaDescription: entry.excerpt,
-  content: entry.body.join("\n\n"),
-  createdAt: "2026-12-09T00:00:00.000Z",
-  updatedAt: "2026-12-09T00:00:00.000Z",
-}));
-
 function getDefaultData() {
   return {
     banner: { ...DEFAULT_BANNER },
-    posts: DEFAULT_POSTS.map((p) => ({ ...p })),
+    posts: [],
   };
 }
 
@@ -44,7 +34,7 @@ function safeReadJson(filePath) {
     const parsed = JSON.parse(raw);
     return {
       banner: { ...DEFAULT_BANNER, ...(parsed.banner || {}) },
-      posts: Array.isArray(parsed.posts) ? parsed.posts : DEFAULT_POSTS,
+      posts: Array.isArray(parsed.posts) ? parsed.posts : [],
     };
   } catch {
     return null;
@@ -117,14 +107,6 @@ async function tryGetMongoDb() {
   }
 }
 
-async function seedMongoPostsIfEmpty(db) {
-  const postsCol = db.collection("posts");
-  const count = await postsCol.countDocuments();
-  if (count === 0) {
-    await postsCol.insertMany(DEFAULT_POSTS.map((p) => ({ ...p })));
-  }
-}
-
 export async function getBanner() {
   const db = await tryGetMongoDb();
   if (db) {
@@ -178,7 +160,6 @@ export async function getPosts() {
   const db = await tryGetMongoDb();
   if (db) {
     try {
-      await seedMongoPostsIfEmpty(db);
       const docs = await db
         .collection("posts")
         .find({})
@@ -196,7 +177,6 @@ export async function getPostBySlug(slug) {
   const db = await tryGetMongoDb();
   if (db) {
     try {
-      await seedMongoPostsIfEmpty(db);
       const doc = await db.collection("posts").findOne({ slug });
       return sanitizePostDoc(doc);
     } catch (err) {
@@ -240,7 +220,6 @@ export async function createPost(payload) {
   if (db) {
     let mongoSaved = false;
     try {
-      await seedMongoPostsIfEmpty(db);
       const postsCol = db.collection("posts");
       const existing = await postsCol.findOne({ slug });
       if (existing) {
@@ -269,7 +248,6 @@ export async function updatePostBySlug(currentSlug, payload) {
   const db = await tryGetMongoDb();
   if (db) {
     try {
-      await seedMongoPostsIfEmpty(db);
       const postsCol = db.collection("posts");
       const existing = await postsCol.findOne({ slug: currentSlug });
       if (!existing) return null;

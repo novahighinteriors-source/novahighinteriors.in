@@ -768,51 +768,58 @@ export default function AdminDashboardClient({
               </div>
 
               <div className="divide-y divide-[#25231F]/12 overflow-hidden border border-[#25231F]/12 bg-[#F7F6F3]">
-                {posts.map((post) => {
-                  const isSelected = editingSlug === post.slug;
-                  return (
-                    <div
-                      key={post.slug}
-                      className={`min-w-0 p-5 transition-colors ${
-                        isSelected ? "bg-white" : ""
-                      }`}
-                    >
-                      <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#A18A6B]">
-                        {post.category} · {post.date}
-                      </p>
-                      <h3 className="mt-1 font-serif text-xl font-light text-[#25231F]">
-                        {post.title}
-                      </h3>
-                      <p className="mt-1 truncate font-sans text-xs text-[#000000]">
-                        Meta Title: {post.metaTitle || post.title}
-                      </p>
-                      <div className="mt-4 flex items-center gap-4">
-                        <button
-                          type="button"
-                          onClick={() => handleSelectPostForEdit(post)}
-                          className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#25231F] underline underline-offset-4 hover:text-[#A18A6B]"
-                        >
-                          Edit
-                        </button>
-                        <Link
-                          href={`/journal/${post.slug}`}
-                          target="_blank"
-                          className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#000000] hover:text-[#A18A6B]"
-                        >
-                          View
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => handleDeletePost(post.slug)}
-                          className="ml-auto inline-flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.18em] text-[#9E4735] hover:opacity-75"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-                          <span>Delete</span>
-                        </button>
+                {posts.length === 0 ? (
+                  <div className="p-6 text-xs leading-relaxed text-[#000000]">
+                    No articles published yet. Use the editor to compose and
+                    publish your first blog post.
+                  </div>
+                ) : (
+                  posts.map((post) => {
+                    const isSelected = editingSlug === post.slug;
+                    return (
+                      <div
+                        key={post.slug}
+                        className={`min-w-0 p-5 transition-colors ${
+                          isSelected ? "bg-white" : ""
+                        }`}
+                      >
+                        <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#A18A6B]">
+                          {post.category} · {post.date}
+                        </p>
+                        <h3 className="mt-1 font-serif text-xl font-light text-[#25231F]">
+                          {post.title}
+                        </h3>
+                        <p className="mt-1 truncate font-sans text-xs text-[#000000]">
+                          Meta Title: {post.metaTitle || post.title}
+                        </p>
+                        <div className="mt-4 flex items-center gap-4">
+                          <button
+                            type="button"
+                            onClick={() => handleSelectPostForEdit(post)}
+                            className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#25231F] underline underline-offset-4 hover:text-[#A18A6B]"
+                          >
+                            Edit
+                          </button>
+                          <Link
+                            href={`/journal/${post.slug}`}
+                            target="_blank"
+                            className="font-sans text-[11px] uppercase tracking-[0.18em] text-[#000000] hover:text-[#A18A6B]"
+                          >
+                            View
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => handleDeletePost(post.slug)}
+                            className="ml-auto inline-flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.18em] text-[#9E4735] hover:opacity-75"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                            <span>Delete</span>
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })
+                )}
               </div>
             </div>
 
