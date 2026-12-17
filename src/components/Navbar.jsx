@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
@@ -43,33 +44,28 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md border-b border-[#25231F]/10 py-4"
+            ? "bg-white/95 backdrop-blur-md border-b border-[#25231F]/10 py-2.5"
             : isDarkHeroPage
-            ? "bg-gradient-to-b from-[#24231F]/55 via-[#24231F]/20 to-transparent py-6"
-            : "bg-white/92 backdrop-blur-md border-b border-[#25231F]/8 py-5"
+            ? "bg-gradient-to-b from-[#24231F]/55 via-[#24231F]/20 to-transparent py-4"
+            : "bg-white/92 backdrop-blur-md border-b border-[#25231F]/8 py-3"
         }`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14">
-          {/* Studio Wordmark */}
+          {/* Studio Logo */}
           <Link
             href="/"
             aria-label="Nova High Interiors Home"
-            className="group flex flex-col leading-none focus:outline-none"
+            className="group flex items-center focus:outline-none"
           >
-            <span
-              className={`font-serif text-[22px] sm:text-[24px] font-normal tracking-[0.18em] transition-colors duration-300 ${
-                useLightText ? "text-white" : "text-[#25231F]"
-              }`}
-            >
-              NOVAHIGH
-            </span>
-            <span
-              className={`mt-1 font-sans text-[9px] uppercase tracking-[0.34em] transition-colors duration-300 ${
-                useLightText ? "text-white/75" : "text-[#000000]"
-              }`}
-            >
-              Interiors
-            </span>
+            <Image
+              src="/images/Header-logo.svg"
+              alt="Nova High Interiors"
+              width={344}
+              height={394}
+              priority
+              unoptimized
+              className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+            />
           </Link>
 
           {/* Desktop Navigation */}
