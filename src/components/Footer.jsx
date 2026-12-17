@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { NAV_LINKS, NOIDA_LOCATIONS, SERVICE_PAGES, STUDIO_INFO } from "@/data/studioData";
 
@@ -11,13 +12,15 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 pb-16 border-b border-white/10">
           {/* Studio Identity */}
           <div className="lg:col-span-4 space-y-6">
-            <Link href="/" className="inline-flex flex-col leading-none">
-              <span className="font-serif text-[26px] font-normal tracking-[0.2em] text-white">
-                NOVAHIGH
-              </span>
-              <span className="mt-1.5 font-sans text-[9px] uppercase tracking-[0.36em] text-[#A18A6B]">
-                Interiors & Architecture
-              </span>
+            <Link href="/" className="inline-block focus:outline-none">
+              <Image
+                src="/images/footerlogo.svg"
+                alt="Nova High Interiors"
+                width={788}
+                height={618}
+                unoptimized
+                className="h-24 sm:h-28 w-auto object-contain"
+              />
             </Link>
             <p className="max-w-sm font-sans text-sm font-light leading-relaxed text-[#EAE5DC]/70">
               An architectural and luxury interior design studio in Noida
