@@ -20,21 +20,6 @@ import {
   X,
 } from "lucide-react";
 
-const PRESET_IMAGES = [
-  { label: "Hero Living Room", url: "/images/hero-living.jpg" },
-  { label: "Studio Atelier", url: "/images/studio-atelier.jpg" },
-  { label: "Serenity Residence", url: "/images/project-serenity.jpg" },
-  { label: "Ivory Villa", url: "/images/project-ivory-villa.jpg" },
-  { label: "Modern Penthouse", url: "/images/project-penthouse.jpg" },
-  { label: "Heritage Residence", url: "/images/project-heritage.jpg" },
-  { label: "Contemporary Office", url: "/images/project-office.jpg" },
-  { label: "Luxury Apartment", url: "/images/project-apartment.jpg" },
-  { label: "Architectural Staircase", url: "/images/philosophy-staircase.jpg" },
-  { label: "Master Bedroom", url: "/images/showcase-bedroom.jpg" },
-  { label: "Travertine Bath", url: "/images/showcase-bath.jpg" },
-  { label: "Bespoke Furniture", url: "/images/showcase-furniture.jpg" },
-];
-
 const EMPTY_POST_FORM = {
   title: "",
   slug: "",
@@ -44,7 +29,7 @@ const EMPTY_POST_FORM = {
   metaTitle: "",
   metaDescription: "",
   excerpt: "",
-  image: "/images/hero-living.jpg",
+  image: "",
   content: "",
 };
 
@@ -657,18 +642,18 @@ export default function AdminDashboardClient({
                 </div>
               </div>
 
-              {/* Banner Image Upload & Preset Picker */}
+              {/* Banner Image Upload (Cloudinary) */}
               <div className="space-y-3 pt-2">
                 <label className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#25231F]">
-                  Banner Background Image
+                  Banner Background Image (Cloudinary)
                 </label>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-4">
                   <label className="inline-flex cursor-pointer items-center gap-2 border border-[#25231F] bg-white px-4 py-2.5 font-sans text-xs uppercase tracking-[0.18em] text-[#25231F] hover:bg-[#24231F] hover:text-white">
                     <Upload className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>
                       {uploadingTarget === "banner"
-                        ? "Uploading..."
-                        : "Upload New Banner Image"}
+                        ? "Uploading to Cloudinary..."
+                        : "Upload Banner Image"}
                     </span>
                     <input
                       type="file"
@@ -679,28 +664,13 @@ export default function AdminDashboardClient({
                       }
                     />
                   </label>
-
-                  <select
-                    value={banner.image}
-                    onChange={(e) =>
-                      setBanner((prev) => ({ ...prev, image: e.target.value }))
-                    }
-                    className="w-full min-w-0 sm:w-auto sm:max-w-xs border border-[#25231F]/20 bg-white px-3 py-2.5 font-sans text-xs text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
-                  >
-                    <option value={banner.image}>
-                      Current:{" "}
-                      {banner.image?.startsWith("data:")
-                        ? "Uploaded inline image"
-                        : banner.image?.includes("res.cloudinary.com")
-                        ? "Cloudinary CDN image"
+                  {banner.image && (
+                    <span className="max-w-xs truncate font-sans text-xs text-[#000000]">
+                      {banner.image.includes("res.cloudinary.com")
+                        ? "Cloudinary image ready"
                         : banner.image}
-                    </option>
-                    {PRESET_IMAGES.map((img) => (
-                      <option key={img.url} value={img.url}>
-                        {img.label}
-                      </option>
-                    ))}
-                  </select>
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -977,17 +947,17 @@ export default function AdminDashboardClient({
                 </div>
               </div>
 
-              {/* Cover Image */}
+              {/* Cover Image Upload (Cloudinary) */}
               <div className="space-y-3">
                 <label className="block font-sans text-[11px] uppercase tracking-[0.2em] text-[#25231F]">
-                  Cover Photography
+                  Cover Photography (Cloudinary)
                 </label>
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-4">
                   <label className="inline-flex cursor-pointer items-center gap-2 border border-[#25231F] bg-white px-4 py-2.5 font-sans text-xs uppercase tracking-[0.18em] text-[#25231F] hover:bg-[#24231F] hover:text-white">
                     <Upload className="h-3.5 w-3.5" strokeWidth={1.5} />
                     <span>
                       {uploadingTarget === "post"
-                        ? "Uploading..."
+                        ? "Uploading to Cloudinary..."
                         : "Upload Cover Image"}
                     </span>
                     <input
@@ -1000,27 +970,29 @@ export default function AdminDashboardClient({
                     />
                   </label>
 
-                  <select
-                    value={postForm.image}
-                    onChange={(e) =>
-                      setPostForm((prev) => ({ ...prev, image: e.target.value }))
-                    }
-                    className="w-full min-w-0 sm:w-auto sm:max-w-xs border border-[#25231F]/20 bg-white px-3 py-2.5 font-sans text-xs text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
-                  >
-                    <option value={postForm.image}>
-                      Selected:{" "}
-                      {postForm.image?.startsWith("data:")
-                        ? "Uploaded inline image"
-                        : postForm.image?.includes("res.cloudinary.com")
-                        ? "Cloudinary CDN image"
-                        : postForm.image}
-                    </option>
-                    {PRESET_IMAGES.map((img) => (
-                      <option key={img.url} value={img.url}>
-                        {img.label}
-                      </option>
-                    ))}
-                  </select>
+                  {postForm.image && (
+                    <div className="flex items-center gap-3">
+                      <div className="relative h-12 w-16 overflow-hidden border border-[#25231F]/15 bg-white">
+                        <Image
+                          src={postForm.image}
+                          alt="Cover preview"
+                          fill
+                          sizes="64px"
+                          className="object-cover"
+                          unoptimized
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPostForm((prev) => ({ ...prev, image: "" }))
+                        }
+                        className="font-sans text-[11px] uppercase tracking-[0.16em] text-[#9E4735] hover:opacity-75"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
 
