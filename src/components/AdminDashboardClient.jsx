@@ -402,8 +402,8 @@ export default function AdminDashboardClient({
   }
 
   return (
-    <section className="min-h-screen bg-white pt-32 pb-24 text-[#25231F]">
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
+    <section className="min-h-screen overflow-x-hidden bg-white pt-28 sm:pt-32 pb-24 text-[#25231F]">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         {/* Top Bar */}
         <div className="flex flex-col gap-6 border-b border-[#25231F]/12 pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -442,30 +442,30 @@ export default function AdminDashboardClient({
         </div>
 
         {/* Navigation Tabs */}
-        <div className="mt-8 flex flex-wrap gap-3 border-b border-[#25231F]/12 pb-6">
+        <div className="mt-8 flex flex-wrap gap-2.5 sm:gap-3 border-b border-[#25231F]/12 pb-6">
           <button
             type="button"
             onClick={() => setActiveTab("banner")}
-            className={`inline-flex items-center gap-2 px-6 py-3 font-sans text-xs uppercase tracking-[0.2em] transition-colors ${
+            className={`inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 font-sans text-[11px] uppercase tracking-[0.16em] transition-colors ${
               activeTab === "banner"
                 ? "bg-[#24231F] text-white"
                 : "border border-[#25231F]/15 bg-[#F7F6F3] text-[#25231F] hover:border-[#25231F]"
             }`}
           >
-            <ImageIcon className="h-4 w-4" strokeWidth={1.5} />
+            <ImageIcon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
             <span>Homepage Hero Banner</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab("blog")}
-            className={`inline-flex items-center gap-2 px-6 py-3 font-sans text-xs uppercase tracking-[0.2em] transition-colors ${
+            className={`inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 font-sans text-[11px] uppercase tracking-[0.16em] transition-colors ${
               activeTab === "blog"
                 ? "bg-[#24231F] text-white"
                 : "border border-[#25231F]/15 bg-[#F7F6F3] text-[#25231F] hover:border-[#25231F]"
             }`}
           >
-            <FileText className="h-4 w-4" strokeWidth={1.5} />
+            <FileText className="h-4 w-4 shrink-0" strokeWidth={1.5} />
             <span>Blog Posts &amp; SEO ({posts.length})</span>
           </button>
 
@@ -475,26 +475,26 @@ export default function AdminDashboardClient({
               setActiveTab("enquiries");
               loadCmsData();
             }}
-            className={`inline-flex items-center gap-2 px-6 py-3 font-sans text-xs uppercase tracking-[0.2em] transition-colors ${
+            className={`inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 font-sans text-[11px] uppercase tracking-[0.16em] transition-colors ${
               activeTab === "enquiries"
                 ? "bg-[#24231F] text-white"
                 : "border border-[#25231F]/15 bg-[#F7F6F3] text-[#25231F] hover:border-[#25231F]"
             }`}
           >
-            <Inbox className="h-4 w-4" strokeWidth={1.5} />
+            <Inbox className="h-4 w-4 shrink-0" strokeWidth={1.5} />
             <span>Project Enquiries ({enquiries.length})</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab("account")}
-            className={`inline-flex items-center gap-2 px-6 py-3 font-sans text-xs uppercase tracking-[0.2em] transition-colors ${
+            className={`inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 font-sans text-[11px] uppercase tracking-[0.16em] transition-colors ${
               activeTab === "account"
                 ? "bg-[#24231F] text-white"
                 : "border border-[#25231F]/15 bg-[#F7F6F3] text-[#25231F] hover:border-[#25231F]"
             }`}
           >
-            <KeyRound className="h-4 w-4" strokeWidth={1.5} />
+            <KeyRound className="h-4 w-4 shrink-0" strokeWidth={1.5} />
             <span>Admin Security</span>
           </button>
         </div>
@@ -514,11 +514,11 @@ export default function AdminDashboardClient({
 
         {/* TAB 1: HERO BANNER MANAGER */}
         {activeTab === "banner" && (
-          <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Form */}
             <form
               onSubmit={handleSaveBanner}
-              className="lg:col-span-7 space-y-6 border border-[#25231F]/12 bg-[#F7F6F3] p-8"
+              className="lg:col-span-7 min-w-0 space-y-6 border border-[#25231F]/12 bg-[#F7F6F3] p-6 sm:p-8"
             >
               <h2 className="font-serif text-3xl font-light text-[#25231F]">
                 Edit Hero Banner
@@ -655,10 +655,13 @@ export default function AdminDashboardClient({
                     onChange={(e) =>
                       setBanner((prev) => ({ ...prev, image: e.target.value }))
                     }
-                    className="border border-[#25231F]/20 bg-white px-3 py-2.5 font-sans text-xs text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
+                    className="w-full min-w-0 sm:w-auto sm:max-w-xs border border-[#25231F]/20 bg-white px-3 py-2.5 font-sans text-xs text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
                   >
                     <option value={banner.image}>
-                      Current: {banner.image}
+                      Current:{" "}
+                      {banner.image?.startsWith("data:")
+                        ? "Uploaded custom image"
+                        : banner.image}
                     </option>
                     {PRESET_IMAGES.map((img) => (
                       <option key={img.url} value={img.url}>
@@ -680,7 +683,7 @@ export default function AdminDashboardClient({
             </form>
 
             {/* Live Banner Preview */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <p className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#A18A6B]">
                 Live Hero Preview
               </p>
@@ -715,9 +718,9 @@ export default function AdminDashboardClient({
 
         {/* TAB 2: BLOG POSTS & SEO MANAGER */}
         {activeTab === "blog" && (
-          <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Existing Posts Sidebar */}
-            <div className="lg:col-span-4 space-y-4">
+            <div className="lg:col-span-4 min-w-0 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-serif text-2xl font-light text-[#25231F]">
                   Published Articles
@@ -732,13 +735,13 @@ export default function AdminDashboardClient({
                 </button>
               </div>
 
-              <div className="divide-y divide-[#25231F]/12 border border-[#25231F]/12 bg-[#F7F6F3]">
+              <div className="divide-y divide-[#25231F]/12 overflow-hidden border border-[#25231F]/12 bg-[#F7F6F3]">
                 {posts.map((post) => {
                   const isSelected = editingSlug === post.slug;
                   return (
                     <div
                       key={post.slug}
-                      className={`p-5 transition-colors ${
+                      className={`min-w-0 p-5 transition-colors ${
                         isSelected ? "bg-white" : ""
                       }`}
                     >
@@ -784,7 +787,7 @@ export default function AdminDashboardClient({
             {/* Post Editor */}
             <form
               onSubmit={handleSavePost}
-              className="lg:col-span-8 space-y-6 border border-[#25231F]/12 bg-[#F7F6F3] p-8"
+              className="lg:col-span-8 min-w-0 space-y-6 border border-[#25231F]/12 bg-[#F7F6F3] p-6 sm:p-8"
             >
               <div className="border-b border-[#25231F]/10 pb-4">
                 <p className="font-sans text-[10px] uppercase tracking-[0.24em] text-[#A18A6B]">
@@ -963,10 +966,13 @@ export default function AdminDashboardClient({
                     onChange={(e) =>
                       setPostForm((prev) => ({ ...prev, image: e.target.value }))
                     }
-                    className="border border-[#25231F]/20 bg-white px-3 py-2.5 font-sans text-xs text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
+                    className="w-full min-w-0 sm:w-auto sm:max-w-xs border border-[#25231F]/20 bg-white px-3 py-2.5 font-sans text-xs text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
                   >
                     <option value={postForm.image}>
-                      Selected: {postForm.image}
+                      Selected:{" "}
+                      {postForm.image?.startsWith("data:")
+                        ? "Uploaded custom image"
+                        : postForm.image}
                     </option>
                     {PRESET_IMAGES.map((img) => (
                       <option key={img.url} value={img.url}>

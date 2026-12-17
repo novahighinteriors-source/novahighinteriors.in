@@ -71,7 +71,7 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-8 xl:gap-10"
+            className="hidden lg:flex items-center gap-5 xl:gap-8"
           >
             {NAV_LINKS.map((link) => {
               const active =
@@ -82,7 +82,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative font-sans text-[12px] uppercase tracking-[0.18em] transition-colors duration-300 ${
+                  className={`relative whitespace-nowrap font-sans text-[11px] xl:text-[12px] uppercase tracking-[0.14em] xl:tracking-[0.18em] transition-colors duration-300 ${
                     useLightText
                       ? active
                         ? "text-white"
@@ -107,7 +107,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <Link
               href="/contact"
-              className={`hidden sm:inline-flex items-center gap-2 border px-5 py-2.5 font-sans text-[11px] uppercase tracking-[0.18em] transition-all duration-300 ${
+              className={`hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-2 border px-4 py-2 xl:px-5 xl:py-2.5 font-sans text-[11px] uppercase tracking-[0.15em] xl:tracking-[0.18em] transition-all duration-300 ${
                 useLightText
                   ? "border-white/50 text-white hover:bg-white hover:text-[#24231F]"
                   : "border-[#25231F]/25 text-[#25231F] hover:border-[#25231F] hover:bg-[#25231F] hover:text-[#F5F2EC]"

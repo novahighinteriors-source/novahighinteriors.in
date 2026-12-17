@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 
 export default function CustomCursor() {
+  const pathname = usePathname();
+  const isAdmin = pathname?.startsWith("/admin");
   const prefersReduced = useReducedMotion();
   const [cursorMode, setCursorMode] = useState("default");
   const [visible, setVisible] = useState(false);
@@ -15,7 +18,7 @@ export default function CustomCursor() {
   const springY = useSpring(mouseY, { stiffness: 360, damping: 30, mass: 0.5 });
 
   useEffect(() => {
-    if (prefersReduced || typeof window === "undefined") return;
+    if (isAdmin || prefersReduced || typeof window === "undefined") return;
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
     if (!isFinePointer) return;
 
@@ -45,9 +48,9 @@ export default function CustomCursor() {
       window.removeEventListener("mousemove", handleMove);
       document.removeEventListener("mouseleave", handleLeave);
     };
-  }, [prefersReduced, mouseX, mouseY]);
+  }, [isAdmin, prefersReduced, mouseX, mouseY]);
 
-  if (prefersReduced || !visible) return null;
+  if (isAdmin || prefersReduced || !visible) return null;
 
   const isView = cursorMode === "view";
   const isInteractive = cursorMode === "interactive";
