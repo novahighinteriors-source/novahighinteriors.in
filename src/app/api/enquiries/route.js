@@ -1,27 +1,13 @@
 import { NextResponse } from "next/server";
-import { createEnquiry } from "@/lib/cmsStore";
+import { createEnquiry, getEnquiries } from "@/lib/cmsStore";
 import { isAuthenticated } from "@/lib/auth";
-import { getMongoDb, hasMongoUri } from "@/lib/mongodb";
 
 export async function GET() {
   const authed = await isAuthenticated();
   if (!authed) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  if (!hasMongoUri()) {
-    return NextResponse.json({ enquiries: [] });
-  }
-  const db = await getMongoDb();
-  const docs = await db
-    .collection("enquiries")
-    .find({})
-    .sort({ createdAt: -1 })
-    .limit(50)
-    .toArray();
-  const enquiries = docs.map(({ _id, ...rest }) => ({
-    id: String(_id),
-    ...rest,
-  }));
+  const enquiries = await getEnquiries();
   return NextResponse.json({ enquiries });
 }
 

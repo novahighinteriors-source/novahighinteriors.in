@@ -107,6 +107,16 @@ function sanitizePostDoc(doc) {
   return rest;
 }
 
+async function tryGetMongoDb() {
+  if (!hasMongoUri()) return null;
+  try {
+    return await getMongoDb();
+  } catch (err) {
+    console.error("MongoDB unavailable, using fallback store:", err.message);
+    return null;
+  }
+}
+
 async function seedMongoPostsIfEmpty(db) {
   const postsCol = db.collection("posts");
   const count = await postsCol.countDocuments();
@@ -116,9 +126,9 @@ async function seedMongoPostsIfEmpty(db) {
 }
 
 export async function getBanner() {
-  if (hasMongoUri()) {
+  const db = await tryGetMongoDb();
+  if (db) {
     try {
-      const db = await getMongoDb();
       const settingsCol = db.collection("site_settings");
       const doc = await settingsCol.findOne({ _id: "hero_banner" });
       if (!doc) {
@@ -141,17 +151,21 @@ export async function updateBanner(updates) {
     updatedAt: new Date().toISOString(),
   };
 
-  if (hasMongoUri()) {
-    const db = await getMongoDb();
-    const settingsCol = db.collection("site_settings");
-    const existing = await getBanner();
-    const merged = { ...existing, ...nextFields };
-    await settingsCol.updateOne(
-      { _id: "hero_banner" },
-      { $set: merged },
-      { upsert: true }
-    );
-    return merged;
+  const db = await tryGetMongoDb();
+  if (db) {
+    try {
+      const settingsCol = db.collection("site_settings");
+      const existing = await getBanner();
+      const merged = { ...existing, ...nextFields };
+      await settingsCol.updateOne(
+        { _id: "hero_banner" },
+        { $set: merged },
+        { upsert: true }
+      );
+      return merged;
+    } catch (err) {
+      console.error("MongoDB updateBanner fallback:", err.message);
+    }
   }
 
   const data = readLocalFallback();
@@ -161,9 +175,9 @@ export async function updateBanner(updates) {
 }
 
 export async function getPosts() {
-  if (hasMongoUri()) {
+  const db = await tryGetMongoDb();
+  if (db) {
     try {
-      const db = await getMongoDb();
       await seedMongoPostsIfEmpty(db);
       const docs = await db
         .collection("posts")
@@ -179,9 +193,9 @@ export async function getPosts() {
 }
 
 export async function getPostBySlug(slug) {
-  if (hasMongoUri()) {
+  const db = await tryGetMongoDb();
+  if (db) {
     try {
-      const db = await getMongoDb();
       await seedMongoPostsIfEmpty(db);
       const doc = await db.collection("posts").findOne({ slug });
       return sanitizePostDoc(doc);
@@ -222,16 +236,25 @@ export async function createPost(payload) {
     updatedAt: now,
   };
 
-  if (hasMongoUri()) {
-    const db = await getMongoDb();
-    await seedMongoPostsIfEmpty(db);
-    const postsCol = db.collection("posts");
-    const existing = await postsCol.findOne({ slug });
-    if (existing) {
-      throw new Error("A blog post with this slug already exists.");
+  const db = await tryGetMongoDb();
+  if (db) {
+    let mongoSaved = false;
+    try {
+      await seedMongoPostsIfEmpty(db);
+      const postsCol = db.collection("posts");
+      const existing = await postsCol.findOne({ slug });
+      if (existing) {
+        throw new Error("A blog post with this slug already exists.");
+      }
+      await postsCol.insertOne({ ...newPost });
+      mongoSaved = true;
+    } catch (err) {
+      if (err.message === "A blog post with this slug already exists.") {
+        throw err;
+      }
+      console.error("MongoDB createPost fallback:", err.message);
     }
-    await postsCol.insertOne({ ...newPost });
-    return newPost;
+    if (mongoSaved) return newPost;
   }
 
   const data = readLocalFallback();
@@ -243,61 +266,68 @@ export async function createPost(payload) {
 }
 
 export async function updatePostBySlug(currentSlug, payload) {
-  if (hasMongoUri()) {
-    const db = await getMongoDb();
-    await seedMongoPostsIfEmpty(db);
-    const postsCol = db.collection("posts");
-    const existing = await postsCol.findOne({ slug: currentSlug });
-    if (!existing) return null;
+  const db = await tryGetMongoDb();
+  if (db) {
+    try {
+      await seedMongoPostsIfEmpty(db);
+      const postsCol = db.collection("posts");
+      const existing = await postsCol.findOne({ slug: currentSlug });
+      if (!existing) return null;
 
-    const nextSlug = payload.slug ? normalizeSlug(payload.slug) : existing.slug;
-    if (nextSlug !== currentSlug) {
-      const collision = await postsCol.findOne({ slug: nextSlug });
-      if (collision) {
-        throw new Error("Another blog post already uses that slug.");
+      const nextSlug = payload.slug ? normalizeSlug(payload.slug) : existing.slug;
+      if (nextSlug !== currentSlug) {
+        const collision = await postsCol.findOne({ slug: nextSlug });
+        if (collision) {
+          throw new Error("Another blog post already uses that slug.");
+        }
       }
+
+      const contentText =
+        payload.content !== undefined
+          ? String(payload.content).trim()
+          : existing.content || (existing.body || []).join("\n\n");
+      const bodyParagraphs = contentText
+        ? contentText.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+        : [];
+
+      const updatedFields = {
+        slug: nextSlug,
+        title: payload.title !== undefined ? String(payload.title).trim() : existing.title,
+        category:
+          payload.category !== undefined
+            ? String(payload.category).trim()
+            : existing.category,
+        date: payload.date !== undefined ? String(payload.date).trim() : existing.date,
+        readTime:
+          payload.readTime !== undefined
+            ? String(payload.readTime).trim()
+            : existing.readTime,
+        excerpt:
+          payload.excerpt !== undefined
+            ? String(payload.excerpt).trim()
+            : existing.excerpt,
+        metaTitle:
+          payload.metaTitle !== undefined
+            ? String(payload.metaTitle).trim()
+            : existing.metaTitle,
+        metaDescription:
+          payload.metaDescription !== undefined
+            ? String(payload.metaDescription).trim()
+            : existing.metaDescription,
+        image: payload.image !== undefined ? String(payload.image).trim() : existing.image,
+        content: contentText,
+        body: bodyParagraphs,
+        updatedAt: new Date().toISOString(),
+      };
+
+      await postsCol.updateOne({ slug: currentSlug }, { $set: updatedFields });
+      return sanitizePostDoc({ ...existing, ...updatedFields });
+    } catch (err) {
+      if (err.message === "Another blog post already uses that slug.") {
+        throw err;
+      }
+      console.error("MongoDB updatePostBySlug fallback:", err.message);
     }
-
-    const contentText =
-      payload.content !== undefined
-        ? String(payload.content).trim()
-        : existing.content || (existing.body || []).join("\n\n");
-    const bodyParagraphs = contentText
-      ? contentText.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
-      : [];
-
-    const updatedFields = {
-      slug: nextSlug,
-      title: payload.title !== undefined ? String(payload.title).trim() : existing.title,
-      category:
-        payload.category !== undefined
-          ? String(payload.category).trim()
-          : existing.category,
-      date: payload.date !== undefined ? String(payload.date).trim() : existing.date,
-      readTime:
-        payload.readTime !== undefined
-          ? String(payload.readTime).trim()
-          : existing.readTime,
-      excerpt:
-        payload.excerpt !== undefined
-          ? String(payload.excerpt).trim()
-          : existing.excerpt,
-      metaTitle:
-        payload.metaTitle !== undefined
-          ? String(payload.metaTitle).trim()
-          : existing.metaTitle,
-      metaDescription:
-        payload.metaDescription !== undefined
-          ? String(payload.metaDescription).trim()
-          : existing.metaDescription,
-      image: payload.image !== undefined ? String(payload.image).trim() : existing.image,
-      content: contentText,
-      body: bodyParagraphs,
-      updatedAt: new Date().toISOString(),
-    };
-
-    await postsCol.updateOne({ slug: currentSlug }, { $set: updatedFields });
-    return sanitizePostDoc({ ...existing, ...updatedFields });
   }
 
   const data = readLocalFallback();
@@ -359,10 +389,14 @@ export async function updatePostBySlug(currentSlug, payload) {
 }
 
 export async function deletePostBySlug(slug) {
-  if (hasMongoUri()) {
-    const db = await getMongoDb();
-    const res = await db.collection("posts").deleteOne({ slug });
-    return res.deletedCount > 0;
+  const db = await tryGetMongoDb();
+  if (db) {
+    try {
+      const res = await db.collection("posts").deleteOne({ slug });
+      return res.deletedCount > 0;
+    } catch (err) {
+      console.error("MongoDB deletePostBySlug fallback:", err.message);
+    }
   }
 
   const data = readLocalFallback();
@@ -374,6 +408,7 @@ export async function deletePostBySlug(slug) {
 
 export async function createEnquiry(payload) {
   const enquiry = {
+    id: `${Date.now()}`,
     fullName: String(payload.fullName || "").trim(),
     email: String(payload.email || "").trim(),
     phone: String(payload.phone || "").trim(),
@@ -384,9 +419,38 @@ export async function createEnquiry(payload) {
     createdAt: new Date().toISOString(),
   };
 
-  if (hasMongoUri()) {
-    const db = await getMongoDb();
-    await db.collection("enquiries").insertOne({ ...enquiry });
+  const db = await tryGetMongoDb();
+  if (db) {
+    try {
+      await db.collection("enquiries").insertOne({ ...enquiry });
+      return enquiry;
+    } catch (err) {
+      console.error("MongoDB createEnquiry fallback:", err.message);
+    }
   }
+
+  const list = globalThis.__NHI_ENQUIRIES_CACHE__ || [];
+  globalThis.__NHI_ENQUIRIES_CACHE__ = [enquiry, ...list];
   return enquiry;
+}
+
+export async function getEnquiries() {
+  const db = await tryGetMongoDb();
+  if (db) {
+    try {
+      const docs = await db
+        .collection("enquiries")
+        .find({})
+        .sort({ createdAt: -1 })
+        .limit(50)
+        .toArray();
+      return docs.map(({ _id, ...rest }) => ({
+        id: String(_id),
+        ...rest,
+      }));
+    } catch (err) {
+      console.error("MongoDB getEnquiries fallback:", err.message);
+    }
+  }
+  return globalThis.__NHI_ENQUIRIES_CACHE__ || [];
 }
