@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, Phone } from "lucide-react";
 import { STUDIO_INFO } from "@/data/studioData";
 import { EditorialReveal } from "@/components/MotionPrimitives";
@@ -15,12 +16,34 @@ const PROPERTY_TYPES = [
 ];
 
 const BUDGET_RANGES = [
-  "₹75L – ₹1.5 Cr ($90k – $180k)",
-  "₹1.5 Cr – ₹3 Cr ($180k – $360k)",
-  "₹3 Cr – ₹6 Cr ($360k – $720k)",
-  "₹6 Cr+ ($720k+)",
+  "₹5L – ₹12L",
+  "₹12L – ₹25L",
+  "₹25L – ₹50L",
+  "₹50L – ₹1 Cr",
+  "₹1 Cr+",
   "To Be Discussed",
 ];
+
+function mapEstimateToBudget(estimateText) {
+  if (!estimateText) return "";
+  if (estimateText.includes("5.8L") || estimateText.includes("8.4L") || estimateText.includes("8.5L")) {
+    return "₹5L – ₹12L";
+  }
+  if (
+    estimateText.includes("11.7L") ||
+    estimateText.includes("12.2L") ||
+    estimateText.includes("12.5L") ||
+    estimateText.includes("16.8L") ||
+    estimateText.includes("18.0L") ||
+    estimateText.includes("18.5L")
+  ) {
+    return "₹12L – ₹25L";
+  }
+  if (estimateText.includes("24.5L") || estimateText.includes("28.0L") || estimateText.includes("42.0L")) {
+    return "₹25L – ₹50L";
+  }
+  return "To Be Discussed";
+}
 
 const INITIAL_FORM = {
   fullName: "",
@@ -33,7 +56,23 @@ const INITIAL_FORM = {
 };
 
 export default function ContactClient() {
-  const [form, setForm] = useState(INITIAL_FORM);
+  const searchParams = useSearchParams();
+  const initialProperty = searchParams.get("property") || "";
+  const initialSize = searchParams.get("size") || "";
+  const initialFinish = searchParams.get("finish") || "";
+  const initialEstimate = searchParams.get("estimate") || "";
+
+  const prefilledRequirements =
+    initialSize && initialFinish && initialEstimate
+      ? `Interested in a ${initialSize} interior project with the ${initialFinish} package (estimated guide: ${initialEstimate}). Please share a detailed quote and consultation slots.`
+      : "";
+
+  const [form, setForm] = useState({
+    ...INITIAL_FORM,
+    propertyType: PROPERTY_TYPES.includes(initialProperty) ? initialProperty : "",
+    budget: mapEstimateToBudget(initialEstimate),
+    requirements: prefilledRequirements,
+  });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");

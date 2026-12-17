@@ -23,6 +23,7 @@ import {
   EditorialReveal,
   ParallaxImage,
 } from "@/components/MotionPrimitives";
+import NoidaBudgetCalculator from "@/components/NoidaBudgetCalculator";
 import FinalCta from "@/components/FinalCta";
 
 export default function HomeClient({ banner }) {
@@ -596,7 +597,10 @@ export default function HomeClient({ banner }) {
         </div>
       </section>
 
-      {/* SECTION 8B: NOIDA LOCATION-WISE EXPERTISE */}
+      {/* SECTION 8B: QUICK NOIDA PRICE GUIDE */}
+      <NoidaBudgetCalculator />
+
+      {/* SECTION 8C: NOIDA LOCATION-WISE EXPERTISE */}
       <section className="border-t border-[#25231F]/10 bg-white py-24 sm:py-32">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-[#25231F]/12 pb-10">
