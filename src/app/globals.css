@@ -59,3 +59,8 @@
     scroll-behavior: auto;
   }
 }
+
+.admin-poppins,
+.admin-poppins * {
+  font-family: var(--font-poppins), sans-serif !important;
+}
