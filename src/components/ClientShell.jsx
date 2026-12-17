@@ -1,26 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
 
 export default function ClientShell({ children }) {
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith("/admin");
   const prefersReduced = useReducedMotion();
   const [introDone, setIntroDone] = useState(false);
 
   useEffect(() => {
-    if (prefersReduced) return;
+    if (isAdminRoute || prefersReduced) return;
     const timer = setTimeout(() => setIntroDone(true), 650);
     return () => clearTimeout(timer);
-  }, [prefersReduced]);
+  }, [isAdminRoute, prefersReduced]);
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Subtle architectural page-loading veil */}
+      {/* Subtle architectural page-loading veil on public site */}
       <AnimatePresence>
-        {!introDone && !prefersReduced && (
+        {!isAdminRoute && !introDone && !prefersReduced && (
           <motion.div
             aria-hidden="true"
             initial={{ opacity: 1 }}
@@ -44,10 +47,10 @@ export default function ClientShell({ children }) {
         )}
       </AnimatePresence>
 
-      <CustomCursor />
-      <Navbar />
+      {!isAdminRoute && <CustomCursor />}
+      {!isAdminRoute && <Navbar />}
       <main className="min-h-screen">{children}</main>
-      <Footer />
+      {!isAdminRoute && <Footer />}
     </MotionConfig>
   );
 }

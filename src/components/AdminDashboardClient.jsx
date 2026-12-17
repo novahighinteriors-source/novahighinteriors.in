@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
+  ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
   FileText,
@@ -12,10 +13,12 @@ import {
   KeyRound,
   Lock,
   LogOut,
+  Menu,
   Plus,
   Save,
   Trash2,
   Upload,
+  X,
 } from "lucide-react";
 
 const PRESET_IMAGES = [
@@ -69,6 +72,7 @@ export default function AdminDashboardClient({
   const [authLoading, setAuthLoading] = useState(false);
 
   const [activeTab, setActiveTab] = useState("banner");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -329,9 +333,24 @@ export default function AdminDashboardClient({
 
   if (!authenticated) {
     return (
-      <section className="min-h-screen bg-white pt-40 pb-24">
-        <div className="mx-auto max-w-md px-6">
-          <div className="border border-[#25231F]/15 bg-[#F7F6F3] p-8 sm:p-10">
+      <section className="flex min-h-screen items-center justify-center bg-[#F7F6F3] px-6 py-16">
+        <div className="w-full max-w-md">
+          <div className="mb-8 flex items-center justify-between">
+            <Link href="/" className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.18em] text-[#25231F] hover:text-[#A18A6B]">
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Back to Website</span>
+            </Link>
+            <Image
+              src="/images/Header-logo.svg"
+              alt="Nova High Interiors"
+              width={344}
+              height={394}
+              unoptimized
+              className="h-10 w-auto object-contain"
+            />
+          </div>
+
+          <div className="border border-[#25231F]/15 bg-white p-8 sm:p-10">
             <div className="flex items-center gap-3 text-[#A18A6B]">
               <Lock className="h-4 w-4" strokeWidth={1.5} />
               <span className="font-sans text-[10px] uppercase tracking-[0.26em]">
@@ -342,8 +361,8 @@ export default function AdminDashboardClient({
               Studio Content Portal
             </h1>
             <p className="mt-2 font-sans text-sm font-light leading-relaxed text-[#000000]">
-              Sign in to manage the homepage hero banner, upload photography,
-              and publish SEO-optimized journal blog posts.
+              Sign in with your studio admin email and password to manage the
+              homepage hero banner, blog posts, and enquiries.
             </p>
 
             <form onSubmit={handleLogin} className="mt-8 space-y-6">
@@ -401,102 +420,146 @@ export default function AdminDashboardClient({
     );
   }
 
+  const navItems = [
+    { id: "banner", label: "Hero Banner", icon: ImageIcon },
+    { id: "blog", label: `Blog Posts (${posts.length})`, icon: FileText },
+    {
+      id: "enquiries",
+      label: `Enquiries (${enquiries.length})`,
+      icon: Inbox,
+      onOpen: loadCmsData,
+    },
+    { id: "account", label: "Admin Security", icon: KeyRound },
+  ];
+
+  const activeTitleMap = {
+    banner: { eyebrow: "Homepage Hero", title: "Banner Manager" },
+    blog: { eyebrow: "Editorial & SEO", title: "Blog Posts Manager" },
+    enquiries: { eyebrow: "Client Leads", title: "Project Enquiries" },
+    account: { eyebrow: "Single-Admin Access", title: "Admin Security" },
+  };
+
   return (
-    <section className="min-h-screen overflow-x-hidden bg-white pt-28 sm:pt-32 pb-24 text-[#25231F]">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-        {/* Top Bar */}
-        <div className="flex flex-col gap-6 border-b border-[#25231F]/12 pb-8 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A18A6B]">
-              Studio Backend · Noida CMS
-            </p>
-            <h1 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#25231F]">
-              Banner &amp; Blog{" "}
-              <span className="italic font-normal text-[#000000]">Manager</span>
-            </h1>
+    <div className="flex min-h-screen flex-col lg:flex-row bg-white text-[#25231F]">
+      {/* Dedicated Left Sidebar (No Public Header/Footer) */}
+      <aside className="w-full lg:w-72 shrink-0 bg-[#24231F] text-white flex flex-col justify-between">
+        <div>
+          {/* Sidebar Brand Header */}
+          <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
+            <Link href="/" className="flex items-center gap-3 focus:outline-none">
+              <Image
+                src="/images/Header-logo.svg"
+                alt="Nova High Interiors"
+                width={344}
+                height={394}
+                unoptimized
+                className="h-10 w-auto object-contain"
+              />
+              <div>
+                <p className="font-sans text-[10px] uppercase tracking-[0.26em] text-[#A18A6B]">
+                  Studio CMS
+                </p>
+                <p className="font-serif text-lg font-light text-white">
+                  Noida Admin
+                </p>
+              </div>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setSidebarOpen((prev) => !prev)}
+              aria-label="Toggle admin navigation"
+              className="inline-flex lg:hidden items-center justify-center p-2 text-white/80 hover:text-white"
+            >
+              {sidebarOpen ? (
+                <X className="h-5 w-5" strokeWidth={1.5} />
+              ) : (
+                <Menu className="h-5 w-5" strokeWidth={1.5} />
+              )}
+            </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            {signedInEmail && (
-              <span className="font-sans text-xs text-[#000000] pr-2">
+          {/* Sidebar Nav Links */}
+          <nav
+            aria-label="Admin Sidebar Navigation"
+            className={`${
+              sidebarOpen ? "block" : "hidden"
+            } lg:block px-4 py-6 space-y-2`}
+          >
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveTab(item.id);
+                    setSidebarOpen(false);
+                    if (item.onOpen) item.onOpen();
+                  }}
+                  className={`flex w-full items-center gap-3 px-4 py-3.5 text-left font-sans text-xs uppercase tracking-[0.16em] transition-colors ${
+                    isActive
+                      ? "bg-[#A18A6B] text-[#24231F] font-medium"
+                      : "text-[#EAE5DC]/80 hover:bg-white/8 hover:text-white"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Sidebar Bottom Actions */}
+        <div
+          className={`${
+            sidebarOpen ? "block" : "hidden"
+          } lg:block border-t border-white/10 px-6 py-6 space-y-4`}
+        >
+          {signedInEmail && (
+            <div className="space-y-1">
+              <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#A18A6B]">
+                Signed In As
+              </p>
+              <p className="truncate font-sans text-xs text-[#EAE5DC]/85">
                 {signedInEmail}
-              </span>
-            )}
+              </p>
+            </div>
+          )}
+
+          <div className="flex flex-col gap-2.5 pt-1">
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-2 border border-[#25231F]/20 px-4 py-2.5 font-sans text-[11px] uppercase tracking-[0.2em] text-[#25231F] hover:border-[#25231F]"
+              className="inline-flex items-center justify-between border border-white/20 px-4 py-2.5 font-sans text-[11px] uppercase tracking-[0.18em] text-[#EAE5DC] transition-colors hover:border-white hover:text-white"
             >
-              <span>View Site</span>
+              <span>View Live Site</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-2 border border-[#25231F]/20 px-4 py-2.5 font-sans text-[11px] uppercase tracking-[0.2em] text-[#25231F] hover:bg-[#24231F] hover:text-white"
+              className="inline-flex items-center justify-between border border-white/20 px-4 py-2.5 font-sans text-[11px] uppercase tracking-[0.18em] text-[#EAE5DC] transition-colors hover:bg-white hover:text-[#24231F]"
             >
-              <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} />
               <span>Sign Out</span>
+              <LogOut className="h-3.5 w-3.5" strokeWidth={1.5} />
             </button>
           </div>
         </div>
+      </aside>
 
-        {/* Navigation Tabs */}
-        <div className="mt-8 flex flex-wrap gap-2.5 sm:gap-3 border-b border-[#25231F]/12 pb-6">
-          <button
-            type="button"
-            onClick={() => setActiveTab("banner")}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 font-sans text-[11px] uppercase tracking-[0.16em] transition-colors ${
-              activeTab === "banner"
-                ? "bg-[#24231F] text-white"
-                : "border border-[#25231F]/15 bg-[#F7F6F3] text-[#25231F] hover:border-[#25231F]"
-            }`}
-          >
-            <ImageIcon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-            <span>Homepage Hero Banner</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("blog")}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 font-sans text-[11px] uppercase tracking-[0.16em] transition-colors ${
-              activeTab === "blog"
-                ? "bg-[#24231F] text-white"
-                : "border border-[#25231F]/15 bg-[#F7F6F3] text-[#25231F] hover:border-[#25231F]"
-            }`}
-          >
-            <FileText className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-            <span>Blog Posts &amp; SEO ({posts.length})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab("enquiries");
-              loadCmsData();
-            }}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 font-sans text-[11px] uppercase tracking-[0.16em] transition-colors ${
-              activeTab === "enquiries"
-                ? "bg-[#24231F] text-white"
-                : "border border-[#25231F]/15 bg-[#F7F6F3] text-[#25231F] hover:border-[#25231F]"
-            }`}
-          >
-            <Inbox className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-            <span>Project Enquiries ({enquiries.length})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab("account")}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 font-sans text-[11px] uppercase tracking-[0.16em] transition-colors ${
-              activeTab === "account"
-                ? "bg-[#24231F] text-white"
-                : "border border-[#25231F]/15 bg-[#F7F6F3] text-[#25231F] hover:border-[#25231F]"
-            }`}
-          >
-            <KeyRound className="h-4 w-4 shrink-0" strokeWidth={1.5} />
-            <span>Admin Security</span>
-          </button>
+      {/* Main Content Workspace */}
+      <div className="flex-1 min-w-0 bg-white px-5 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+        {/* Section Heading */}
+        <div className="border-b border-[#25231F]/12 pb-6">
+          <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A18A6B]">
+            {activeTitleMap[activeTab].eyebrow}
+          </p>
+          <h1 className="mt-2 font-serif text-3xl sm:text-5xl font-light text-[#25231F]">
+            {activeTitleMap[activeTab].title}
+          </h1>
         </div>
 
         {/* Feedback Banners */}
@@ -1133,6 +1196,6 @@ export default function AdminDashboardClient({
           </div>
         )}
       </div>
-    </section>
+    </div>
   );
 }
