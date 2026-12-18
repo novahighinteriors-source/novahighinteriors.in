@@ -84,6 +84,8 @@ export default async function GalleryPage({ searchParams }) {
         title="Design"
         italicWord="Gallery"
         description="Explore finished residential and bespoke millwork across eleven signature disciplines—modular kitchens, fluted wardrobes, balconies, ceilings, doors, dining suites, and sculptural seating."
+        backgroundImage="/images/Balcony Design/bl19-1721374901-yKveZ.jpg"
+        backgroundAlt="Luxury timber-decked balcony and residential interior backdrop by Nova High Interiors"
       />
       <GalleryClient
         categories={galleryCategories}
