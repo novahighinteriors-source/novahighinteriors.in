@@ -187,10 +187,10 @@ export default function HomeClient({ banner }) {
             {/* Left: Large Studio Photograph */}
             <div className="lg:col-span-6">
               <EditorialReveal>
-                <div className="group relative aspect-[3/4] w-full overflow-hidden">
+                <div className="group relative aspect-[4/5] w-full overflow-hidden">
                   <ParallaxImage
                     src="/images/studio-atelier.jpg"
-                    alt="Nova High Interiors architectural studio and natural stone material library"
+                    alt="Sunlit indoor conservatory lounge with cane leather seating, timber planters, and amber glass pendants by Nova High Interiors"
                     className="h-full w-full"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
@@ -464,7 +464,7 @@ export default function HomeClient({ banner }) {
         <div className="absolute inset-0">
           <Image
             src={PHILOSOPHY_BANNER_IMAGE}
-            alt="Architectural balcony seating and greenery designed by Nova High Interiors"
+            alt="Sunlit dining room with custom matte glass crockery unit and garden French doors by Nova High Interiors"
             fill
             sizes="100vw"
             className="object-cover"

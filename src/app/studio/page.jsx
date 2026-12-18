@@ -185,7 +185,7 @@ export default function StudioPage() {
         <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#F7F6F3]">
           <Image
             src="/images/Balcony Design/bl19-1721374901-yKveZ.jpg"
-            alt="Luxury interior architecture by Nova High Interiors Noida"
+            alt="Sunlit teak-decked penthouse balcony overlooking green city views by Nova High Interiors Noida"
             fill
             sizes="100vw"
             className="object-cover"
