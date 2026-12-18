@@ -71,7 +71,7 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-5 xl:gap-8"
+            className="hidden lg:flex items-center gap-4 xl:gap-7"
           >
             {NAV_LINKS.map((link) => {
               const active =

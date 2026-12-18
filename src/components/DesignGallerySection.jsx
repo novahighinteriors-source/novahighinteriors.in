@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Maximize2, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Maximize2, X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { DESIGN_CATEGORIES } from "@/data/studioData";
 import { EditorialReveal } from "@/components/MotionPrimitives";
 
@@ -72,11 +73,23 @@ export default function DesignGallerySection() {
             </h2>
           </EditorialReveal>
           <EditorialReveal delay={0.1}>
-            <p className="max-w-md font-sans text-sm font-light leading-relaxed text-[#000000]">
-              Explore executed kitchens, wardrobes, false ceilings, bed back
-              walls, crockery units, dining tables, doors, main gates, balconies,
-              and custom seating crafted by Nova High Interiors.
-            </p>
+            <div className="flex flex-col gap-4 md:items-end">
+              <p className="max-w-md font-sans text-sm font-light leading-relaxed text-[#000000]">
+                Explore executed kitchens, wardrobes, false ceilings, bed back
+                walls, crockery units, dining tables, doors, main gates,
+                balconies, and custom seating crafted by Nova High Interiors.
+              </p>
+              <Link
+                href="/gallery"
+                className="group inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.22em] text-[#25231F] transition-colors hover:text-[#A18A6B]"
+              >
+                <span>Explore Full Gallery</span>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.5}
+                />
+              </Link>
+            </div>
           </EditorialReveal>
         </div>
 

@@ -46,6 +46,7 @@ export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Studio", href: "/studio" },
   { label: "Projects", href: "/projects" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Services", href: "/services" },
   { label: "Locations", href: "/locations" },
   { label: "Journal", href: "/journal" },
