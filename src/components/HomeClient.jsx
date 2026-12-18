@@ -15,28 +15,36 @@ import {
   PROJECTS,
   EXPERTISE_SERVICES,
   PROCESS_STEPS,
-  SHOWCASE_GALLERY,
   SAMPLE_TESTIMONIALS,
   NOIDA_LOCATIONS,
+  DEFAULT_HERO_IMAGE,
+  PHILOSOPHY_BANNER_IMAGE,
+  resolveSafeImage,
 } from "@/data/studioData";
 import {
   EditorialReveal,
   ParallaxImage,
 } from "@/components/MotionPrimitives";
+import DesignGallerySection from "@/components/DesignGallerySection";
 import NoidaBudgetCalculator from "@/components/NoidaBudgetCalculator";
 import FinalCta from "@/components/FinalCta";
 
 export default function HomeClient({ banner }) {
-  const activeBanner = banner || {
-    eyebrow: "Nova High Interiors · Noida & Delhi NCR Design Studio",
-    headlineLine1: "Spaces Designed",
-    headlineItalic: "To Be Remembered.",
-    supportingText:
-      "We create timeless interiors where architecture, craftsmanship and everyday living come together.",
-    ctaPrimaryText: "Explore Our Projects",
-    ctaSecondaryText: "Start a Conversation",
-    image: "/images/hero-living.jpg",
-  };
+  const activeBanner = banner
+    ? {
+        ...banner,
+        image: resolveSafeImage(banner.image, DEFAULT_HERO_IMAGE),
+      }
+    : {
+        eyebrow: "Nova High Interiors · Noida & Delhi NCR Design Studio",
+        headlineLine1: "Spaces Designed",
+        headlineItalic: "To Be Remembered.",
+        supportingText:
+          "We create timeless interiors where architecture, craftsmanship and everyday living come together.",
+        ctaPrimaryText: "Explore Our Projects",
+        ctaSecondaryText: "Start a Conversation",
+        image: DEFAULT_HERO_IMAGE,
+      };
   const prefersReduced = useReducedMotion();
   const heroRef = useRef(null);
   const { scrollYProgress: heroScroll } = useScroll({
@@ -73,7 +81,7 @@ export default function HomeClient({ banner }) {
           className="absolute inset-0 will-change-transform"
         >
           <Image
-            src={activeBanner.image || "/images/hero-living.jpg"}
+            src={resolveSafeImage(activeBanner.image, DEFAULT_HERO_IMAGE)}
             alt={`${activeBanner.headlineLine1} ${activeBanner.headlineItalic}`}
             fill
             priority
@@ -455,8 +463,8 @@ export default function HomeClient({ banner }) {
       <section className="relative flex min-h-[75vh] items-center overflow-hidden bg-[#24231F] py-28 sm:py-36">
         <div className="absolute inset-0">
           <Image
-            src="/images/philosophy-staircase.jpg"
-            alt="Sculptural travertine and walnut staircase bathed in architectural sunlight"
+            src={PHILOSOPHY_BANNER_IMAGE}
+            alt="Architectural balcony seating and greenery designed by Nova High Interiors"
             fill
             sizes="100vw"
             className="object-cover"
@@ -546,57 +554,8 @@ export default function HomeClient({ banner }) {
         </div>
       </section>
 
-      {/* SECTION 8: PROJECT SHOWCASE GALLERY */}
-      <section className="bg-white py-24 sm:py-32 lg:py-36">
-        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-14">
-            <EditorialReveal>
-              <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A18A6B]">
-                06 · Spatial Anthology
-              </p>
-              <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light text-[#25231F]">
-                Architectural{" "}
-                <span className="italic font-normal text-[#000000]">
-                  Atmospheres
-                </span>
-              </h2>
-            </EditorialReveal>
-            <EditorialReveal delay={0.1}>
-              <p className="max-w-md font-sans text-sm font-light leading-relaxed text-[#000000]">
-                Living salons, tranquil bedrooms, monolithic kitchens, spa baths,
-                custom furniture, and sculptural staircases.
-              </p>
-            </EditorialReveal>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-            {SHOWCASE_GALLERY.map((item, idx) => (
-              <div key={item.label} className={item.span}>
-                <EditorialReveal delay={0.04 * idx} className="h-full">
-                  <div className="group relative h-full w-full overflow-hidden bg-[#F7F6F3]">
-                    <Image
-                      src={item.image}
-                      alt={`${item.label} — ${item.caption}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#24231F]/65 via-transparent to-transparent opacity-85 transition-opacity duration-500" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-white">
-                      <p className="font-sans text-[10px] uppercase tracking-[0.26em] text-[#EAE5DC]/85">
-                        {item.label}
-                      </p>
-                      <p className="mt-1 font-serif text-2xl font-light">
-                        {item.caption}
-                      </p>
-                    </div>
-                  </div>
-                </EditorialReveal>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* SECTION 8: CURATED ELEMENT ARCHIVE (11 Real Photo Folders) */}
+      <DesignGallerySection />
 
       {/* SECTION 8B: QUICK NOIDA PRICE GUIDE */}
       <NoidaBudgetCalculator />

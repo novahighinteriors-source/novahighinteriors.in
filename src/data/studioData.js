@@ -1,5 +1,29 @@
 export const SITE_URL = "https://novahighinteriors.in";
 
+export const DEFAULT_HERO_IMAGE =
+  "/images/Crockery Unit Design/16-1721132304-LPB9j.jpg";
+export const PHILOSOPHY_BANNER_IMAGE =
+  "/images/Balcony Design/bl19-1721374901-yKveZ.jpg";
+
+const RETIRED_AI_IMAGE_MAP = {
+  "/images/hero-living.jpg": DEFAULT_HERO_IMAGE,
+  "/images/philosophy-staircase.jpg": PHILOSOPHY_BANNER_IMAGE,
+  "/images/project-serenity.jpg": "/images/Crockery Unit Design/18-1721132300-nGrtP.jpg",
+  "/images/project-ivory-villa.jpg": "/images/Balcony Design/bl-24-1727351986-t38gV.jpg",
+  "/images/project-penthouse.jpg": "/images/sofa set design/0011.jpg",
+  "/images/project-heritage.jpg": "/images/Bed Back Wall/04245a656bb1ee0b1efaed89a77ad1d8.jpg",
+  "/images/project-office.jpg": "/images/Door Design/dd-6-1732524742-st4d3.jpg",
+  "/images/project-apartment.jpg": "/images/Kitchen/5.jpg",
+  "/images/showcase-bedroom.jpg": "/images/Bed Back Wall/f5d85c27a545c6512e72e3a74386bfe7.jpg",
+  "/images/showcase-bath.jpg": "/images/dressing table/1dfc58d0e7434db230ba792eea45a46a.jpg",
+  "/images/showcase-furniture.jpg": "/images/sofa set design/0029.jpg",
+};
+
+export function resolveSafeImage(src, fallback = DEFAULT_HERO_IMAGE) {
+  if (!src) return fallback;
+  return RETIRED_AI_IMAGE_MAP[src] || src;
+}
+
 export const STUDIO_INFO = {
   name: "Nova High Interiors",
   shortName: "NOVAHIGH",
@@ -28,6 +52,145 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
+export const DESIGN_CATEGORIES = [
+  {
+    id: "balcony-design",
+    name: "Balcony Design",
+    subtitle: "Outdoor Lounges, Planters & Weatherproof Seating",
+    images: [
+      "/images/Balcony Design/bl19-1721374901-yKveZ.jpg",
+      "/images/Balcony Design/bl8-1708501181-U8wJc.jpg",
+      "/images/Balcony Design/bl-24-1727351986-t38gV.jpg",
+      "/images/Balcony Design/bl12-1721374909-xLcbQ.jpg",
+      "/images/Balcony Design/002-1702884379-1f89z.jpg",
+      "/images/Balcony Design/2-1705483031-Bc2Tu.jpg",
+      "/images/Balcony Design/bl-o2-1730959976-EoQyf.jpg",
+      "/images/Balcony Design/bl15-1721374906-92RtR.jpg",
+    ],
+  },
+  {
+    id: "bed-back-wall",
+    name: "Bed Back Wall",
+    subtitle: "Upholstered Headboards, Fluted Panelling & Cove Lighting",
+    images: [
+      "/images/Bed Back Wall/04245a656bb1ee0b1efaed89a77ad1d8.jpg",
+      "/images/Bed Back Wall/f5d85c27a545c6512e72e3a74386bfe7.jpg",
+      "/images/Bed Back Wall/242e162879177efb58120ba75c705a96.jpg",
+      "/images/Bed Back Wall/61e6b823f321452c971d076f6f984287.jpg",
+      "/images/Bed Back Wall/0101.jpg",
+      "/images/Bed Back Wall/0090.jpg",
+    ],
+  },
+  {
+    id: "crockery-unit-design",
+    name: "Crockery Unit Design",
+    subtitle: "Fluted Glass Display, LED Vitrine & Dining Sideboards",
+    images: [
+      "/images/Crockery Unit Design/16-1721132304-LPB9j.jpg",
+      "/images/Crockery Unit Design/18-1721132300-nGrtP.jpg",
+      "/images/Crockery Unit Design/3-1727265631-BpoM0.jpg",
+      "/images/Crockery Unit Design/27-1721132287-4O947.jpg",
+      "/images/Crockery Unit Design/12-1721132310-LUdm3.jpg",
+      "/images/Crockery Unit Design/23-1721132295-GUdNk.jpg",
+    ],
+  },
+  {
+    id: "dining-table-design",
+    name: "Dining Table Design",
+    subtitle: "Marble-Top Dining Ensembles & Sculptural Seating",
+    images: [
+      "/images/dining table design/d7d876573c6bad23ecfc6ee0a9db08a5.jpg",
+      "/images/dining table design/b309a1487c70edabd03dd0d6a2b21076.jpg",
+      "/images/dining table design/d596f9da8059cebbd62e58cb20c33dc8.jpg",
+      "/images/dining table design/a5b4f368952c86d4b6bc47c8cae2bf50.jpg",
+      "/images/dining table design/30b1f339e84d742d3a7bdb56fe8615ef.jpg",
+      "/images/dining table design/07269a59d48858b6c71276ea5c9ba073.jpg",
+    ],
+  },
+  {
+    id: "door-design",
+    name: "Door Design",
+    subtitle: "Architectural Veneer Entrances, CNC Carvings & Brass Hardware",
+    images: [
+      "/images/Door Design/7-1727265200-9ydF4.jpg",
+      "/images/Door Design/dd-6-1732524742-st4d3.jpg",
+      "/images/Door Design/dd-9-1734006945-WQkJX.jpg",
+      "/images/Door Design/dd-7-1732524679-uxEoQ.jpg",
+      "/images/Door Design/dd-1-1730284229-rKzXD (1).jpg",
+      "/images/Door Design/b2-dresser-1-1-1730978580-HAPjP.jpg",
+    ],
+  },
+  {
+    id: "dressing-table",
+    name: "Dressing Table",
+    subtitle: "Backlit Vanity Mirrors, Drawer Organizers & Suite Corners",
+    images: [
+      "/images/dressing table/1dfc58d0e7434db230ba792eea45a46a.jpg",
+      "/images/dressing table/779c5b886fdafa651f894c7e14d9ed5f.jpg",
+      "/images/dressing table/6c684df85325f4391b30f47da03dab2a.jpg",
+      "/images/dressing table/0fd41493727c07a4918fba9655248538.jpg",
+      "/images/dressing table/0c0ed40ac6f786a21c8ba697bf660848.jpg",
+      "/images/dressing table/46d6edfc79c3680f04c221520daa42bf.jpg",
+    ],
+  },
+  {
+    id: "false-ceiling",
+    name: "False Ceiling",
+    subtitle: "Layered POP Profiles, Recessed Coves & Chandelier Anchors",
+    images: [
+      "/images/False Celling/d39ca998d998b7b6e096e620e848ef04.jpg",
+      "/images/False Celling/442e86a79f07b0a963adad37d5eee3fa.jpg",
+    ],
+  },
+  {
+    id: "kitchen",
+    name: "Kitchen",
+    subtitle: "Modular Island Kitchens, Quartz Counters & Tall Pantry Units",
+    images: [
+      "/images/Kitchen/5.jpg",
+      "/images/Kitchen/4.jpg",
+      "/images/Kitchen/1.jpg",
+      "/images/Kitchen/2ccd2dc7531e4fbeb4cd147f98cb837a.jpg",
+    ],
+  },
+  {
+    id: "main-gate-security-gate",
+    name: "Main Gate & Security Gate",
+    subtitle: "CNC Laser-Cut Metalwork, Timber Louvers & Villa Entrances",
+    images: [
+      "/images/main gate  security gate/09661f02b3c22640a8ca10bb12796610.jpg",
+      "/images/main gate  security gate/be1243b9003aa5e22a05ae53b224854f.jpg",
+      "/images/main gate  security gate/44c7ae2483db7a80b8036dbfd37c8abc.jpg",
+      "/images/main gate  security gate/93031203f536e2c504976234996daf03.jpg",
+    ],
+  },
+  {
+    id: "sofa-set-design",
+    name: "Sofa Set Design",
+    subtitle: "Bespoke L-Shape Loungers, Velvet Sectionals & Living Rooms",
+    images: [
+      "/images/sofa set design/0011.jpg",
+      "/images/sofa set design/0029.jpg",
+      "/images/sofa set design/0032.jpg",
+      "/images/sofa set design/0022.jpg",
+      "/images/sofa set design/18eaa04c3a11878c349b2be4e30d5388.jpg",
+    ],
+  },
+  {
+    id: "wardrobe-closet-design",
+    name: "Wardrobe & Closet Design",
+    subtitle: "Walk-In Closets, Fluted Glass Shutters & Floor-to-Ceiling Millwork",
+    images: [
+      "/images/wardrobe closet design/7b0871efe5a33def77c1eb17ccdc8539.jpg",
+      "/images/wardrobe closet design/6fd94a62cf933d122e7941253deb829f.jpg",
+      "/images/wardrobe closet design/54adf9c940fa6353e5388f12b1d71baa.jpg",
+      "/images/wardrobe closet design/3a48242dde7308e58841104cb8c22968.jpg",
+      "/images/wardrobe closet design/9c3141a0fbd0ead4fa03cd5d773ddf05.jpg",
+      "/images/wardrobe closet design/21a03752779d91bb1d9200b21497df33.jpg",
+    ],
+  },
+];
+
 export const PROJECTS = [
   {
     slug: "the-serenity-residence",
@@ -37,13 +200,13 @@ export const PROJECTS = [
     year: "2025",
     area: "6,400 sq. ft.",
     orientation: "landscape",
-    image: "/images/project-serenity.jpg",
+    image: "/images/Crockery Unit Design/18-1721132300-nGrtP.jpg",
     summary:
-      "A tranquil Sector 44, Noida family residence sculpted in honed limestone, warm lime-wash plaster, and quiet oak joinery.",
+      "A tranquil Sector 44, Noida family residence featuring custom fluted glass crockery display, warm oak joinery, and quiet dining volumes.",
     introduction:
       "Conceived as a calm sanctuary amidst the mature avenues of Sector 44, Noida, The Serenity Residence balances monumental spatial clarity with intimate tactile warmth. Every threshold was calibrated to draw natural light deep into the living and dining volumes.",
     concept:
-      "The architectural language centers on continuous floor planes of honed Jura limestone meeting hand-troweled mineral walls. Rather than relying on ornament, spatial drama emerges through calibrated shadow gaps, custom dark-oak millwork, and restrained sculptural lighting.",
+      "The architectural language centers on continuous floor planes meeting custom crockery vitrines, warm veneer panelling, and bespoke upholstered suites with restrained sculptural lighting.",
     materials: [
       { name: "Honed Jura Limestone", finish: "Matte tumbled edge", swatch: "#DDD6CA" },
       { name: "Smoked European Oak", finish: "Natural oil rub", swatch: "#5C4938" },
@@ -51,11 +214,11 @@ export const PROJECTS = [
       { name: "Brushed Aged Brass", finish: "Unlacquered patina", swatch: "#A18A6B" },
     ],
     challenges:
-      "Reconfiguring a compartmentalized Noida plot structure into an effortless 70-foot open living-to-dining vista while concealing acoustic conditioning and museum-grade lighting tracks within minimal ceiling plenums.",
+      "Reconfiguring a compartmentalized Noida plot structure into an effortless open living-to-dining vista while concealing acoustic conditioning and warm LED display lighting.",
     gallery: [
-      "/images/project-serenity.jpg",
-      "/images/hero-living.jpg",
-      "/images/showcase-bedroom.jpg",
+      "/images/Crockery Unit Design/18-1721132300-nGrtP.jpg",
+      "/images/Bed Back Wall/04245a656bb1ee0b1efaed89a77ad1d8.jpg",
+      "/images/dining table design/d7d876573c6bad23ecfc6ee0a9db08a5.jpg",
     ],
   },
   {
@@ -66,13 +229,13 @@ export const PROJECTS = [
     year: "2025",
     area: "11,200 sq. ft.",
     orientation: "portrait",
-    image: "/images/project-ivory-villa.jpg",
+    image: "/images/Balcony Design/bl-24-1727351986-t38gV.jpg",
     summary:
-      "A sun-drenched Noida Expressway villa pavilion where double-height plaster arches open seamlessly onto travertine courtyard pools.",
+      "A sun-drenched Noida Expressway villa pavilion featuring landscaped outdoor balconies, bespoke entrance doors, and architectural false ceilings.",
     introduction:
-      "Designed as an indoor-outdoor estate along the green belt of Sector 150, Noida Expressway, The Ivory Villa dissolves the boundary between architecture and landscape. Double-height living volumes frame curated vistas of reflection pools and shaded lawns.",
+      "Designed as an indoor-outdoor estate along the green belt of Sector 150, Noida Expressway, The Ivory Villa dissolves the boundary between architecture and landscape with expansive green balconies and shaded outdoor lounges.",
     concept:
-      "Inspired by Mediterranean modernism and warm tectonic craftsmanship, soft lime-plastered vaults rest over continuous vein-cut travertine slabs. Cedar soffits temper the northern Indian summer light, creating rhythmic shadows that shift throughout the day.",
+      "Warm timber soffits, architectural security entrances, and layered ceiling coves temper the northern Indian summer light while opening directly onto serene courtyard terraces.",
     materials: [
       { name: "Roman Vein-Cut Travertine", finish: "Open-pore honed", swatch: "#DFD7C8" },
       { name: "Western Red Cedar", finish: "Brushed matte timber", swatch: "#8C6B4F" },
@@ -80,11 +243,11 @@ export const PROJECTS = [
       { name: "Chiseled Basalt", finish: "Courtyard coping", swatch: "#4B4843" },
     ],
     challenges:
-      "Selecting climate-resilient natural stones, thermally balanced glazing, and breathable mineral finishes suited to extreme Delhi NCR summers and monsoons without sacrificing tactile softness.",
+      "Selecting climate-resilient natural stones, weatherproof outdoor balcony finishes, and thermally balanced glazing suited to extreme Delhi NCR summers and monsoons.",
     gallery: [
-      "/images/project-ivory-villa.jpg",
-      "/images/philosophy-staircase.jpg",
-      "/images/showcase-bath.jpg",
+      "/images/Balcony Design/bl-24-1727351986-t38gV.jpg",
+      "/images/Door Design/dd-9-1734006945-WQkJX.jpg",
+      "/images/False Celling/d39ca998d998b7b6e096e620e848ef04.jpg",
     ],
   },
   {
@@ -95,13 +258,13 @@ export const PROJECTS = [
     year: "2024",
     area: "5,800 sq. ft.",
     orientation: "landscape",
-    image: "/images/project-penthouse.jpg",
+    image: "/images/Balcony Design/bl8-1708501181-U8wJc.jpg",
     summary:
-      "A golf-course-facing sky penthouse in Sector 128, Noida anchored by a Calacatta Viola marble hearth and smoked oak millwork.",
+      "A golf-course-facing sky penthouse in Sector 128, Noida with wraparound terrace seating, custom bed back walls, and bespoke wardrobes.",
     introduction:
-      "Occupying the crown of a golf-facing residential tower in Sector 128, Noida, The Modern Penthouse celebrates panoramic horizon views through low-slung, gallery-grade furnishings that never compete with the skyline.",
+      "Occupying the crown of a golf-facing residential tower in Sector 128, Noida, The Modern Penthouse celebrates panoramic horizon views through tailored terrace decks and calm interior suites.",
     concept:
-      "By anchoring the central salon with a monumental Calacatta Viola marble fireplace and warm smoked walnut paneling, the interior shifts effortlessly from luminous daytime clarity to intimate evening warmth.",
+      "Warm fluted timber panelling, backlit headboards, and expansive glazed balcony thresholds let the residence shift effortlessly from sunlit morning clarity to evening warmth.",
     materials: [
       { name: "Calacatta Viola Marble", finish: "Honed bookmatched slab", swatch: "#C8B8B2" },
       { name: "Fumed American Walnut", finish: "Fluted architectural millwork", swatch: "#433429" },
@@ -111,9 +274,9 @@ export const PROJECTS = [
     challenges:
       "Hoisting oversized monolithic stone slabs and bespoke millwork modules to high-rise penthouse decks while integrating concealed motorized shading and circadian lighting scenes.",
     gallery: [
-      "/images/project-penthouse.jpg",
-      "/images/project-apartment.jpg",
-      "/images/hero-living.jpg",
+      "/images/Balcony Design/bl8-1708501181-U8wJc.jpg",
+      "/images/Bed Back Wall/f5d85c27a545c6512e72e3a74386bfe7.jpg",
+      "/images/wardrobe closet design/7b0871efe5a33def77c1eb17ccdc8539.jpg",
     ],
   },
   {
@@ -124,13 +287,13 @@ export const PROJECTS = [
     year: "2024",
     area: "8,500 sq. ft.",
     orientation: "portrait",
-    image: "/images/project-heritage.jpg",
+    image: "/images/Door Design/7-1727265200-9ydF4.jpg",
     summary:
-      "Refined neoclassical proportions in Sector 15A, Noida paired with herringbone French oak, fluted travertine plinths, and quiet contemporary pieces.",
+      "Refined residential architecture in Sector 15A, Noida showcasing statement carved doors, marble dining ensembles, and custom dressing suites.",
     introduction:
-      "Set within Noida's premier residential enclave in Sector 15A, The Heritage Residence pairs classical architectural proportions—tall arched casements and wall moldings—with crisp, contemporary spatial quietude.",
+      "Set within Noida's premier residential enclave in Sector 15A, The Heritage Residence pairs classical architectural proportions—tall panelled entry doors and warm moldings—with crisp contemporary living.",
     concept:
-      "Rather than heavy ornamentation, we washed wall reliefs in a singular chalky alabaster tone, letting natural daylight trace every cornice while grounding rooms with wide-plank herringbone oak and monolithic stone consoles.",
+      "Statement entry portals open into luminous dining and lounge zones grounded by rich veneers, tailored sofa sets, and walk-in dressing closets.",
     materials: [
       { name: "French Oak Herringbone", finish: "Pale matte wax", swatch: "#C4A882" },
       { name: "Chalk Alabaster Paint", finish: "Dead-flat mineral", swatch: "#F2EFE8" },
@@ -138,11 +301,11 @@ export const PROJECTS = [
       { name: "Antique Bronze", finish: "Hand-burnished hardware", swatch: "#6E5A44" },
     ],
     challenges:
-      "Retrofitting modern climate control, acoustic double-glazing, and concealed architectural lighting inside an established residential plot structure without disturbing classical ceiling heights.",
+      "Integrating modern climate control, acoustic double-glazing, and concealed architectural lighting inside an established residential plot structure.",
     gallery: [
-      "/images/project-heritage.jpg",
-      "/images/studio-atelier.jpg",
-      "/images/showcase-bedroom.jpg",
+      "/images/Door Design/7-1727265200-9ydF4.jpg",
+      "/images/dining table design/b309a1487c70edabd03dd0d6a2b21076.jpg",
+      "/images/dressing table/1dfc58d0e7434db230ba792eea45a46a.jpg",
     ],
   },
   {
@@ -153,13 +316,13 @@ export const PROJECTS = [
     year: "2025",
     area: "9,400 sq. ft.",
     orientation: "landscape",
-    image: "/images/project-office.jpg",
+    image: "/images/Door Design/dd-6-1732524742-st4d3.jpg",
     summary:
-      "An executive corporate headquarters in Sector 62, Noida conceived as a calm architectural gallery in fluted travertine and smoked walnut.",
+      "An executive corporate headquarters in Sector 62, Noida featuring architectural doors, recessed false ceilings, and custom display cabinetry.",
     introduction:
-      "Designed for a private advisory and technology enterprise in Sector 62, Noida, The Contemporary Office replaces conventional corporate glass corridors with serene hospitality-inspired salons, acoustic timber sanctuaries, and curated art moments.",
+      "Designed for a private advisory and technology enterprise in Sector 62, Noida, The Contemporary Office replaces conventional corporate glass corridors with serene hospitality-inspired salons and warm timber sanctuaries.",
     concept:
-      "Arrival centers on a sculpted monolithic travertine reception desk set against vertical smoked walnut slats. Private boardrooms and lounge alcoves balance acoustic discretion with warm diffused linear illumination.",
+      "Arrival centers on sculpted timber portals, tailored lounge seating, and acoustic ceiling geometry balanced with warm diffused linear illumination.",
     materials: [
       { name: "Fluted Roman Travertine", finish: "Filled and honed", swatch: "#DCD3C4" },
       { name: "Smoked Walnut Slats", finish: "Acoustic felt backing", swatch: "#3C2F26" },
@@ -167,11 +330,11 @@ export const PROJECTS = [
       { name: "Espresso Saddle Leather", finish: "Bespoke desk inlays", swatch: "#513E31" },
     ],
     challenges:
-      "Achieving STC-52 acoustic privacy across executive meeting suites along a busy Noida commercial corridor while preserving fluid daylight penetration and museum-grade lighting.",
+      "Achieving acoustic privacy across executive meeting suites along a busy Noida commercial corridor while preserving fluid daylight penetration.",
     gallery: [
-      "/images/project-office.jpg",
-      "/images/philosophy-staircase.jpg",
-      "/images/showcase-furniture.jpg",
+      "/images/Door Design/dd-6-1732524742-st4d3.jpg",
+      "/images/Crockery Unit Design/3-1727265631-BpoM0.jpg",
+      "/images/sofa set design/0011.jpg",
     ],
   },
   {
@@ -182,13 +345,13 @@ export const PROJECTS = [
     year: "2024",
     area: "4,300 sq. ft.",
     orientation: "portrait",
-    image: "/images/project-apartment.jpg",
+    image: "/images/Kitchen/5.jpg",
     summary:
-      "Tailored urban living in Sector 50, Noida anchored by a monolithic Calacatta kitchen gallery, rift-cut white oak, and bronze detailing.",
+      "Tailored urban living in Sector 50, Noida anchored by a custom modular kitchen, fluted glass wardrobes, and warm vanity dressing corners.",
     introduction:
-      "Conceived for an art-loving family in Central Noida's Sector 50, The Luxury Apartment elevates daily rituals into quiet architectural moments—centered around a sculptural marble kitchen gallery that opens into a sunlit salon.",
+      "Conceived for a modern family in Central Noida's Sector 50, The Luxury Apartment elevates daily rituals into quiet architectural moments—centered around a sculptural kitchen gallery and bespoke wardrobe suites.",
     concept:
-      "Clean pocket-door cabinetry conceals technical appliances behind continuous rift-cut white oak planes, allowing the dramatic veined marble waterfall island and bespoke bronze fixtures to read as pure sculpture.",
+      "Clean full-height cabinetry conceals appliances behind sleek planes, allowing quartz counters, bronze hardware, and backlit dressing mirrors to shine.",
     materials: [
       { name: "Calacatta Gold Marble", finish: "Silk-honed waterfall edge", swatch: "#EBE6DE" },
       { name: "Rift-Cut White Oak", finish: "Raw clear matte", swatch: "#C8B08E" },
@@ -198,9 +361,9 @@ export const PROJECTS = [
     challenges:
       "Integrating high-capacity culinary ventilation, concealed utility storage, and layered task-to-ambient lighting within a refined apartment floor plate.",
     gallery: [
-      "/images/project-apartment.jpg",
-      "/images/showcase-bath.jpg",
-      "/images/showcase-furniture.jpg",
+      "/images/Kitchen/5.jpg",
+      "/images/wardrobe closet design/6fd94a62cf933d122e7941253deb829f.jpg",
+      "/images/dressing table/779c5b886fdafa651f894c7e14d9ed5f.jpg",
     ],
   },
   {
@@ -211,13 +374,13 @@ export const PROJECTS = [
     year: "2025",
     area: "7,600 sq. ft.",
     orientation: "portrait",
-    image: "/images/showcase-furniture.jpg",
+    image: "/images/065-1716360348-RHEeF.jpg",
     summary:
-      "An intimate private members lounge and hospitality pavilion in Greater Noida celebrating bespoke timber craft and tactile stone.",
+      "An intimate private members lounge and hospitality pavilion in Greater Noida celebrating outdoor balcony retreats and bespoke lounge seating.",
     introduction:
-      "Created as an invitation-only hospitality lounge and private club salon in Greater Noida, Maison Solis pairs heirloom-quality bespoke furniture with quiet lime-washed galleries.",
+      "Created as an invitation-only hospitality lounge and private club salon in Greater Noida, Maison Solis pairs custom sofa ensembles with sunlit balcony verandas and statement entrance gates.",
     concept:
-      "Every chair, plinth, and luminaire was custom fabricated in collaboration with master woodworkers and ceramicists, prioritizing unhurried comfort and enduring patinas.",
+      "Every lounge chair, partition, and courtyard seat was curated for unhurried conversation and enduring comfort.",
     materials: [
       { name: "Hand-Carved Smoked Oak", finish: "Wire-brushed wax", swatch: "#4B3B2E" },
       { name: "Raw Mineral Plaster", finish: "Warm sand pigment", swatch: "#E5DDD0" },
@@ -227,9 +390,9 @@ export const PROJECTS = [
     challenges:
       "Choreographing intimate seating clusters for private conversation within a continuous open floor plan while meeting commercial hospitality durability standards.",
     gallery: [
-      "/images/showcase-furniture.jpg",
-      "/images/project-ivory-villa.jpg",
-      "/images/studio-atelier.jpg",
+      "/images/065-1716360348-RHEeF.jpg",
+      "/images/Balcony Design/bl12-1721374909-xLcbQ.jpg",
+      "/images/sofa set design/0029.jpg",
     ],
   },
 ];
@@ -242,7 +405,7 @@ export const NOIDA_LOCATIONS = [
     headline: "Luxury Interior Designer in Sector 15A & Sector 44, Noida",
     shortDesc:
       "Bespoke plot residences, multi-generational kothis, and architectural rebuilds crafted for Noida's most established green neighborhoods.",
-    heroImage: "/images/project-heritage.jpg",
+    heroImage: "/images/Door Design/7-1727265200-9ydF4.jpg",
     seoTitle: "Luxury Interior Designer in Sector 15A & Sector 44, Noida",
     seoDescription:
       "Nova High Interiors designs bespoke independent bungalows, kothis, and turnkey luxury residences across Sector 15A, Sector 14, and Sector 44 in Noida.",
@@ -278,7 +441,7 @@ export const NOIDA_LOCATIONS = [
     headline: "Villa & Penthouse Interior Design in Sector 128 & Sector 150, Noida",
     shortDesc:
       "Golf-course-facing penthouses, sky villas, and low-density luxury residences along the Noida–Greater Noida Expressway.",
-    heroImage: "/images/project-ivory-villa.jpg",
+    heroImage: "/images/Balcony Design/bl-24-1727351986-t38gV.jpg",
     seoTitle: "Luxury Villa & Penthouse Interiors in Sector 128 & Sector 150, Noida",
     seoDescription:
       "Bespoke penthouse and luxury villa interior design in Sector 128 (Jaypee Wishtown), Sector 144, and Sector 150 along the Noida Expressway.",
@@ -314,7 +477,7 @@ export const NOIDA_LOCATIONS = [
     headline: "Residential Interior Design in Sector 50, Sector 75 & Sector 79, Noida",
     shortDesc:
       "Tailored family apartments, signature builder floors, and warm minimalist residences across Central Noida.",
-    heroImage: "/images/project-apartment.jpg",
+    heroImage: "/images/Kitchen/5.jpg",
     seoTitle: "Interior Designer in Sector 50, Sector 75 & Sector 79, Central Noida",
     seoDescription:
       "Turnkey residential interior design for luxury apartments and builder floors in Sector 50, Sector 47, Sector 75, and Sector 79, Noida.",
@@ -350,7 +513,7 @@ export const NOIDA_LOCATIONS = [
     headline: "Commercial & Office Interior Designer in Sector 18, Sector 62 & Film City, Noida",
     shortDesc:
       "Executive headquarters, founder suites, private clinics, and luxury retail galleries across Noida's commercial hubs.",
-    heroImage: "/images/project-office.jpg",
+    heroImage: "/images/Door Design/dd-6-1732524742-st4d3.jpg",
     seoTitle: "Commercial & Office Interior Designer in Sector 18 & Sector 62, Noida",
     seoDescription:
       "Architectural office interiors, executive headquarters, and flagship retail showrooms in Sector 18, Sector 62, Sector 125, and Film City, Noida.",
@@ -382,15 +545,15 @@ export const NOIDA_LOCATIONS = [
     headline: "Luxury Villa & Estate Interior Architecture in Greater Noida",
     shortDesc:
       "Expansive golf-estate villas, private farmhouses, and bespoke hospitality pavilions in Greater Noida.",
-    heroImage: "/images/philosophy-staircase.jpg",
+    heroImage: "/images/main gate  security gate/09661f02b3c22640a8ca10bb12796610.jpg",
     seoTitle: "Luxury Villa & Farmhouse Interior Designer in Greater Noida",
     seoDescription:
       "Architectural interior design and turnkey execution for villas, Jaypee Greens residences, and farmhouses in Greater Noida.",
     intro:
-      "With expansive plot sizes, wide green boulevards, and golf estates such as Jaypee Greens, Greater Noida offers rare architectural breathing room for sculptural staircases, double-height salons, and tranquil indoor-outdoor living.",
+      "With expansive plot sizes, wide green boulevards, and golf estates such as Jaypee Greens, Greater Noida offers rare architectural breathing room for custom villa gates, double-height salons, and tranquil indoor-outdoor living.",
     localInsights: [
       "Comprehensive interior architecture for multi-level villas, courtyard homes, and weekend retreats across Greater Noida.",
-      "Sculptural stone staircases, bespoke outdoor lounges, home spas, and private screening rooms.",
+      "Sculptural stone finishes, bespoke outdoor lounges, home spas, and private screening rooms.",
       "Seamless coordination with local structural consultants and Noida-based artisan fabrication ateliers.",
     ],
     propertyTypes: [
@@ -414,7 +577,7 @@ export const NOIDA_LOCATIONS = [
     headline: "Luxury Interior Architecture Across South Delhi & Gurgaon (NCR)",
     shortDesc:
       "From our Noida studio hub, we extend architectural and turnkey interior commissions to South Delhi and Gurgaon.",
-    heroImage: "/images/hero-living.jpg",
+    heroImage: "/images/1-1702279515-hONMA.jpg",
     seoTitle: "Luxury Interior Design Studio Serving Noida, South Delhi & Gurgaon (NCR)",
     seoDescription:
       "Nova High Interiors extends bespoke residential, penthouse, and commercial interior architecture from Noida across South Delhi and Gurgaon.",
@@ -447,7 +610,7 @@ export const EXPERTISE_SERVICES = [
     href: "/services/residential-interior-design",
     shortDesc:
       "Tailored private residences in Noida & NCR crafted around natural materials, calm spatial proportions, and effortless everyday living.",
-    image: "/images/project-serenity.jpg",
+    image: "/images/Crockery Unit Design/18-1721132300-nGrtP.jpg",
   },
   {
     number: "02",
@@ -456,7 +619,7 @@ export const EXPERTISE_SERVICES = [
     href: "/services/luxury-villa-design",
     shortDesc:
       "Expansive Noida Expressway and Greater Noida villa architecture seamlessly bridging interior salons with landscaped courtyards.",
-    image: "/images/project-ivory-villa.jpg",
+    image: "/images/Balcony Design/bl-24-1727351986-t38gV.jpg",
   },
   {
     number: "03",
@@ -465,7 +628,7 @@ export const EXPERTISE_SERVICES = [
     href: "/services/commercial-interior-design",
     shortDesc:
       "Gallery-grade executive headquarters, Sector 62 corporate suites, and flagship ateliers defined by restraint.",
-    image: "/images/project-office.jpg",
+    image: "/images/Door Design/dd-6-1732524742-st4d3.jpg",
   },
   {
     number: "04",
@@ -474,7 +637,7 @@ export const EXPERTISE_SERVICES = [
     href: "/services/architecture-space-planning",
     shortDesc:
       "Structural spatial re-imagining, daylight choreography, circulation flow, and holistic interior architecture.",
-    image: "/images/philosophy-staircase.jpg",
+    image: "/images/False Celling/d39ca998d998b7b6e096e620e848ef04.jpg",
   },
   {
     number: "05",
@@ -483,7 +646,7 @@ export const EXPERTISE_SERVICES = [
     href: "/services/turnkey-interior-solutions",
     shortDesc:
       "Single-point accountability across Noida & Delhi NCR from architectural drawings and procurement to final styling.",
-    image: "/images/project-apartment.jpg",
+    image: "/images/Kitchen/5.jpg",
   },
   {
     number: "06",
@@ -491,8 +654,8 @@ export const EXPERTISE_SERVICES = [
     slug: "bespoke-furniture-styling",
     href: "/services#bespoke-furniture",
     shortDesc:
-      "One-of-a-kind sculptural furniture, custom stone joinery, textile curation, and art placement tailored to each room.",
-    image: "/images/showcase-furniture.jpg",
+      "One-of-a-kind sculptural furniture, custom wardrobes, sofa sets, and curated millwork tailored to each room.",
+    image: "/images/sofa set design/0011.jpg",
   },
 ];
 
@@ -535,45 +698,6 @@ export const PROCESS_STEPS = [
   },
 ];
 
-export const SHOWCASE_GALLERY = [
-  {
-    label: "Luxury Living Rooms",
-    caption: "Travertine & Warm Walnut Salon",
-    image: "/images/hero-living.jpg",
-    span: "md:col-span-7 aspect-[16/10]",
-  },
-  {
-    label: "Designer Bedrooms",
-    caption: "Mineral Plaster Master Sanctuary",
-    image: "/images/showcase-bedroom.jpg",
-    span: "md:col-span-5 aspect-[4/3] md:aspect-[4/5]",
-  },
-  {
-    label: "Modern Kitchens",
-    caption: "Monolithic Calacatta Gallery",
-    image: "/images/project-apartment.jpg",
-    span: "md:col-span-4 aspect-[3/4]",
-  },
-  {
-    label: "Luxury Bathrooms",
-    caption: "Vein-Cut Travertine Spa Suite",
-    image: "/images/showcase-bath.jpg",
-    span: "md:col-span-4 aspect-[3/4]",
-  },
-  {
-    label: "Custom Furniture",
-    caption: "Hand-Carved Timber & Bouclé",
-    image: "/images/showcase-furniture.jpg",
-    span: "md:col-span-4 aspect-[3/4]",
-  },
-  {
-    label: "Architectural Staircases",
-    caption: "Sculptural Stone & Walnut Atrium",
-    image: "/images/philosophy-staircase.jpg",
-    span: "md:col-span-12 aspect-[16/8]",
-  },
-];
-
 export const SAMPLE_TESTIMONIALS = [
   {
     quote:
@@ -583,7 +707,7 @@ export const SAMPLE_TESTIMONIALS = [
   },
   {
     quote:
-      "“From early spatial planning to the placement of the final ceramic vessel, their turnkey discipline removed every ounce of friction while elevating every detail beyond what we imagined.”",
+      "“From early spatial planning to the placement of the final detail, their turnkey discipline removed every ounce of friction while elevating every room beyond what we imagined.”",
     attribution: "Sample Client Perspective — Villa Commission (Noida Expressway)",
     projectRef: "The Ivory Villa (Placeholder Sample)",
   },
@@ -600,7 +724,7 @@ export const SERVICE_PAGES = {
     eyebrow: "Expertise 01 · Noida & NCR Private Residences",
     title: "Residential Interior Design",
     italicSubtitle: "Environments composed for unhurried living.",
-    heroImage: "/images/project-serenity.jpg",
+    heroImage: "/images/Crockery Unit Design/16-1721132304-LPB9j.jpg",
     intro:
       "A private residence in Noida should feel deeply personal yet architecturally timeless. We design bespoke apartments, Sector 15A/44 plot residences, and family homes rooted in natural light, tactile materiality, and effortless circulation.",
     pillars: [
@@ -623,7 +747,7 @@ export const SERVICE_PAGES = {
     deliverables: [
       "Full spatial planning and interior architectural reconfiguration",
       "Material, stone, timber, and hardware curation boards",
-      "Bespoke kitchen, bath, and millwork joinery drawings",
+      "Bespoke kitchen, wardrobe, and millwork joinery drawings",
       "Furniture, lighting, textile, and art procurement",
     ],
     relatedSlugs: ["the-serenity-residence", "the-heritage-residence", "the-modern-penthouse"],
@@ -632,7 +756,7 @@ export const SERVICE_PAGES = {
     eyebrow: "Expertise 02 · Noida Workplaces & Hospitality",
     title: "Commercial Interior Design",
     italicSubtitle: "Architectural poise for enduring brands.",
-    heroImage: "/images/project-office.jpg",
+    heroImage: "/images/Door Design/dd-6-1732524742-st4d3.jpg",
     intro:
       "Across Sector 62, Sector 18, and Noida Expressway business districts, we craft executive headquarters, family offices, private galleries, and boutique hospitality destinations defined by quiet architectural authority.",
     pillars: [
@@ -664,9 +788,9 @@ export const SERVICE_PAGES = {
     eyebrow: "Expertise 03 · Noida Expressway & Greater Noida Villas",
     title: "Luxury Villa Design",
     italicSubtitle: "Architecture and landscape in quiet dialogue.",
-    heroImage: "/images/project-ivory-villa.jpg",
+    heroImage: "/images/Balcony Design/bl-24-1727351986-t38gV.jpg",
     intro:
-      "From Sector 150 and Sector 128 golf-facing residences to Greater Noida estates, our villa commissions celebrate generous volume, indoor-outdoor continuity, shaded colonnades, and serene resort-caliber suites.",
+      "From Sector 150 and Sector 128 golf-facing residences to Greater Noida estates, our villa commissions celebrate generous volume, indoor-outdoor continuity, shaded balconies, and serene resort-caliber suites.",
     pillars: [
       {
         title: "Indoor-Outdoor Continuity",
@@ -681,13 +805,13 @@ export const SERVICE_PAGES = {
       {
         title: "Sanctuary Suites & Wellness",
         detail:
-          "Designing spa-caliber stone baths, private garden showers, wine lounges, and restful guest pavilions.",
+          "Designing bespoke bed back walls, walk-in closets, custom main gates, and restful guest pavilions.",
       },
     ],
     deliverables: [
       "Master interior architecture across main and guest pavilions",
-      "Outdoor lounge, terrace, and pool deck spatial styling",
-      "Custom stone-carved basins, soaking tubs, and courtyard plinths",
+      "Outdoor lounge, balcony, and terrace spatial styling",
+      "Custom entrance gates, carved doors, and courtyard plinths",
       "Comprehensive furniture, drapery, and art curation",
     ],
     relatedSlugs: ["the-ivory-villa", "maison-solis-pavilion", "the-serenity-residence"],
@@ -696,9 +820,9 @@ export const SERVICE_PAGES = {
     eyebrow: "Expertise 04 · Volumetric Clarity",
     title: "Architecture & Space Planning",
     italicSubtitle: "Proportion is the true foundation of luxury.",
-    heroImage: "/images/philosophy-staircase.jpg",
+    heroImage: "/images/False Celling/d39ca998d998b7b6e096e620e848ef04.jpg",
     intro:
-      "Before a single surface is chosen, architecture must work effortlessly. Our Noida space planning studio reimagines structural layouts, vertical circulation, daylight penetration, and volumetric balance.",
+      "Before a single surface is chosen, architecture must work effortlessly. Our Noida space planning studio reimagines structural layouts, ceiling geometries, daylight penetration, and volumetric balance.",
     pillars: [
       {
         title: "Structural Optimization",
@@ -708,7 +832,7 @@ export const SERVICE_PAGES = {
       {
         title: "Daylight & Shadow Study",
         detail:
-          "Mapping solar orientation across seasons to place living salons, apertures, and skylights where light enriches every surface.",
+          "Mapping solar orientation across seasons to place living salons, apertures, and false ceilings where light enriches every surface.",
       },
       {
         title: "Technical MEP Integration",
@@ -728,7 +852,7 @@ export const SERVICE_PAGES = {
     eyebrow: "Expertise 05 · Design-to-Handover in Noida",
     title: "Turnkey Interior Solutions",
     italicSubtitle: "Single-point stewardship from first sketch to key.",
-    heroImage: "/images/project-apartment.jpg",
+    heroImage: "/images/Kitchen/5.jpg",
     intro:
       "Exceptional design demands uncompromising execution. Our turnkey practice in Noida unites architectural design, transparent budgeting, artisan fabrication, site supervision, and white-glove styling under one roof.",
     pillars: [
@@ -740,7 +864,7 @@ export const SERVICE_PAGES = {
       {
         title: "Artisan & Atelier Network",
         detail:
-          "Direct collaboration with master stone masons, bespoke joinery workshops, metalworkers, and international furniture houses.",
+          "Direct collaboration with master stone masons, bespoke kitchen & wardrobe workshops, metalworkers, and furniture houses.",
       },
       {
         title: "White-Glove Handover",

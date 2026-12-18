@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import FinalCta from "@/components/FinalCta";
 import { getPosts } from "@/lib/cmsStore";
+import { DEFAULT_HERO_IMAGE } from "@/data/studioData";
 import { EditorialReveal, ParallaxImage } from "@/components/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
@@ -45,7 +46,7 @@ export default async function JournalPage() {
                     <Link href={`/journal/${entry.slug}`} data-cursor="view" className="block">
                       <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F7F6F3]">
                         <ParallaxImage
-                          src={entry.image || "/images/hero-living.jpg"}
+                          src={entry.image || DEFAULT_HERO_IMAGE}
                           alt={entry.title}
                           className="h-full w-full"
                         />

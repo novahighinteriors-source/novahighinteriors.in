@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getPostBySlug } from "@/lib/cmsStore";
-import { SITE_URL, STUDIO_INFO } from "@/data/studioData";
+import { DEFAULT_HERO_IMAGE, SITE_URL, STUDIO_INFO } from "@/data/studioData";
 import FinalCta from "@/components/FinalCta";
 import JsonLd from "@/components/JsonLd";
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
       title: seoTitle,
       description: seoDesc,
       url: `${SITE_URL}/journal/${entry.slug}`,
-      images: [{ url: entry.image || "/images/hero-living.jpg", alt: entry.title }],
+      images: [{ url: entry.image || DEFAULT_HERO_IMAGE, alt: entry.title }],
     },
   };
 }
@@ -45,11 +45,11 @@ export default async function JournalArticlePage({ params }) {
           .split(/\n\s*\n/)
           .filter(Boolean);
 
-  const imageSrc = entry.image || "/images/hero-living.jpg";
+  const imageSrc = entry.image || DEFAULT_HERO_IMAGE;
   const schemaImage = imageSrc.startsWith("http")
     ? imageSrc
     : imageSrc.startsWith("data:")
-    ? `${SITE_URL}/images/hero-living.jpg`
+    ? `${SITE_URL}${DEFAULT_HERO_IMAGE}`
     : `${SITE_URL}${imageSrc}`;
 
   const articleSchema = {
@@ -103,7 +103,7 @@ export default async function JournalArticlePage({ params }) {
       <section className="mx-auto max-w-5xl px-6 sm:px-10">
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7F6F3]">
           <Image
-            src={entry.image || "/images/hero-living.jpg"}
+            src={entry.image || DEFAULT_HERO_IMAGE}
             alt={entry.title}
             fill
             priority

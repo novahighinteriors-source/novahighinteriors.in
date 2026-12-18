@@ -19,6 +19,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
+import { DEFAULT_HERO_IMAGE, resolveSafeImage } from "@/data/studioData";
 
 const EMPTY_POST_FORM = {
   title: "",
@@ -61,16 +62,21 @@ export default function AdminDashboardClient({
   const [errorMessage, setErrorMessage] = useState("");
 
   // Banner state
-  const [banner, setBanner] = useState(
-    initialBanner || {
-      eyebrow: "",
-      headlineLine1: "",
-      headlineItalic: "",
-      supportingText: "",
-      ctaPrimaryText: "",
-      ctaSecondaryText: "",
-      image: "/images/hero-living.jpg",
-    }
+  const [banner, setBanner] = useState(() =>
+    initialBanner
+      ? {
+          ...initialBanner,
+          image: resolveSafeImage(initialBanner.image, DEFAULT_HERO_IMAGE),
+        }
+      : {
+          eyebrow: "",
+          headlineLine1: "",
+          headlineItalic: "",
+          supportingText: "",
+          ctaPrimaryText: "",
+          ctaSecondaryText: "",
+          image: DEFAULT_HERO_IMAGE,
+        }
   );
   const [bannerSaving, setBannerSaving] = useState(false);
 
@@ -214,7 +220,7 @@ export default function AdminDashboardClient({
       metaTitle: post.metaTitle || post.title || "",
       metaDescription: post.metaDescription || post.excerpt || "",
       excerpt: post.excerpt || "",
-      image: post.image || "/images/hero-living.jpg",
+      image: resolveSafeImage(post.image, ""),
       content: post.content || (post.body || []).join("\n\n"),
     });
     setErrorMessage("");
@@ -691,7 +697,7 @@ export default function AdminDashboardClient({
               </p>
               <div className="relative mt-4 aspect-[4/3] w-full overflow-hidden bg-[#24231F]">
                 <Image
-                  src={banner.image || "/images/hero-living.jpg"}
+                  src={resolveSafeImage(banner.image, DEFAULT_HERO_IMAGE)}
                   alt="Hero Banner Preview"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"

@@ -184,8 +184,8 @@ export default function StudioPage() {
       <section className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 pb-24">
         <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#F7F6F3]">
           <Image
-            src="/images/philosophy-staircase.jpg"
-            alt="Architectural staircase craftsmanship by Nova High Interiors"
+            src="/images/Balcony Design/bl19-1721374901-yKveZ.jpg"
+            alt="Luxury interior architecture by Nova High Interiors Noida"
             fill
             sizes="100vw"
             className="object-cover"

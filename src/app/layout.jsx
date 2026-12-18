@@ -2,7 +2,12 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import ClientShell from "@/components/ClientShell";
 import JsonLd from "@/components/JsonLd";
-import { NOIDA_LOCATIONS, SITE_URL, STUDIO_INFO } from "@/data/studioData";
+import {
+  DEFAULT_HERO_IMAGE,
+  NOIDA_LOCATIONS,
+  SITE_URL,
+  STUDIO_INFO,
+} from "@/data/studioData";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -50,9 +55,9 @@ export const metadata = {
       "Timeless residential, villa, penthouse, and turnkey commercial interior architecture across Noida, Greater Noida, and Delhi NCR.",
     images: [
       {
-        url: "/images/hero-living.jpg",
+        url: DEFAULT_HERO_IMAGE,
         width: 1200,
-        height: 675,
+        height: 799,
         alt: "Nova High Interiors — Luxury Interior Architecture in Noida",
       },
     ],
@@ -65,7 +70,7 @@ export default function RootLayout({ children }) {
     "@type": "InteriorDesigner",
     name: STUDIO_INFO.name,
     url: SITE_URL,
-    image: `${SITE_URL}/images/hero-living.jpg`,
+    image: `${SITE_URL}${DEFAULT_HERO_IMAGE}`,
     email: STUDIO_INFO.email,
     description: STUDIO_INFO.tagline,
     address: {

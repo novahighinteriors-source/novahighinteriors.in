@@ -1,4 +1,5 @@
 import { getMongoDb, hasMongoUri } from "@/lib/mongodb";
+import { DEFAULT_HERO_IMAGE, resolveSafeImage } from "@/data/studioData";
 
 const DEFAULT_BANNER = {
   eyebrow: "Nova High Interiors · Noida & Delhi NCR Design Studio",
@@ -8,7 +9,7 @@ const DEFAULT_BANNER = {
     "We create timeless interiors where architecture, craftsmanship and everyday living come together.",
   ctaPrimaryText: "Explore Our Projects",
   ctaSecondaryText: "Start a Conversation",
-  image: "/images/hero-living.jpg",
+  image: DEFAULT_HERO_IMAGE,
   updatedAt: "2026-12-09T00:00:00.000Z",
 };
 
@@ -24,7 +25,10 @@ export function normalizeSlug(input) {
 function sanitizePostDoc(doc) {
   if (!doc) return null;
   const { _id, ...rest } = doc;
-  return rest;
+  return {
+    ...rest,
+    image: resolveSafeImage(rest.image, DEFAULT_HERO_IMAGE),
+  };
 }
 
 async function requireMongoDb() {
@@ -48,7 +52,11 @@ export async function getBanner() {
       return { ...DEFAULT_BANNER };
     }
     const { _id, ...banner } = doc;
-    return { ...DEFAULT_BANNER, ...banner };
+    return {
+      ...DEFAULT_BANNER,
+      ...banner,
+      image: resolveSafeImage(banner.image, DEFAULT_HERO_IMAGE),
+    };
   } catch (err) {
     console.error("MongoDB getBanner error:", err.message);
     return { ...DEFAULT_BANNER };
