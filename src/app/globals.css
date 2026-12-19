@@ -64,3 +64,30 @@
 .admin-poppins * {
   font-family: var(--font-poppins), sans-serif !important;
 }
+
+@keyframes nhShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.nh-skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0ede6 0%,
+    #f9f7f3 50%,
+    #f0ede6 100%
+  );
+  background-size: 200% 100%;
+  animation: nhShimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-skeleton {
+    animation: none;
+    background: #f0ede6;
+  }
+}

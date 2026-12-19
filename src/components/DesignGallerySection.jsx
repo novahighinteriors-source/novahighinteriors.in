@@ -11,6 +11,11 @@ import { EditorialReveal } from "@/components/MotionPrimitives";
 export default function DesignGallerySection() {
   const [activeCategoryId, setActiveCategoryId] = useState("all");
   const [lightboxState, setLightboxState] = useState(null); // { items, index }
+  const [loadedSrcs, setLoadedSrcs] = useState({});
+
+  const markLoaded = (src) => {
+    setLoadedSrcs((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+  };
 
   const galleryItems = useMemo(() => {
     if (activeCategoryId === "all") {
@@ -151,51 +156,63 @@ export default function DesignGallerySection() {
           layout
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
-          {galleryItems.map((item, idx) => (
-            <motion.div
-              key={`${item.categoryId}-${item.src}-${idx}`}
-              layout
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.25) }}
-              className="group relative aspect-[4/3] w-full overflow-hidden bg-[#F7F6F3] cursor-pointer"
-              onClick={() =>
-                activeCategoryId === "all"
-                  ? setActiveCategoryId(item.categoryId)
-                  : openLightbox(idx)
-              }
-            >
-              <Image
-                src={item.src}
-                alt={`${item.category} — ${item.subtitle}`}
-                fill
-                unoptimized
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#24231F]/80 via-[#24231F]/15 to-transparent opacity-90 transition-opacity duration-300" />
+          {galleryItems.map((item, idx) => {
+            const isLoaded = Boolean(loadedSrcs[item.src]);
+            return (
+              <motion.div
+                key={`${item.categoryId}-${item.src}-${idx}`}
+                layout
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.25) }}
+                className="group relative aspect-[4/3] w-full overflow-hidden bg-[#F7F6F3] cursor-pointer"
+                onClick={() =>
+                  activeCategoryId === "all"
+                    ? setActiveCategoryId(item.categoryId)
+                    : openLightbox(idx)
+                }
+              >
+                {!isLoaded && (
+                  <div
+                    aria-hidden="true"
+                    className="nh-skeleton absolute inset-0"
+                  />
+                )}
+                <Image
+                  src={item.src}
+                  alt={`${item.category} — ${item.subtitle}`}
+                  fill
+                  unoptimized
+                  onLoad={() => markLoaded(item.src)}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className={`object-cover transition-all duration-700 ease-out group-hover:scale-105 ${
+                    isLoaded ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#24231F]/80 via-[#24231F]/15 to-transparent opacity-90 transition-opacity duration-300" />
 
               <div className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#25231F] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.5} />
               </div>
 
-              <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#EAE5DC]/90">
-                  {activeCategoryId === "all"
-                    ? `${item.count} Designs`
-                    : item.category}
-                </p>
-                <p className="mt-1 font-serif text-xl font-light leading-snug">
-                  {activeCategoryId === "all" ? item.category : item.subtitle}
-                </p>
-                {activeCategoryId === "all" && (
-                  <p className="mt-1.5 font-sans text-[10px] uppercase tracking-[0.18em] text-[#A18A6B]">
-                    Explore Folder →
+                <div className="bottom-0 left-0 right-0 p-5 text-white absolute">
+                  <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#EAE5DC]/90">
+                    {activeCategoryId === "all"
+                      ? `${item.count} Designs`
+                      : item.category}
                   </p>
-                )}
-              </div>
-            </motion.div>
-          ))}
+                  <p className="mt-1 font-serif text-xl font-light leading-snug">
+                    {activeCategoryId === "all" ? item.category : item.subtitle}
+                  </p>
+                  {activeCategoryId === "all" && (
+                    <p className="mt-1.5 font-sans text-[10px] uppercase tracking-[0.18em] text-[#A18A6B]">
+                      Explore Folder →
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </div>
 

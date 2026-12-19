@@ -18,6 +18,11 @@ export default function GalleryClient({ categories, initialCategory = "all" }) {
     categories.some((c) => c.id === initialCategory) ? initialCategory : "all"
   );
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [loadedSrcs, setLoadedSrcs] = useState({});
+
+  const markLoaded = useCallback((src) => {
+    setLoadedSrcs((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
+  }, []);
 
   const totalPhotoCount = useMemo(
     () => categories.reduce((sum, cat) => sum + cat.images.length, 0),
@@ -164,43 +169,55 @@ export default function GalleryClient({ categories, initialCategory = "all" }) {
 
         {/* Editorial Responsive Gallery Grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {visiblePhotos.map((photo, idx) => (
-            <motion.button
-              key={photo.id}
-              type="button"
-              onClick={() => setLightboxIndex(idx)}
-              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.35,
-                delay: Math.min((idx % 12) * 0.03, 0.25),
-              }}
-              className="group relative aspect-[4/3] w-full overflow-hidden bg-[#F7F6F3] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A18A6B]"
-            >
-              <Image
-                src={photo.src}
-                alt={photo.caption}
-                fill
-                unoptimized
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#24231F]/80 via-[#24231F]/10 to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-95" />
+          {visiblePhotos.map((photo, idx) => {
+            const isLoaded = Boolean(loadedSrcs[photo.src]);
+            return (
+              <motion.button
+                key={photo.id}
+                type="button"
+                onClick={() => setLightboxIndex(idx)}
+                initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.35,
+                  delay: Math.min((idx % 12) * 0.03, 0.25),
+                }}
+                className="group relative aspect-[4/3] w-full overflow-hidden bg-[#F7F6F3] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A18A6B]"
+              >
+                {!isLoaded && (
+                  <div
+                    aria-hidden="true"
+                    className="nh-skeleton absolute inset-0"
+                  />
+                )}
+                <Image
+                  src={photo.src}
+                  alt={photo.caption}
+                  fill
+                  unoptimized
+                  onLoad={() => markLoaded(photo.src)}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className={`object-cover transition-all duration-700 ease-out group-hover:scale-105 ${
+                    isLoaded ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#24231F]/80 via-[#24231F]/10 to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-95" />
 
-              <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#25231F] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-              </span>
+                <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#25231F] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </span>
 
-              <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#EAE5DC]/90">
-                  {photo.categoryName}
-                </p>
-                <p className="mt-1 font-serif text-lg font-light leading-snug">
-                  {photo.caption}
-                </p>
-              </div>
-            </motion.button>
-          ))}
+                <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
+                  <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#EAE5DC]/90">
+                    {photo.categoryName}
+                  </p>
+                  <p className="mt-1 font-serif text-lg font-light leading-snug">
+                    {photo.caption}
+                  </p>
+                </div>
+              </motion.button>
+            );
+          })}
         </div>
       </div>
 

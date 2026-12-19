@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -83,6 +83,7 @@ export default function AdminDashboardClient({
   // Blog posts state
   const [posts, setPosts] = useState(initialPosts || []);
   const [enquiries, setEnquiries] = useState([]);
+  const [cmsLoading, setCmsLoading] = useState(Boolean(initialAuthenticated));
   const [editingSlug, setEditingSlug] = useState(null); // null = new post mode
   const [postForm, setPostForm] = useState(EMPTY_POST_FORM);
   const [postSaving, setPostSaving] = useState(false);
@@ -99,30 +100,54 @@ export default function AdminDashboardClient({
     setErrorMessage(msg);
   };
 
+  const fetchAllCms = useCallback(async () => {
+    const [bannerRes, postsRes, enquiriesRes] = await Promise.all([
+      fetch("/api/banner", { cache: "no-store" }),
+      fetch("/api/posts", { cache: "no-store" }),
+      fetch("/api/enquiries", { cache: "no-store" }),
+    ]);
+    const bannerData = bannerRes.ok ? (await bannerRes.json()).banner : null;
+    const postsData = postsRes.ok ? (await postsRes.json()).posts || [] : null;
+    const enquiriesData = enquiriesRes.ok
+      ? (await enquiriesRes.json()).enquiries || []
+      : null;
+    return { bannerData, postsData, enquiriesData };
+  }, []);
+
   const loadCmsData = useCallback(async () => {
+    setCmsLoading(true);
     try {
-      const [bannerRes, postsRes, enquiriesRes] = await Promise.all([
-        fetch("/api/banner", { cache: "no-store" }),
-        fetch("/api/posts", { cache: "no-store" }),
-        fetch("/api/enquiries", { cache: "no-store" }),
-      ]);
-      if (bannerRes.ok) {
-        const bJson = await bannerRes.json();
-        if (bJson.banner) setBanner(bJson.banner);
-      }
-      if (postsRes.ok) {
-        const pJson = await postsRes.json();
-        const list = pJson.posts || [];
-        setPosts(list);
-      }
-      if (enquiriesRes.ok) {
-        const eJson = await enquiriesRes.json();
-        setEnquiries(eJson.enquiries || []);
-      }
+      const { bannerData, postsData, enquiriesData } = await fetchAllCms();
+      if (bannerData) setBanner(bannerData);
+      if (postsData) setPosts(postsData);
+      if (enquiriesData) setEnquiries(enquiriesData);
     } catch {
       flashError("Failed to load studio CMS data.");
+    } finally {
+      setCmsLoading(false);
     }
-  }, []);
+  }, [fetchAllCms]);
+
+  useEffect(() => {
+    if (!initialAuthenticated) return;
+    let cancelled = false;
+    fetchAllCms()
+      .then(({ bannerData, postsData, enquiriesData }) => {
+        if (cancelled) return;
+        if (bannerData) setBanner(bannerData);
+        if (postsData) setPosts(postsData);
+        if (enquiriesData) setEnquiries(enquiriesData);
+      })
+      .catch(() => {
+        if (!cancelled) setErrorMessage("Failed to load studio CMS data.");
+      })
+      .finally(() => {
+        if (!cancelled) setCmsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialAuthenticated, fetchAllCms]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -696,6 +721,12 @@ export default function AdminDashboardClient({
                 Live Hero Preview
               </p>
               <div className="relative mt-4 aspect-[4/3] w-full overflow-hidden bg-[#24231F]">
+                {uploadingTarget === "banner" && (
+                  <div
+                    aria-hidden="true"
+                    className="nh-skeleton absolute inset-0 z-20"
+                  />
+                )}
                 <Image
                   src={resolveSafeImage(banner.image, DEFAULT_HERO_IMAGE)}
                   alt="Hero Banner Preview"
@@ -1059,7 +1090,21 @@ export default function AdminDashboardClient({
             <h2 className="font-serif text-3xl font-light text-[#25231F]">
               Submitted Project Enquiries
             </h2>
-            {enquiries.length === 0 ? (
+            {cmsLoading && enquiries.length === 0 ? (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="border border-[#25231F]/12 bg-[#F7F6F3] p-6 space-y-3"
+                  >
+                    <div className="nh-skeleton h-7 w-48" />
+                    <div className="nh-skeleton h-4 w-64" />
+                    <div className="nh-skeleton h-4 w-52" />
+                    <div className="nh-skeleton h-12 w-full" />
+                  </div>
+                ))}
+              </div>
+            ) : enquiries.length === 0 ? (
               <div className="border border-[#25231F]/12 bg-[#F7F6F3] p-10 text-sm text-[#000000]">
                 No project enquiries recorded yet.
               </div>

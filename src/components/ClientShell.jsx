@@ -6,6 +6,7 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
+import ConsultationPopup from "@/components/ConsultationPopup";
 
 export default function ClientShell({ children }) {
   const pathname = usePathname();
@@ -51,6 +52,7 @@ export default function ClientShell({ children }) {
       {!isAdminRoute && <Navbar />}
       <main className="min-h-screen">{children}</main>
       {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <ConsultationPopup />}
     </MotionConfig>
   );
 }
