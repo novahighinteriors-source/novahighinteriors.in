@@ -1,7 +1,4 @@
 import HomeClient from "@/components/HomeClient";
-import { getBanner } from "@/lib/cmsStore";
-
-export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Luxury Interior Designer in Noida | Nova High Interiors",
@@ -12,7 +9,6 @@ export const metadata = {
   },
 };
 
-export default async function HomePage() {
-  const banner = await getBanner();
-  return <HomeClient banner={banner} />;
+export default function HomePage() {
+  return <HomeClient />;
 }
