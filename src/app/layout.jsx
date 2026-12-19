@@ -72,10 +72,11 @@ export default function RootLayout({ children }) {
     url: SITE_URL,
     image: `${SITE_URL}${DEFAULT_HERO_IMAGE}`,
     email: STUDIO_INFO.email,
+    telephone: STUDIO_INFO.phone,
     description: STUDIO_INFO.tagline,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Sector 18 & Noida Expressway",
+      streetAddress: "B-04, H-136, Sector 63",
       addressLocality: STUDIO_INFO.city,
       addressRegion: STUDIO_INFO.state,
       postalCode: STUDIO_INFO.postalCode,

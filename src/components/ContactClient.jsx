@@ -217,8 +217,14 @@ export default function ContactClient() {
                   />
                   <div>
                     <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#000000]">
-                      Consultation Hours
+                      Studio Phone &amp; Address
                     </p>
+                    <a
+                      href={`tel:${STUDIO_INFO.phone.replace(/\s+/g, "")}`}
+                      className="mt-1 block font-sans text-base font-light text-[#25231F] hover:text-[#A18A6B]"
+                    >
+                      {STUDIO_INFO.phone}
+                    </a>
                     <p className="mt-1 font-sans text-sm font-light text-[#25231F]">
                       {STUDIO_INFO.hours}
                     </p>

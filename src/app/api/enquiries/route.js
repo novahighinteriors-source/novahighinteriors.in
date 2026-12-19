@@ -36,7 +36,7 @@ export async function POST(request) {
       err.message
     );
     const isConnectionIssue =
-      /ssl|tls|server selection|timed out|econnrefused|mongodb_uri/i.test(
+      /ssl|tls|server selection|timed out|etimedout|esockettimedout|querysrv|enotfound|eai_again|econnrefused|mongodb_uri/i.test(
         err.message || ""
       );
     return NextResponse.json(

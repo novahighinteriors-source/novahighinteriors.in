@@ -101,6 +101,14 @@ export default function Footer() {
                   {STUDIO_INFO.email}
                 </a>
               </p>
+              <p>
+                <a
+                  href={`tel:${STUDIO_INFO.phone.replace(/\s+/g, "")}`}
+                  className="transition-colors hover:text-white"
+                >
+                  {STUDIO_INFO.phone}
+                </a>
+              </p>
               <p>{STUDIO_INFO.address}</p>
               <p className="text-xs text-[#EAE5DC]/70">{STUDIO_INFO.serviceAreaLabel}</p>
               <p className="text-xs text-[#EAE5DC]/55">{STUDIO_INFO.hours}</p>
