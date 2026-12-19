@@ -16,46 +16,18 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { STUDIO_INFO } from "@/data/studioData";
-
-const CITIES = [
-  "Noida (Sector 15A, 44, 50, 75–79)",
-  "Noida Expressway (Sector 128, 137, 150)",
-  "Greater Noida / Yamuna Expressway",
-  "South Delhi",
-  "Gurgaon / Delhi NCR",
-  "Other Location",
-];
-
-const PROPERTY_TYPES = [
-  "Private Residence",
-  "Luxury Villa / Estate",
-  "Penthouse / Luxury Apartment",
-  "Commercial / Executive Office",
-  "Modular Kitchen & Wardrobes",
-];
-
-const BUDGET_OPTIONS = [
-  "₹5L – ₹12L",
-  "₹12L – ₹25L",
-  "₹25L – ₹50L",
-  "₹50L – ₹1 Cr",
-  "₹1 Cr+",
-  "To Be Discussed",
-];
+import {
+  ENQUIRY_BUDGET_OPTIONS,
+  ENQUIRY_CITIES,
+  ENQUIRY_PROPERTY_TYPES,
+  buildWhatsappLeadHref,
+  isValidEmailAddress,
+  isValidIndianMobile,
+  normalizeTenDigitPhone,
+  submitEnquiryRequest,
+} from "@/lib/enquiryHelpers";
 
 const SESSION_KEY = "nh_consultation_popup_seen";
-
-function normalizeTenDigitPhone(raw) {
-  const digits = String(raw || "").replace(/\D/g, "");
-  if (digits.length === 12 && digits.startsWith("91")) {
-    return digits.slice(2);
-  }
-  if (digits.length === 11 && digits.startsWith("0")) {
-    return digits.slice(1);
-  }
-  return digits;
-}
 
 function StepRing({ step }) {
   const radius = 17;
@@ -172,8 +144,7 @@ export default function ConsultationPopup() {
     if (!form.fullName.trim()) {
       nextErrors.fullName = "Please enter your full name.";
     }
-    const cleanPhone = normalizeTenDigitPhone(form.phone);
-    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+    if (!isValidIndianMobile(form.phone)) {
       nextErrors.phone = "Please enter a valid mobile number.";
     }
     if (!form.city) {
@@ -192,10 +163,7 @@ export default function ConsultationPopup() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const nextErrors = {};
-    if (
-      !form.email.trim() ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())
-    ) {
+    if (!isValidEmailAddress(form.email)) {
       nextErrors.email = "Please enter a valid email address.";
     }
     if (!form.propertyType) {
@@ -222,48 +190,24 @@ export default function ConsultationPopup() {
       .join(" · ");
 
     try {
-      const res = await fetch("/api/enquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: form.fullName.trim(),
-          email: form.email.trim(),
-          phone: `+91 ${cleanPhone}`,
-          location: form.city,
-          propertyType: form.propertyType,
-          budget: form.budget,
-          requirements: compiledRequirements,
-        }),
+      await submitEnquiryRequest({
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        phone: `+91 ${cleanPhone}`,
+        location: form.city,
+        propertyType: form.propertyType,
+        budget: form.budget,
+        requirements: compiledRequirements,
       });
-      const json = await res.json();
-      if (!res.ok) {
-        setSubmitError(
-          json.error || "Unable to submit consultation request right now."
-        );
-        return;
-      }
       setSubmitted(true);
-    } catch {
-      setSubmitError(
-        "Unable to connect right now. Please connect directly via WhatsApp below."
-      );
+    } catch (err) {
+      setSubmitError(err.message);
     } finally {
       setSubmitting(false);
     }
   };
 
-  const whatsappHref = `https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${encodeURIComponent(
-    [
-      "Hello Nova High Interiors, I would like to book a free consultation.",
-      form.fullName ? `Name: ${form.fullName}` : "",
-      form.phone ? `Phone: ${form.phone}` : "",
-      form.city ? `City: ${form.city}` : "",
-      form.propertyType ? `Property: ${form.propertyType}` : "",
-      form.budget ? `Budget: ${form.budget}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n")
-  )}`;
+  const whatsappHref = buildWhatsappLeadHref(form);
 
   return (
     <>
@@ -513,7 +457,7 @@ export default function ConsultationPopup() {
                             }`}
                           >
                             <option value="">Select City</option>
-                            {CITIES.map((city) => (
+                            {ENQUIRY_CITIES.map((city) => (
                               <option key={city} value={city}>
                                 {city}
                               </option>
@@ -588,7 +532,7 @@ export default function ConsultationPopup() {
                               className="mt-1.5 w-full border border-[#25231F]/25 bg-white px-3 py-2.5 font-sans text-sm text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
                             >
                               <option value="">Select type</option>
-                              {PROPERTY_TYPES.map((type) => (
+                              {ENQUIRY_PROPERTY_TYPES.map((type) => (
                                 <option key={type} value={type}>
                                   {type}
                                 </option>
@@ -617,7 +561,7 @@ export default function ConsultationPopup() {
                               className="mt-1.5 w-full border border-[#25231F]/25 bg-white px-3 py-2.5 font-sans text-sm text-[#25231F] focus:border-[#A18A6B] focus:outline-none"
                             >
                               <option value="">Select budget</option>
-                              {BUDGET_OPTIONS.map((opt) => (
+                              {ENQUIRY_BUDGET_OPTIONS.map((opt) => (
                                 <option key={opt} value={opt}>
                                   {opt}
                                 </option>

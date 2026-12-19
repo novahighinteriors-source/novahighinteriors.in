@@ -26,6 +26,7 @@ import {
   ParallaxImage,
 } from "@/components/MotionPrimitives";
 import DesignGallerySection from "@/components/DesignGallerySection";
+import HeroEnquiryForm from "@/components/HeroEnquiryForm";
 import NoidaBudgetCalculator from "@/components/NoidaBudgetCalculator";
 import FinalCta from "@/components/FinalCta";
 
@@ -74,7 +75,7 @@ export default function HomeClient({ banner }) {
       {/* SECTION 2: CINEMATIC HERO */}
       <section
         ref={heroRef}
-        className="relative flex min-h-screen items-end overflow-hidden bg-[#24231F] pb-16 pt-32 sm:pb-24"
+        className="relative flex min-h-screen items-end overflow-hidden bg-[#24231F] pb-14 pt-28 sm:pb-20 sm:pt-32"
       >
         <motion.div
           style={{ scale: heroScale, opacity: heroOpacity }}
@@ -93,65 +94,76 @@ export default function HomeClient({ banner }) {
             sizes="100vw"
             className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#24231F]/80 via-[#24231F]/28 to-[#24231F]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#24231F]/85 via-[#24231F]/38 to-[#24231F]/45" />
         </motion.div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">
-          <div className="max-w-4xl">
-            <motion.p
-              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.15 }}
-              className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#EAE5DC]/85"
-            >
-              {activeBanner.eyebrow}
-            </motion.p>
+          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <motion.p
+                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.75, delay: 0.15 }}
+                className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#EAE5DC]/85"
+              >
+                {activeBanner.eyebrow}
+              </motion.p>
 
-            <motion.h1
-              initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.95, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 font-serif text-5xl sm:text-7xl lg:text-[84px] font-light leading-[1.01] tracking-[-0.015em] text-white"
-            >
-              {activeBanner.headlineLine1}
-              <br />
-              <span className="italic font-light text-[#EAE5DC]">
-                {activeBanner.headlineItalic}
-              </span>
-            </motion.h1>
+              <motion.h1
+                initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.95, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-5 font-serif text-5xl sm:text-6xl lg:text-[68px] xl:text-[78px] font-light leading-[1.02] tracking-[-0.015em] text-white"
+              >
+                {activeBanner.headlineLine1}
+                <br />
+                <span className="italic font-light text-[#EAE5DC]">
+                  {activeBanner.headlineItalic}
+                </span>
+              </motion.h1>
 
-            <motion.p
-              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 max-w-xl font-sans text-base sm:text-lg font-light leading-relaxed text-[#EAE5DC]/90"
-            >
-              {activeBanner.supportingText}
-            </motion.p>
+              <motion.p
+                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-6 max-w-xl font-sans text-base sm:text-lg font-light leading-relaxed text-[#EAE5DC]/90"
+              >
+                {activeBanner.supportingText}
+              </motion.p>
+
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.55 }}
+                className="mt-9 flex flex-wrap items-center gap-4 sm:gap-5"
+              >
+                <Link
+                  href="/projects"
+                  className="group inline-flex items-center gap-3 bg-white px-7 py-4 font-sans text-xs uppercase tracking-[0.2em] text-[#24231F] transition-all duration-300 hover:bg-[#A18A6B] hover:text-white"
+                >
+                  <span>{activeBanner.ctaPrimaryText || "Explore Our Projects"}</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    strokeWidth={1.5}
+                  />
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 border border-white/45 px-7 py-4 font-sans text-xs uppercase tracking-[0.2em] text-white backdrop-blur-xs transition-all duration-300 hover:border-white hover:bg-white/10"
+                >
+                  <span>{activeBanner.ctaSecondaryText || "Start a Conversation"}</span>
+                </Link>
+              </motion.div>
+            </div>
 
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.55 }}
-              className="mt-10 flex flex-wrap items-center gap-4 sm:gap-6"
+              transition={{ duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5"
             >
-              <Link
-                href="/projects"
-                className="group inline-flex items-center gap-3 bg-white px-7 py-4 font-sans text-xs uppercase tracking-[0.2em] text-[#24231F] transition-all duration-300 hover:bg-[#A18A6B] hover:text-white"
-              >
-                <span>{activeBanner.ctaPrimaryText || "Explore Our Projects"}</span>
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  strokeWidth={1.5}
-                />
-              </Link>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 border border-white/45 px-7 py-4 font-sans text-xs uppercase tracking-[0.2em] text-white backdrop-blur-xs transition-all duration-300 hover:border-white hover:bg-white/10"
-              >
-                <span>{activeBanner.ctaSecondaryText || "Start a Conversation"}</span>
-              </Link>
+              <HeroEnquiryForm />
             </motion.div>
           </div>
 
