@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { NAV_LINKS, NOIDA_LOCATIONS, SERVICE_PAGES, STUDIO_INFO } from "@/data/studioData";
 
 export default function Footer() {
@@ -27,6 +27,19 @@ export default function Footer() {
               crafting serene residences, Sector 128–150 villas, penthouses,
               and gallery-grade commercial spaces across Delhi NCR.
             </p>
+            <div className="space-y-2.5 pt-1 font-sans text-xs font-light text-[#EAE5DC]/85">
+              <a
+                href={`tel:${STUDIO_INFO.phone.replace(/\s+/g, "")}`}
+                className="flex items-center gap-2.5 transition-colors hover:text-[#A18A6B]"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#A18A6B]" strokeWidth={1.6} />
+                <span>{STUDIO_INFO.phone}</span>
+              </a>
+              <p className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A18A6B]" strokeWidth={1.6} />
+                <span>B-04 H 136 Sector 63, Noida 201301</span>
+              </p>
+            </div>
             <div className="flex items-center gap-6 pt-2">
               <a
                 href={STUDIO_INFO.instagram}
