@@ -7,8 +7,16 @@ export async function GET() {
   if (!authed) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const enquiries = await getEnquiries();
-  return NextResponse.json({ enquiries });
+  try {
+    const enquiries = await getEnquiries();
+    return NextResponse.json({ enquiries });
+  } catch (err) {
+    console.error("MongoDB getEnquiries error:", err.message);
+    return NextResponse.json(
+      { error: "Unable to load enquiries from MongoDB Atlas right now." },
+      { status: 503 }
+    );
+  }
 }
 
 export async function POST(request) {
@@ -23,9 +31,21 @@ export async function POST(request) {
     const enquiry = await createEnquiry(body);
     return NextResponse.json({ enquiry }, { status: 201 });
   } catch (err) {
+    console.error(
+      "MongoDB createEnquiry error (verify Atlas Network Access allows 0.0.0.0/0 and cluster is active):",
+      err.message
+    );
+    const isConnectionIssue =
+      /ssl|tls|server selection|timed out|econnrefused|mongodb_uri/i.test(
+        err.message || ""
+      );
     return NextResponse.json(
-      { error: err.message || "Unable to save project enquiry." },
-      { status: 500 }
+      {
+        error: isConnectionIssue
+          ? "Our online enquiry database is temporarily unreachable. Please send your brief directly via WhatsApp or Email below—our studio will respond promptly."
+          : err.message || "Unable to save project enquiry.",
+      },
+      { status: isConnectionIssue ? 503 : 500 }
     );
   }
 }

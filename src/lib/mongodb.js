@@ -14,8 +14,11 @@ export async function getMongoDb() {
 
   if (!globalThis._mongoClientPromise) {
     const client = new MongoClient(uri, {
+      tls: true,
+      family: 4,
       serverSelectionTimeoutMS: 5000,
       connectTimeoutMS: 5000,
+      maxPoolSize: 10,
     });
     globalThis._mongoClientPromise = client.connect().catch((err) => {
       globalThis._mongoClientPromise = null;
@@ -23,6 +26,11 @@ export async function getMongoDb() {
     });
   }
 
-  const client = await globalThis._mongoClientPromise;
-  return client.db(dbName);
+  try {
+    const client = await globalThis._mongoClientPromise;
+    return client.db(dbName);
+  } catch (err) {
+    globalThis._mongoClientPromise = null;
+    throw err;
+  }
 }

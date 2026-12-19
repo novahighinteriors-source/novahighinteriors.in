@@ -104,7 +104,11 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${cormorant.variable} ${manrope.variable}`}
+    >
       <body className="bg-white text-[#25231F] font-sans antialiased selection:bg-[#A18A6B]/20">
         <JsonLd data={localBusinessSchema} />
         <ClientShell>{children}</ClientShell>

@@ -147,9 +147,17 @@ export default function ContactClient() {
   };
 
   const whatsappText = encodeURIComponent(
-    `Hello Nova High Interiors, I would like to discuss a ${
-      form.propertyType || "luxury interior design"
-    } project${form.location ? ` in ${form.location}` : ""}.`
+    [
+      "Hello Nova High Interiors, I would like to discuss a project.",
+      form.fullName ? `Name: ${form.fullName}` : "",
+      form.phone ? `Phone: ${form.phone}` : "",
+      form.location ? `Location: ${form.location}` : "",
+      form.propertyType ? `Property Type: ${form.propertyType}` : "",
+      form.budget ? `Budget: ${form.budget}` : "",
+      form.requirements ? `Brief: ${form.requirements}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n")
   );
   const whatsappHref = `https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${whatsappText}`;
 
@@ -513,9 +521,29 @@ export default function ContactClient() {
                   </div>
 
                   {submitError && (
-                    <p className="font-sans text-xs text-[#9E4735]">
-                      {submitError}
-                    </p>
+                    <div className="border border-[#A18A6B]/45 bg-[#F7F6F3] p-5">
+                      <p className="font-sans text-xs leading-relaxed text-[#9E4735]">
+                        {submitError}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-3">
+                        <a
+                          href={whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-[#24231F] px-5 py-2.5 font-sans text-[11px] uppercase tracking-[0.18em] text-[#F5F2EC] transition-colors hover:bg-[#A18A6B]"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          <span>Send Brief via WhatsApp</span>
+                        </a>
+                        <a
+                          href={mailtoHref}
+                          className="inline-flex items-center gap-2 border border-[#25231F]/25 px-5 py-2.5 font-sans text-[11px] uppercase tracking-[0.18em] text-[#25231F] transition-colors hover:border-[#25231F]"
+                        >
+                          <Mail className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          <span>Send Brief via Email</span>
+                        </a>
+                      </div>
+                    </div>
                   )}
 
                   <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
