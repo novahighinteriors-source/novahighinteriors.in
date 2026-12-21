@@ -1,4 +1,4 @@
-export const SITE_URL = "https://novahighinteriors.in";
+export const SITE_URL = "https://www.novahighinteriors.in";
 
 export const DEFAULT_HERO_IMAGE =
   "/images/Crockery Unit Design/3-1727265631-BpoM0.jpg";
