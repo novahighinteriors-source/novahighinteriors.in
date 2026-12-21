@@ -44,7 +44,7 @@ export const STUDIO_INFO = {
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Studio", href: "/studio" },
+  { label: "About Us", href: "/about" },
   { label: "Projects", href: "/projects" },
   { label: "Gallery", href: "/gallery" },
   { label: "Services", href: "/services" },
