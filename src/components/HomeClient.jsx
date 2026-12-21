@@ -10,7 +10,19 @@ import {
   useReducedMotion,
   AnimatePresence,
 } from "framer-motion";
-import { ArrowUpRight, ArrowRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  Hammer,
+  Layers,
+  MapPin,
+  PenTool,
+  Ruler,
+  Sparkles,
+} from "lucide-react";
 import {
   PROJECTS,
   EXPERTISE_SERVICES,
@@ -29,6 +41,8 @@ import DesignGallerySection from "@/components/DesignGallerySection";
 import HeroEnquiryForm from "@/components/HeroEnquiryForm";
 import NoidaBudgetCalculator from "@/components/NoidaBudgetCalculator";
 import FinalCta from "@/components/FinalCta";
+
+const ROADMAP_ICONS = [Compass, PenTool, Layers, Ruler, Hammer, Sparkles];
 
 export default function HomeClient({ banner }) {
   const activeBanner = banner
@@ -276,14 +290,67 @@ export default function HomeClient({ banner }) {
         </div>
       </section>
 
+      {/* SECTION 3B: STUDIO ROADMAP (6 Rounded Steps in One Row) */}
+      <section className="border-y border-[#25231F]/10 bg-[#F7F6F3] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
+          <div className="mx-auto max-w-2xl text-center pb-14">
+            <EditorialReveal>
+              <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A18A6B]">
+                02 · Design Roadmap
+              </p>
+              <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light text-[#25231F]">
+                From Vision to{" "}
+                <span className="italic font-normal text-[#000000]">
+                  Handover
+                </span>
+              </h2>
+              <p className="mt-4 font-sans text-sm font-light leading-relaxed text-[#000000]">
+                Six structured architectural stages guiding your space from
+                initial consultation to turnkey completion.
+              </p>
+            </EditorialReveal>
+          </div>
+
+          <div className="relative">
+            {/* Horizontal connecting line behind the 6 circles on desktop */}
+            <div className="hidden lg:block absolute top-11 left-[8%] right-[8%] h-[1px] bg-[#25231F]/18" />
+
+            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-5">
+              {PROCESS_STEPS.map((item, idx) => {
+                const StepIcon = ROADMAP_ICONS[idx % ROADMAP_ICONS.length];
+                return (
+                  <EditorialReveal key={item.step} delay={idx * 0.05}>
+                    <div className="group flex flex-col items-center text-center">
+                      <div className="relative z-10 flex h-22 w-22 items-center justify-center rounded-full border border-[#25231F]/15 bg-white text-[#25231F] shadow-xs transition-all duration-300 group-hover:border-[#A18A6B] group-hover:bg-[#24231F] group-hover:text-white">
+                        <StepIcon className="h-7 w-7" strokeWidth={1.35} />
+                        <span className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#A18A6B] font-sans text-[10px] font-medium text-white">
+                          {item.step}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-5 font-serif text-xl font-normal leading-snug text-[#25231F] transition-colors group-hover:text-[#A18A6B]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 font-sans text-xs font-light leading-relaxed text-[#000000]">
+                        {item.description}
+                      </p>
+                    </div>
+                  </EditorialReveal>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SECTION 4: SELECTED PROJECTS */}
-      <section className="bg-[#F7F6F3] py-24 sm:py-32 lg:py-36">
+      <section className="bg-white py-24 sm:py-32 lg:py-36">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-[#25231F]/12 pb-10">
             <div>
               <EditorialReveal>
                 <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A18A6B]">
-                  02 · Selected Works
+                  03 · Selected Works
                 </p>
                 <h2 className="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-[#25231F]">
                   Curated{" "}
@@ -377,13 +444,13 @@ export default function HomeClient({ banner }) {
       </section>
 
       {/* SECTION 5: OUR EXPERTISE */}
-      <section className="bg-white py-24 sm:py-32 lg:py-36">
+      <section className="border-t border-[#25231F]/10 bg-[#F7F6F3] py-24 sm:py-32 lg:py-36">
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <EditorialReveal>
                 <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A18A6B]">
-                  03 · Our Expertise
+                  04 · Our Expertise
                 </p>
                 <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light leading-tight text-[#25231F]">
                   Disciplines of{" "}
@@ -400,7 +467,7 @@ export default function HomeClient({ banner }) {
 
               {/* Editorial Sticky Preview Image on Desktop */}
               <div className="mt-10 hidden lg:block">
-                <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden bg-[#F7F6F3]">
+                <div className="relative aspect-[4/5] w-full max-w-md overflow-hidden bg-white">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeService.slug}
@@ -488,7 +555,7 @@ export default function HomeClient({ banner }) {
           <div className="max-w-3xl">
             <EditorialReveal>
               <p className="font-sans text-[11px] uppercase tracking-[0.32em] text-[#EAE5DC]/80">
-                04 · Design Philosophy
+                05 · Design Philosophy
               </p>
             </EditorialReveal>
 
@@ -511,57 +578,6 @@ export default function HomeClient({ banner }) {
                 detail.
               </p>
             </EditorialReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 7: OUR PROCESS (Horizontal Editorial Timeline) */}
-      <section className="bg-[#F7F6F3] py-24 sm:py-32">
-        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-14">
-            <EditorialReveal>
-              <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A18A6B]">
-                05 · Methodology
-              </p>
-              <h2 className="mt-4 font-serif text-4xl sm:text-5xl font-light text-[#25231F]">
-                From Vision to{" "}
-                <span className="italic font-normal text-[#000000]">Handover</span>
-              </h2>
-            </EditorialReveal>
-            <EditorialReveal delay={0.1}>
-              <p className="max-w-md font-sans text-sm font-light leading-relaxed text-[#000000]">
-                A structured, transparent architectural workflow guiding each
-                commission through six disciplined stages.
-              </p>
-            </EditorialReveal>
-          </div>
-
-          {/* Horizontal Timeline Track */}
-          <div className="relative">
-            {/* Architectural Horizontal Axis (Desktop) */}
-            <div className="hidden lg:block absolute top-5 left-0 right-0 h-[1px] bg-[#25231F]/15" />
-
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-6 lg:gap-6">
-              {PROCESS_STEPS.map((item, idx) => (
-                <EditorialReveal key={item.step} delay={idx * 0.05}>
-                  <div className="relative pt-2 lg:pt-12">
-                    {/* Timeline Marker */}
-                    <div className="mb-4 flex items-center gap-3 lg:absolute lg:top-0 lg:left-0 lg:mb-0">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#25231F]/20 bg-[#F7F6F3] font-sans text-[11px] tracking-[0.2em] text-[#25231F]">
-                        {item.step}
-                      </span>
-                    </div>
-
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal leading-snug text-[#25231F]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 font-sans text-xs sm:text-sm font-light leading-relaxed text-[#000000]">
-                      {item.description}
-                    </p>
-                  </div>
-                </EditorialReveal>
-              ))}
-            </div>
           </div>
         </div>
       </section>
