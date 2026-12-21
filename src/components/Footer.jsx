@@ -31,10 +31,10 @@ export default function Footer() {
             <div className="space-y-2.5 pt-1 font-sans text-xs font-light text-[#EAE5DC]/85">
               <a
                 href={`tel:${STUDIO_INFO.phone.replace(/\s+/g, "")}`}
-                className="flex items-center gap-2.5 transition-colors hover:text-[#A18A6B]"
+                className="flex items-center gap-2.5 transition-colors hover:text-[#A18A6B] "
               >
                 <Phone
-                  className="h-3.5 w-3.5 shrink-0 text-[#A18A6B]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#A18A6B] "
                   strokeWidth={1.6}
                 />
                 <span>{STUDIO_INFO.phone}</span>
