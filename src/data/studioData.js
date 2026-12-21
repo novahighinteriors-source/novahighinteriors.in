@@ -35,7 +35,7 @@ export const STUDIO_INFO = {
   state: "Uttar Pradesh",
   country: "IN",
   postalCode: "201301",
-  address: "B-04, H-136, Sector 63 · Noida, Uttar Pradesh 201301",
+  address: "B-04, H-136, Sector 63, Noida, Uttar Pradesh – 201301, India.",
   serviceAreaLabel: "Noida · Greater Noida · Delhi NCR",
   hours: "Monday — Saturday · 10:00 AM – 7:00 PM",
   instagram: "https://instagram.com",

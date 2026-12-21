@@ -1,7 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
-import { NAV_LINKS, NOIDA_LOCATIONS, SERVICE_PAGES, STUDIO_INFO } from "@/data/studioData";
+import {
+  NAV_LINKS,
+  NOIDA_LOCATIONS,
+  SERVICE_PAGES,
+  STUDIO_INFO,
+} from "@/data/studioData";
 
 export default function Footer() {
   const serviceEntries = Object.entries(SERVICE_PAGES);
@@ -22,22 +27,24 @@ export default function Footer() {
                 className="h-24 sm:h-28 w-auto object-contain"
               />
             </Link>
-            <p className="max-w-sm font-sans text-sm font-light leading-relaxed text-[#EAE5DC]/70">
-              An architectural and luxury interior design studio in Noida
-              crafting serene residences, Sector 128–150 villas, penthouses,
-              and gallery-grade commercial spaces across Delhi NCR.
-            </p>
+
             <div className="space-y-2.5 pt-1 font-sans text-xs font-light text-[#EAE5DC]/85">
               <a
                 href={`tel:${STUDIO_INFO.phone.replace(/\s+/g, "")}`}
                 className="flex items-center gap-2.5 transition-colors hover:text-[#A18A6B]"
               >
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#A18A6B]" strokeWidth={1.6} />
+                <Phone
+                  className="h-3.5 w-3.5 shrink-0 text-[#A18A6B]"
+                  strokeWidth={1.6}
+                />
                 <span>{STUDIO_INFO.phone}</span>
               </a>
               <p className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A18A6B]" strokeWidth={1.6} />
-                <span>B-04 H 136 Sector 63, Noida 201301</span>
+                <MapPin
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A18A6B]"
+                  strokeWidth={1.6}
+                />
+                <span>{STUDIO_INFO.address}</span>
               </p>
             </div>
             <div className="flex items-center gap-6 pt-2">
@@ -123,7 +130,9 @@ export default function Footer() {
                 </a>
               </p>
               <p>{STUDIO_INFO.address}</p>
-              <p className="text-xs text-[#EAE5DC]/70">{STUDIO_INFO.serviceAreaLabel}</p>
+              <p className="text-xs text-[#EAE5DC]/70">
+                {STUDIO_INFO.serviceAreaLabel}
+              </p>
               <p className="text-xs text-[#EAE5DC]/55">{STUDIO_INFO.hours}</p>
               <div className="pt-2">
                 <Link
@@ -158,7 +167,10 @@ export default function Footer() {
 
         {/* Bottom Copyright */}
         <div className="flex flex-col gap-4 pt-8 text-xs font-light text-[#EAE5DC]/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {STUDIO_INFO.name}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {STUDIO_INFO.name}. All rights
+            reserved.
+          </p>
           <div className="flex items-center gap-6">
             <Link
               href="/admin"
